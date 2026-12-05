@@ -679,12 +679,13 @@ export function crystalCode(theme) {
 // ---------- редкость и дропы ----------
 // Спрайт с редкостью выпадает только в Morphix для Windows (docs/SPRITES.md). Веса — на 10 000.
 export const RARITIES = [
-  { id: 'common', name: 'обычный', weight: 7000, n: 8 },
+  { id: 'common', name: 'обычный', weight: 6995, n: 8 },
   { id: 'rare', name: 'редкий', weight: 2000, n: 8 },
   { id: 'epic', name: 'эпический', weight: 700, n: 9 },
   { id: 'mythic', name: 'мифический', weight: 250, n: 9 },
   { id: 'legend', name: 'легендарный', weight: 50, n: 10 },
-  { id: 'secret', name: 'секретный', weight: 0, n: 10 }
+  { id: 'secret', name: 'секретный', weight: 5, n: 10 }, // 0,05 % — в 10 раз реже легендарного; каждый из 10 — в одном экземпляре
+  { id: 'relic', name: 'реликвия', weight: 0, n: 10 }    // не выпадает: выдаётся за достижение, 1 из 1 на весь мир
 ];
 export const rarityOf = (id) => RARITIES.find((r) => r.id === id) || RARITIES[0];
 const RANK = Object.fromEntries(RARITIES.map((r, i) => [r.id, i]));
@@ -698,11 +699,18 @@ export function spriteName(seed) {
   return NAME_A[Math.floor(r() * NAME_A.length)] + NAME_B[Math.floor(r() * NAME_B.length)];
 }
 
-/** Бросок: rnd() → [0, 1). palette — цвета темы, с которой выпал. → дроп без id и подписи. */
-export function rollSprite(rnd, palette, themeId = '') {
+/** Бросок: rnd() → [0, 1). palette — цвета темы, с которой выпал. → дроп без id и подписи.
+ *  taken — номера секретных ('01'…'10'), которые уже у кого-то: они не выпадают. Все заняты — вместо секретного легендарный. */
+export function rollSprite(rnd, palette, themeId = '', { taken = [] } = {}) {
   const seed = Math.floor(rnd() * 4294967296) >>> 0;
   let x = Math.floor(rnd() * 10000), rarity = 'common';
   for (const r of RARITIES) { if (x < r.weight) { rarity = r.id; break; } x -= r.weight; }
+  if (rarity === 'secret') {
+    const busy = new Set([...taken].map((t) => String(t).padStart(2, '0')));
+    const free = SECRETS.filter((s) => !busy.has(s.id));
+    if (free.length) return { ...secretDrop(free[Math.floor(rnd() * free.length)].id), themeId: String(themeId || '') };
+    rarity = 'legend';
+  }
   const p = palette || {};
   const pal = {};
   for (const k of ['background', 'accent', 'accent2', 'text', 'textMuted']) if (typeof p[k] === 'string') pal[k] = p[k];
@@ -788,10 +796,36 @@ export function secretDrop(id, extra = {}) {
   return { seed: s.seed >>> 0, rarity: 'secret', secretId: s.id, palette: { background: c.background, accent: c.rim, accent2: c.sheen, text: c.text, textMuted: c.textMuted }, themeId: '', name: s.name, rolledAt: new Date().toISOString(), verified: false, ...extra };
 }
 
+// ---------- реликвии ----------
+// Выше секретных. Не выпадают из бросков — выдаются за достижение, каждая в одном экземпляре на весь мир.
+export const RELICS = [
+  { id: '01', name: 'Хронометр', for: 'первому, кто проведёт в Morphix 500 часов', hours: 500, seed: 0xc4a0501, relic: true, cells: [
+    '....33....',
+    '....22....',
+    '..111111..',
+    '.12222221.',
+    '1124224211',
+    '1122332211',
+    '1122232211',
+    '.12222221.',
+    '..111111..',
+    '.11....11.'],
+    c: { background: '#070708', body: '#E8E6E3', sheen: '#121214', shine: '#FFFFFF', eye: '#F4E2B8', rim: '#E8E6E3', aura: '#3A3A42', text: '#F5F3F0', textMuted: '#8E8C88' } }
+];
+export const relicOf = (id) => RELICS.find((s) => s.id === String(id || '').padStart(2, '0')) || null;
+
+/** Дроп реликвии по номеру (для выдачи сервером «кто первый»). */
+export function relicDrop(id, extra = {}) {
+  const s = relicOf(id);
+  if (!s) throw new Error('[morph] нет реликвии ' + id);
+  const c = s.c;
+  return { seed: s.seed >>> 0, rarity: 'relic', relicId: s.id, palette: { background: c.background, accent: c.rim, accent2: c.sheen, text: c.text, textMuted: c.textMuted }, themeId: '', name: s.name, rolledAt: new Date().toISOString(), verified: false, ...extra };
+}
+
 /** Параметры спрайта-дропа: форма из seed, вид — по редкости. */
 export function dropSpec(drop) {
   const r = rarityOf(drop && drop.rarity), seed = (drop && drop.seed) >>> 0;
-  const sec = r.id === 'secret' ? secretOf(drop && drop.secretId) : null;
+  const sec = r.id === 'secret' ? secretOf(drop && drop.secretId) : r.id === 'relic' ? (relicOf(drop && drop.relicId) || RELICS[0]) : null;
   if (sec) {
     const cells = sec.cells ? sec.cells.map((row) => [...row].map((ch) => (ch === '.' ? 0 : Number(ch)))) : spriteCells(sec.seed >>> 0, 10, true).cells;
     return { seed: sec.seed >>> 0, n: cells.length, style: 'flat', round: 0, eyes: true, cells, rarity: r.id, rarityName: r.name, accessory: null, secret: sec };
@@ -803,7 +837,7 @@ export function dropSpec(drop) {
 // Секретный: свечение позади, подсветка контура, светящиеся моргающие глаза, пиксельные скобки по углам, искры.
 function renderSecret(s, opts, code) {
   const sec = s.secret, c = sec.c, size = opts.size || 96, animate = opts.animate !== false;
-  const id = 'mxx' + sec.id, n = s.n, box = 56, cell = box / n, ox = -box / 2, oy = -box / 2 - 3;
+  const id = (sec.relic ? 'mxr' : 'mxx') + sec.id, n = s.n, box = 56, cell = box / n, ox = -box / 2, oy = -box / 2 - 3;
   const out = [], defs = [];
   defs.push(`<radialGradient id="${id}a" cx="0" cy="-3" r="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${c.aura}" stop-opacity=".9"/><stop offset=".6" stop-color="${c.aura}" stop-opacity=".25"/><stop offset="1" stop-color="${c.aura}" stop-opacity="0"/></radialGradient>`);
   defs.push(`<filter id="${id}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
@@ -828,22 +862,34 @@ function renderSecret(s, opts, code) {
   const breathe = animate ? '<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0;0 -0.5" dur="2s" calcMode="discrete" repeatCount="indefinite"/>' : '';
   const blink = animate ? '<animate attributeName="opacity" values="1;1;1;1;1;1;0;1" dur="3.4s" calcMode="discrete" repeatCount="indefinite"/>' : '';
   out.push(`<g>${breathe}${body.join('')}<path d="${rim.join('')}" stroke="${c.rim}" stroke-width="0.9" stroke-opacity=".85" fill="none" filter="url(#${id}g)"/><g filter="url(#${id}g)">${blink}${eyes.join('')}</g></g>`);
+  if (sec.relic) {
+    // циферблат вокруг: 60 делений, каждое пятое длиннее; яркая секунда обходит круг за минуту, шагами
+    const R = 42, ticks = [];
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * Math.PI * 2 - Math.PI / 2, l2 = i % 5 ? 2.2 : 4.4, ca = Math.cos(a), sa = Math.sin(a);
+      ticks.push(`M${f2(ca * R)} ${f2(sa * R - 3)}L${f2(ca * (R - l2))} ${f2(sa * (R - l2) - 3)}`);
+    }
+    out.push(`<path d="${ticks.join('')}" stroke="${c.rim}" stroke-opacity=".35" stroke-width=".8" fill="none" shape-rendering="geometricPrecision"/>`);
+    const sweep = animate ? `<animateTransform attributeName="transform" type="rotate" values="${Array.from({ length: 60 }, (_, i) => `${i * 6} 0 -3`).join(';')}" dur="60s" calcMode="discrete" repeatCount="indefinite"/>` : '';
+    out.push(`<g><path d="M0 ${-3 - R}V${f2(-3 - R + 5)}" stroke="${c.eye}" stroke-width="1.4" filter="url(#${id}g)" shape-rendering="geometricPrecision"/>${sweep}</g>`);
+  } else {
   // пиксельные скобки по углам
   const k = 40, t = 3, l = 9;
   for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
     const x = sx * k, y = sy * k - 3;
     out.push(`<path d="M${x} ${f2(y - sy * l)}V${y}H${f2(x - sx * l)}" stroke="${c.rim}" stroke-width="${t}" fill="none" stroke-linecap="square"/>`);
   }
+  }
   // искры вокруг
   const sp = prng((sec.seed >>> 0) ^ 0x5ec4e7);
-  for (let i = 0; i < 10; i++) {
-    const a = sp() * Math.PI * 2, d = 36 + sp() * 9, x = f2(Math.cos(a) * d), y = f2(Math.sin(a) * d - 3), z = sp() < 0.3 ? 3 : 2;
+  for (let i = 0, nsp = sec.relic ? 6 : 10; i < nsp; i++) {
+    const a = sp() * Math.PI * 2, d = sec.relic ? 30 + sp() * 5 : 36 + sp() * 9, x = f2(Math.cos(a) * d), y = f2(Math.sin(a) * d - 3), z = sp() < 0.3 ? 3 : 2;
     const tw = animate ? `<animate attributeName="opacity" values="0;1;0;0" dur="${f2(1.4 + sp() * 2)}s" begin="${f2(sp() * 2)}s" calcMode="discrete" repeatCount="indefinite"/>` : '';
     out.push(`<rect x="${x}" y="${y}" width="${z}" height="${z}" fill="${i % 3 ? c.rim : c.text}">${tw}</rect>`);
   }
   const back = opts.transparent ? '' : `<rect x="-50" y="-50" width="100" height="100" rx="4" fill="${c.background}"/>`;
   const label = opts.label === false || opts.transparent ? '' :
-    `<text x="0" y="47" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="4" letter-spacing="0.6" fill="${c.textMuted}">${escAttr(code)} · секретный ${sec.id}/10</text>`;
+    `<text x="0" y="47" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="4" letter-spacing="0.6" fill="${c.textMuted}">${escAttr(code)} · ${sec.relic ? 'реликвия · 1 из 1' : `секретный ${sec.id}/10`}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="${size}" height="${size}" role="img" aria-label="${escAttr(opts.title)}" shape-rendering="crispEdges"><defs>${defs.join('')}</defs>${back}${out.join('')}${label}</svg>`;
 }
 
@@ -1212,10 +1258,10 @@ function spriteFromDropBase(drop, opts = {}) {
   const p = Object.fromEntries(Object.entries(p0).filter(([, v]) => HEX.test(String(v ?? ''))));
   const c = { background: p.background || d.background, accent: p.accent || d.accent, accent2: p.accent2 || p.accent || d.accent2, text: p.text || d.text, textMuted: p.textMuted || d.textMuted };
   const name = String((drop && drop.name) || '').slice(0, 40) || (s.secret && s.secret.name) || spriteName(s.seed);
-  const code = s.secret ? 'SECRET-' + s.secret.id : 'SP-' + s.seed.toString(16).toUpperCase().padStart(8, '0').slice(-6);
-  const title = opts.title || (s.secret ? `${name}, секретный спрайт ${s.secret.id} из 10` : `${name}, ${s.rarityName} спрайт`);
+  const code = s.secret ? (s.secret.relic ? 'RELIC-' : 'SECRET-') + s.secret.id : 'SP-' + s.seed.toString(16).toUpperCase().padStart(8, '0').slice(-6);
+  const title = opts.title || (s.secret ? (s.secret.relic ? `${name}, реликвия, единственная в мире` : `${name}, секретный спрайт ${s.secret.id} из 10`) : `${name}, ${s.rarityName} спрайт`);
   const look = SPRITE_LOOKS.some((l) => l.id === opts.look) ? opts.look : SPRITE_LOOK_DEFAULT;
-  if (look !== 'classic' && (s.secret || s.rarity !== 'secret')) {
+  if (look !== 'classic' && !(s.secret && s.secret.relic) && (s.secret || s.rarity !== 'secret')) {
     const sc = s.secret && s.secret.c;
     const pal = sc ? { body: sc.body, sheen: sc.sheen, shine: sc.shine, eye: sc.eye, outline: mixColor(sc.body, '#000000', 0.78), background: sc.background, text: sc.text, muted: sc.textMuted }
       : { body: c.accent, sheen: c.accent2, shine: c.text, eye: c.background, background: c.background, text: c.text, muted: c.textMuted || c.text };
