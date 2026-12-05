@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "moss",
+    "name": "Мох",
+    "author": "morphix",
+    "description": "Лесная подстилка: тёмная земля, светлый мох, мягкие округлые формы.",
+    "tags": ["dark", "solid", "nature", "calm"]
+  },
+  "colors": {
+    "background": "#121410",
+    "surface": "#1C1F18",
+    "text": "#ECEEE4",
+    "textMuted": "#A2A893",
+    "accent": "#B7C77E",
+    "accent2": "#7F9A6A"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.07, "edge": 0.3, "tint": 0.06, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 12, "md": 20, "lg": 30, "pill": 999 }, "spacing": 9, "borderWidth": 1, "density": "roomy", "iconShape": "circle", "stroke": 1.75 },
+  "typography": { "display": "Commissioner", "text": "Inter", "scale": [12, 14, 16, 20, 28, 40], "pair": "commissioner-inter", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.9, "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)", "spring": { "stiffness": 220, "damping": 16 }, "style": "bouncy", "reduce": false },
+  "sound": { "pack": "bubbles", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "noise", "colors": ["#121410"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "like"], "artwork": "circle", "visualizer": "wave", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 190, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.4 }, "widgets": ["weather", "calendar", "music"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "circle", "iconLabels": true, "dock": ["phone", "messages", "camera", "maps"] },
+    "keyboard": { "keyStyle": "solid", "haptics": true, "keySound": true }
+  }
+}

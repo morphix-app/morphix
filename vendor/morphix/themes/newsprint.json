@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "newsprint",
+    "name": "Газета",
+    "author": "morphix",
+    "description": "Свежий номер: серая газетная бумага, плотный шрифт, красный заголовок и синяя печать.",
+    "tags": ["light", "solid", "reading", "editorial"]
+  },
+  "colors": {
+    "background": "#ECEAE4",
+    "surface": "#F6F5F1",
+    "text": "#1C1B19",
+    "textMuted": "#5E5C56",
+    "accent": "#9E2B25",
+    "accent2": "#3B4F6B"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.08, "edge": 0.2, "tint": 0, "shadow": "none", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 0, "md": 2, "lg": 4, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "compact", "iconShape": "square", "stroke": 1.5 },
+  "typography": { "display": "Cormorant Garamond", "text": "Literata", "scale": [12, 14, 16, 21, 30, 48], "pair": "cormorant-literata", "weight": "bold", "letterSpacing": 0 },
+  "motion": { "speed": 1.1, "easing": "cubic-bezier(0.4, 0, 0.2, 1)", "spring": { "stiffness": 360, "damping": 34 }, "style": "snappy", "reduce": false },
+  "sound": { "pack": "paper-taps", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "noise", "colors": ["#ECEAE4"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "lyrics"], "artwork": "square", "visualizer": "none", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 170, "expandOn": "click", "showWhenIdle": false },
+    "windows": { "taskbar": { "align": "left", "transparency": 0 }, "widgets": ["notes", "calendar", "clock"], "accentBorders": true },
+    "launcher": { "columns": 5, "iconShape": "square", "iconLabels": true, "dock": ["phone", "messages", "notes", "browser"] },
+    "keyboard": { "keyStyle": "outline", "haptics": true, "keySound": false }
+  }
+}

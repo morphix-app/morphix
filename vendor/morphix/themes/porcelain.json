@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "porcelain",
+    "name": "Фарфор",
+    "author": "morphix",
+    "description": "Белый фарфор с кобальтовой росписью: чистые плоскости и мягкая тень.",
+    "tags": ["light", "solid", "clean", "work"]
+  },
+  "colors": {
+    "background": "#F4F5F7",
+    "surface": "#FFFFFF",
+    "text": "#161A22",
+    "textMuted": "#585F6B",
+    "accent": "#2F5FB8",
+    "accent2": "#8A6FD1"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0, "edge": 0.6, "tint": 0, "shadow": "soft", "pattern": "none" },
+  "geometry": { "radius": { "sm": 8, "md": 12, "lg": 18, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "rounded", "stroke": 1.5 },
+  "typography": { "display": "Inter Tight", "text": "Inter", "scale": [12, 14, 15, 19, 26, 36], "pair": "inter-tight", "weight": "regular", "letterSpacing": -0.005 },
+  "motion": { "speed": 1.1, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "spring": { "stiffness": 400, "damping": 32 }, "style": "snappy", "reduce": false },
+  "sound": { "pack": "soft-clicks", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "solid", "colors": ["#F4F5F7"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "like"], "artwork": "rounded", "visualizer": "none", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 170, "expandOn": "hover", "showWhenIdle": false },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.2 }, "widgets": ["calendar", "clock", "notes"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "rounded", "iconLabels": true, "dock": ["phone", "messages", "mail", "browser"] },
+    "keyboard": { "keyStyle": "flat", "haptics": true, "keySound": false }
+  }
+}

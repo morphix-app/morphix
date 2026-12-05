@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "sage",
+    "name": "Шалфей",
+    "author": "morphix",
+    "description": "Светлая зелень шалфея: травяной фон, тёмная хвоя и сухая охра.",
+    "tags": ["light", "solid", "nature", "calm"]
+  },
+  "colors": {
+    "background": "#E9EEE6",
+    "surface": "#F5F8F3",
+    "text": "#1B2419",
+    "textMuted": "#56634F",
+    "accent": "#3F6E47",
+    "accent2": "#9A7B3F"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.04, "edge": 0.5, "tint": 0, "shadow": "soft", "pattern": "none" },
+  "geometry": { "radius": { "sm": 10, "md": 16, "lg": 24, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "roomy", "iconShape": "squircle", "stroke": 1.5 },
+  "typography": { "display": "Onest", "text": "Golos Text", "scale": [12, 14, 16, 20, 28, 40], "pair": "golos-onest", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.9, "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)", "spring": { "stiffness": 200, "damping": 26 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "wood-knocks", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#E9EEE6", "#DCE6D6"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "shuffle"], "artwork": "rounded", "visualizer": "wave", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 180, "expandOn": "hover", "showWhenIdle": false },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.3 }, "widgets": ["weather", "calendar", "notes"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "squircle", "iconLabels": true, "dock": ["phone", "messages", "camera", "maps"] },
+    "keyboard": { "keyStyle": "flat", "haptics": true, "keySound": false }
+  }
+}

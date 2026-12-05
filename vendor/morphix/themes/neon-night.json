@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "neon-night",
+    "name": "Неоновая ночь",
+    "author": "morphix",
+    "description": "Ночной город на старой палитре Morphix: лайм и фиолетовый, иней, собранные углы, быстрый отклик.",
+    "tags": ["dark", "frost", "night", "lime"]
+  },
+  "colors": {
+    "background": "#0E0F1A",
+    "surface": "#171933",
+    "text": "#F3F1EC",
+    "textMuted": "#B8BCD6",
+    "accent": "#C8F560",
+    "accent2": "#7C5CFF"
+  },
+  "material": { "type": "frost", "blur": 40, "opacity": 0.58, "noise": 0.08, "edge": 0.5, "tint": 0.12, "shadow": "deep", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 4, "md": 10, "lg": 14, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "compact", "iconShape": "rounded", "stroke": 1.75 },
+  "typography": { "display": "Unbounded", "text": "Manrope", "scale": [12, 14, 15, 19, 26, 38], "pair": "unbounded-manrope", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 1.25, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "spring": { "stiffness": 420, "damping": 30 }, "style": "snappy", "reduce": false },
+  "sound": { "pack": "deep-keys", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "mesh", "colors": ["#0E0F1A", "#2A2266", "#2F3B12"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["shuffle", "prev", "play", "next", "repeat"], "artwork": "rounded", "visualizer": "glow", "lyrics": "karaoke" },
+    "island": { "position": "top-center", "idleWidth": 160, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.45 }, "widgets": ["clock", "music", "system"], "accentBorders": true },
+    "launcher": { "columns": 5, "iconShape": "rounded", "iconLabels": false, "dock": ["phone", "messages", "camera", "music"] },
+    "keyboard": { "keyStyle": "frost", "haptics": true, "keySound": true }
+  }
+}

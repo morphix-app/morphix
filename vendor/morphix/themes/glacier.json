@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "glacier",
+    "name": "Ледник",
+    "author": "morphix",
+    "description": "Глубокий ледник: синее в чёрном, плотный иней, сдержанные синие кромки.",
+    "tags": ["dark", "frost", "ice", "cool"]
+  },
+  "colors": {
+    "background": "#0B1117",
+    "surface": "#131C25",
+    "text": "#E6F1F6",
+    "textMuted": "#8EA3B3",
+    "accent": "#7FD3F0",
+    "accent2": "#3E8FC4"
+  },
+  "material": { "type": "frost", "blur": 36, "opacity": 0.62, "noise": 0.04, "edge": 0.6, "tint": 0.12, "shadow": "deep", "pattern": "frost" },
+  "geometry": { "radius": { "sm": 6, "md": 12, "lg": 18, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "squircle", "stroke": 1.5 },
+  "typography": { "display": "Geologica", "text": "Manrope", "scale": [12, 14, 16, 20, 28, 40], "pair": "geologica-manrope", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.9, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 260, "damping": 28 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "frost", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#0B1117", "#10202C"], "angle": 200, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "shuffle", "repeat"], "artwork": "rounded", "visualizer": "wave", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 170, "expandOn": "hover", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.55 }, "widgets": ["clock", "weather", "calendar"], "accentBorders": true },
+    "launcher": { "columns": 4, "iconShape": "squircle", "iconLabels": true, "dock": ["phone", "messages", "camera", "maps"] },
+    "keyboard": { "keyStyle": "frost", "haptics": true, "keySound": true }
+  }
+}

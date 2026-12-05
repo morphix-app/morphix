@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "cassette",
+    "name": "Кассета",
+    "author": "morphix",
+    "description": "Магнитофонная кассета: тёмный пластик, оранжевая наклейка, бирюзовая полоска.",
+    "tags": ["dark", "solid", "retro", "music"]
+  },
+  "colors": {
+    "background": "#18171B",
+    "surface": "#232227",
+    "text": "#EFE9DF",
+    "textMuted": "#A59F95",
+    "accent": "#E9A45B",
+    "accent2": "#6FA3A8"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.07, "edge": 0.3, "tint": 0.05, "shadow": "soft", "pattern": "dots" },
+  "geometry": { "radius": { "sm": 4, "md": 8, "lg": 12, "pill": 999 }, "spacing": 8, "borderWidth": 2, "density": "cozy", "iconShape": "rounded", "stroke": 2 },
+  "typography": { "display": "Exo 2", "text": "Onest", "scale": [12, 14, 16, 20, 28, 40], "pair": "exo-onest", "weight": "bold", "letterSpacing": 0 },
+  "motion": { "speed": 1, "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)", "spring": { "stiffness": 260, "damping": 15 }, "style": "bouncy", "reduce": false },
+  "sound": { "pack": "tape", "volume": 0.4, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#18171B", "#2A2420"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "repeat", "shuffle"], "artwork": "rounded", "visualizer": "bars", "lyrics": "karaoke" },
+    "island": { "position": "top-center", "idleWidth": 200, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.2 }, "widgets": ["music", "clock"], "accentBorders": true },
+    "launcher": { "columns": 4, "iconShape": "rounded", "iconLabels": true, "dock": ["phone", "music", "camera", "messages"] },
+    "keyboard": { "keyStyle": "solid", "haptics": true, "keySound": true }
+  }
+}

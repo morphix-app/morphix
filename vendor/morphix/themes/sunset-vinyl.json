@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "sunset-vinyl",
+    "name": "Закатный винил",
+    "author": "morphix",
+    "description": "Тёплый тёмный, оранжевый и роза, крупное зерно — как конверт старой пластинки.",
+    "tags": ["dark", "solid", "warm", "music", "retro"]
+  },
+  "colors": {
+    "background": "#1C1416",
+    "surface": "#2A1E21",
+    "text": "#F6EBDD",
+    "textMuted": "#B9A595",
+    "accent": "#EE8A5E",
+    "accent2": "#D97A93"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.1, "edge": 0.25, "tint": 0.1, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 12, "md": 20, "lg": 32, "pill": 999 }, "spacing": 8, "borderWidth": 0, "density": "roomy", "iconShape": "squircle", "stroke": 1.75 },
+  "typography": { "display": "Onest", "text": "Golos Text", "scale": [12, 14, 16, 21, 30, 46], "pair": "golos-onest", "weight": "bold", "letterSpacing": 0 },
+  "motion": { "speed": 0.8, "easing": "cubic-bezier(0.33, 1, 0.68, 1)", "spring": { "stiffness": 180, "damping": 20 }, "style": "bouncy", "reduce": false },
+  "sound": { "pack": "vinyl-crackle", "volume": 0.45, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#1C1416", "#3A1F22", "#1C1416"], "angle": 200, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["repeat", "prev", "play", "next", "like"], "artwork": "vinyl", "visualizer": "glow", "lyrics": "karaoke" },
+    "island": { "position": "top-center", "idleWidth": 220, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.3 }, "widgets": ["music", "clock"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "squircle", "iconLabels": true, "dock": ["phone", "music", "camera", "messages"] },
+    "keyboard": { "keyStyle": "solid", "haptics": true, "keySound": true }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "dune",
+    "name": "Дюна",
+    "author": "morphix",
+    "description": "Песчаные дюны в полдень: светлый песок, обожжённая глина и сухая олива.",
+    "tags": ["light", "solid", "nature", "warm"]
+  },
+  "colors": {
+    "background": "#F1E6D6",
+    "surface": "#F9F2E7",
+    "text": "#2E2418",
+    "textMuted": "#6E5D47",
+    "accent": "#A65A2A",
+    "accent2": "#7A8C5A"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.06, "edge": 0.45, "tint": 0, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 8, "md": 14, "lg": 22, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "rounded", "stroke": 1.5 },
+  "typography": { "display": "Geologica", "text": "Manrope", "scale": [12, 14, 16, 20, 28, 40], "pair": "geologica-manrope", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.85, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 200, "damping": 26 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "soft-clicks", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#F1E6D6", "#E8D5BC"], "angle": 200, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "like"], "artwork": "rounded", "visualizer": "none", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 190, "expandOn": "click", "showWhenIdle": false },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.2 }, "widgets": ["weather", "clock", "calendar"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "rounded", "iconLabels": true, "dock": ["phone", "messages", "camera", "maps"] },
+    "keyboard": { "keyStyle": "flat", "haptics": true, "keySound": false }
+  }
+}

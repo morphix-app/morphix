@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "slate",
+    "name": "Сланец",
+    "author": "morphix",
+    "description": "Мокрый сланец: сине-серый камень, спокойный голубой и латунная деталь.",
+    "tags": ["dark", "solid", "work", "calm"]
+  },
+  "colors": {
+    "background": "#101418",
+    "surface": "#1A2027",
+    "text": "#E5EAF0",
+    "textMuted": "#94A0AE",
+    "accent": "#8FB7E0",
+    "accent2": "#B6A27A"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.04, "edge": 0.3, "tint": 0, "shadow": "soft", "pattern": "lines" },
+  "geometry": { "radius": { "sm": 4, "md": 8, "lg": 12, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "compact", "iconShape": "rounded", "stroke": 1.5 },
+  "typography": { "display": "Inter Tight", "text": "Inter", "scale": [11, 13, 15, 18, 24, 34], "pair": "inter-tight", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 1.1, "easing": "cubic-bezier(0.4, 0, 0.2, 1)", "spring": { "stiffness": 380, "damping": 34 }, "style": "snappy", "reduce": false },
+  "sound": { "pack": "dry-clicks", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "noise", "colors": ["#101418"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "queue"], "artwork": "square", "visualizer": "bars", "lyrics": "off" },
+    "island": { "position": "top-center", "idleWidth": 150, "expandOn": "hover", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "left", "transparency": 0.1 }, "widgets": ["clock", "calendar", "system"], "accentBorders": true },
+    "launcher": { "columns": 5, "iconShape": "rounded", "iconLabels": true, "dock": ["phone", "mail", "calendar", "browser"] },
+    "keyboard": { "keyStyle": "flat", "haptics": true, "keySound": false }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "graphite",
+    "name": "Графит",
+    "author": "morphix",
+    "description": "Строгий металл: графит, шлифованная сталь, тонкие кромки, без лишнего блеска.",
+    "tags": ["dark", "metal", "minimal", "work"]
+  },
+  "colors": {
+    "background": "#141516",
+    "surface": "#1F2123",
+    "text": "#E8E9EA",
+    "textMuted": "#9A9FA5",
+    "accent": "#B9C3CF",
+    "accent2": "#6F7B8A"
+  },
+  "material": { "type": "metal", "blur": 8, "opacity": 0.94, "noise": 0.03, "edge": 0.45, "tint": 0, "shadow": "soft", "pattern": "lines" },
+  "geometry": { "radius": { "sm": 3, "md": 6, "lg": 10, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "compact", "iconShape": "squircle", "stroke": 1.5 },
+  "typography": { "display": "Inter Tight", "text": "Inter", "scale": [11, 13, 15, 18, 24, 34], "pair": "inter-tight", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 1.1, "easing": "cubic-bezier(0.4, 0, 0.2, 1)", "spring": { "stiffness": 380, "damping": 34 }, "style": "snappy", "reduce": false },
+  "sound": { "pack": "metal-ticks", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#141516", "#1D1F22"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "queue"], "artwork": "square", "visualizer": "bars", "lyrics": "off" },
+    "island": { "position": "top-center", "idleWidth": 150, "expandOn": "hover", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "left", "transparency": 0.15 }, "widgets": ["clock", "system", "calendar"], "accentBorders": true },
+    "launcher": { "columns": 5, "iconShape": "squircle", "iconLabels": false, "dock": ["phone", "mail", "calendar", "browser"] },
+    "keyboard": { "keyStyle": "metal", "haptics": true, "keySound": true }
+  }
+}

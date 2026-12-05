@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "polar-night",
+    "name": "Полярная ночь",
+    "author": "morphix",
+    "description": "Ночь без рассвета: густой синий, лунный лёд, тихие анимации и минимум света.",
+    "tags": ["dark", "frost", "ice", "night", "calm"]
+  },
+  "colors": {
+    "background": "#070912",
+    "surface": "#0F1322",
+    "text": "#E8ECF6",
+    "textMuted": "#8C95AE",
+    "accent": "#B4C8FF",
+    "accent2": "#6E86D8"
+  },
+  "material": { "type": "frost", "blur": 24, "opacity": 0.74, "noise": 0.03, "edge": 0.4, "tint": 0.06, "shadow": "deep", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 8, "md": 14, "lg": 20, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "squircle", "stroke": 1.25 },
+  "typography": { "display": "Commissioner", "text": "Inter", "scale": [12, 14, 16, 20, 27, 38], "pair": "commissioner-inter", "weight": "light", "letterSpacing": 0.01 },
+  "motion": { "speed": 0.8, "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)", "spring": { "stiffness": 170, "damping": 26 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "deep-keys", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#070912", "#0E1530", "#070912"], "angle": 180, "image": "", "dim": 0.1, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "lyrics"], "artwork": "rounded", "visualizer": "none", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 150, "expandOn": "click", "showWhenIdle": false },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.7 }, "widgets": ["clock", "calendar"], "accentBorders": false },
+    "launcher": { "columns": 5, "iconShape": "squircle", "iconLabels": false, "dock": ["phone", "messages", "browser", "music"] },
+    "keyboard": { "keyStyle": "frost", "haptics": true, "keySound": false }
+  }
+}

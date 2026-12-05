@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "aurora",
+    "name": "Сияние",
+    "author": "morphix",
+    "description": "Северное сияние над льдом: мятный и холодный синий, мягкие пятна света только в обоях.",
+    "tags": ["dark", "glass", "ice", "night"]
+  },
+  "colors": {
+    "background": "#090D12",
+    "surface": "#111821",
+    "text": "#ECF4F3",
+    "textMuted": "#8FA3A6",
+    "accent": "#8FF0D2",
+    "accent2": "#7AA8F0"
+  },
+  "material": { "type": "glass", "blur": 32, "opacity": 0.6, "noise": 0.02, "edge": 0.5, "tint": 0.1, "shadow": "soft", "pattern": "none" },
+  "geometry": { "radius": { "sm": 10, "md": 18, "lg": 26, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "roomy", "iconShape": "circle", "stroke": 1.5 },
+  "typography": { "display": "Unbounded", "text": "Manrope", "scale": [12, 14, 16, 21, 30, 44], "pair": "unbounded-manrope", "weight": "light", "letterSpacing": 0 },
+  "motion": { "speed": 0.85, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 200, "damping": 24 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "bubbles", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "mesh", "colors": ["#090D12", "#1E4B47", "#22355E", "#15302F"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["shuffle", "prev", "play", "next", "like"], "artwork": "circle", "visualizer": "glow", "lyrics": "karaoke" },
+    "island": { "position": "top-center", "idleWidth": 190, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.65 }, "widgets": ["music", "clock", "weather"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "circle", "iconLabels": true, "dock": ["phone", "messages", "camera", "music"] },
+    "keyboard": { "keyStyle": "glass", "haptics": true, "keySound": true }
+  }
+}

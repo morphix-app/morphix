@@ -1,0 +1,769 @@
+{
+  "version": 1,
+  "default": "morphix",
+  "groups": [
+    {
+      "id": "brand",
+      "name": "Фирменные",
+      "description": "Morphix и настроения Друга"
+    },
+    {
+      "id": "dark",
+      "name": "Тёмные"
+    },
+    {
+      "id": "light",
+      "name": "Светлые"
+    },
+    {
+      "id": "warm",
+      "name": "Тёплые"
+    },
+    {
+      "id": "mono",
+      "name": "Монохром"
+    },
+    {
+      "id": "metal",
+      "name": "Металл"
+    },
+    {
+      "id": "paper",
+      "name": "Бумага"
+    },
+    {
+      "id": "retro",
+      "name": "Ретро"
+    },
+    {
+      "id": "nature",
+      "name": "Природа"
+    }
+  ],
+  "themes": [
+    {
+      "id": "morphix",
+      "name": "Morphix",
+      "group": "brand",
+      "tags": [
+        "dark",
+        "frost",
+        "ice",
+        "default"
+      ],
+      "file": "morphix.json",
+      "preview": {
+        "background": "#0D0B0C",
+        "surface": "#171314",
+        "text": "#F5EFEE",
+        "accent": "#FFFFFF",
+        "accent2": "#BDB6B4",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "friend-sleep",
+      "name": "Спит",
+      "group": "brand",
+      "tags": [
+        "dark",
+        "red",
+        "pixel",
+        "night",
+        "calm"
+      ],
+      "file": "friend-sleep.json",
+      "preview": {
+        "background": "#0A0B12",
+        "surface": "#12141F",
+        "text": "#ECEAF2",
+        "accent": "#E2615B",
+        "accent2": "#6E7BD8",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "friend-dance",
+      "name": "Танцует",
+      "group": "brand",
+      "tags": [
+        "dark",
+        "red",
+        "pixel",
+        "music",
+        "bright"
+      ],
+      "file": "friend-dance.json",
+      "preview": {
+        "background": "#0C0A0E",
+        "surface": "#17131B",
+        "text": "#F6EEF2",
+        "accent": "#FF4D6D",
+        "accent2": "#FFC23D",
+        "material": "glass"
+      }
+    },
+    {
+      "id": "friend-warm",
+      "name": "Греется",
+      "group": "brand",
+      "tags": [
+        "dark",
+        "red",
+        "pixel",
+        "warm",
+        "cozy"
+      ],
+      "file": "friend-warm.json",
+      "preview": {
+        "background": "#120D0A",
+        "surface": "#1C1511",
+        "text": "#F7EEE6",
+        "accent": "#FF8A3D",
+        "accent2": "#E04A3A",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "friend-morning",
+      "name": "Утро",
+      "group": "brand",
+      "tags": [
+        "light",
+        "red",
+        "pixel",
+        "day"
+      ],
+      "file": "friend-morning.json",
+      "preview": {
+        "background": "#F7F2EE",
+        "surface": "#FFFCFA",
+        "text": "#1A1213",
+        "accent": "#C93C35",
+        "accent2": "#F2655F",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "obsidian",
+      "name": "Обсидиан",
+      "group": "dark",
+      "tags": [
+        "dark",
+        "glass",
+        "minimal"
+      ],
+      "file": "obsidian.json",
+      "preview": {
+        "background": "#0B0B0D",
+        "surface": "#151518",
+        "text": "#EDEDEF",
+        "accent": "#D7D2C8",
+        "accent2": "#7E7A73",
+        "material": "glass"
+      }
+    },
+    {
+      "id": "midnight-ink",
+      "name": "Чернила",
+      "group": "dark",
+      "tags": [
+        "dark",
+        "frost",
+        "night",
+        "writing"
+      ],
+      "file": "midnight-ink.json",
+      "preview": {
+        "background": "#0C0F1C",
+        "surface": "#151A2E",
+        "text": "#E9EBF4",
+        "accent": "#9AA8FF",
+        "accent2": "#C59BEA",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "neon-night",
+      "name": "Неоновая ночь",
+      "group": "dark",
+      "tags": [
+        "dark",
+        "frost",
+        "night",
+        "lime"
+      ],
+      "file": "neon-night.json",
+      "preview": {
+        "background": "#0E0F1A",
+        "surface": "#171933",
+        "text": "#F3F1EC",
+        "accent": "#C8F560",
+        "accent2": "#7C5CFF",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "lime",
+      "name": "Лайм",
+      "group": "dark",
+      "tags": [
+        "dark",
+        "glass",
+        "lime",
+        "classic"
+      ],
+      "file": "lime.json",
+      "preview": {
+        "background": "#0E0F1A",
+        "surface": "#171933",
+        "text": "#F3F1EC",
+        "accent": "#C8F560",
+        "accent2": "#7C5CFF",
+        "material": "glass"
+      }
+    },
+    {
+      "id": "slate",
+      "name": "Сланец",
+      "group": "dark",
+      "tags": [
+        "dark",
+        "solid",
+        "work",
+        "calm"
+      ],
+      "file": "slate.json",
+      "preview": {
+        "background": "#101418",
+        "surface": "#1A2027",
+        "text": "#E5EAF0",
+        "accent": "#8FB7E0",
+        "accent2": "#B6A27A",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "glacier",
+      "name": "Ледник",
+      "group": "dark",
+      "tags": [
+        "dark",
+        "frost",
+        "ice",
+        "cool"
+      ],
+      "file": "glacier.json",
+      "preview": {
+        "background": "#0B1117",
+        "surface": "#131C25",
+        "text": "#E6F1F6",
+        "accent": "#7FD3F0",
+        "accent2": "#3E8FC4",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Сияние",
+      "group": "dark",
+      "tags": [
+        "dark",
+        "glass",
+        "ice",
+        "night"
+      ],
+      "file": "aurora.json",
+      "preview": {
+        "background": "#090D12",
+        "surface": "#111821",
+        "text": "#ECF4F3",
+        "accent": "#8FF0D2",
+        "accent2": "#7AA8F0",
+        "material": "glass"
+      }
+    },
+    {
+      "id": "polar-night",
+      "name": "Полярная ночь",
+      "group": "dark",
+      "tags": [
+        "dark",
+        "frost",
+        "ice",
+        "night",
+        "calm"
+      ],
+      "file": "polar-night.json",
+      "preview": {
+        "background": "#070912",
+        "surface": "#0F1322",
+        "text": "#E8ECF6",
+        "accent": "#B4C8FF",
+        "accent2": "#6E86D8",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "arctic",
+      "name": "Арктика",
+      "group": "light",
+      "tags": [
+        "light",
+        "frost",
+        "cool",
+        "clean"
+      ],
+      "file": "arctic.json",
+      "preview": {
+        "background": "#E8EFF3",
+        "surface": "#F7FAFC",
+        "text": "#14222E",
+        "accent": "#2A779E",
+        "accent2": "#7FA9BF",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "porcelain",
+      "name": "Фарфор",
+      "group": "light",
+      "tags": [
+        "light",
+        "solid",
+        "clean",
+        "work"
+      ],
+      "file": "porcelain.json",
+      "preview": {
+        "background": "#F4F5F7",
+        "surface": "#FFFFFF",
+        "text": "#161A22",
+        "accent": "#2F5FB8",
+        "accent2": "#8A6FD1",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "linen",
+      "name": "Лён",
+      "group": "light",
+      "tags": [
+        "light",
+        "solid",
+        "warm",
+        "calm"
+      ],
+      "file": "linen.json",
+      "preview": {
+        "background": "#F2EFE9",
+        "surface": "#FAF8F4",
+        "text": "#24221E",
+        "accent": "#6B5B95",
+        "accent2": "#B07D62",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "frost-light",
+      "name": "Иней",
+      "group": "light",
+      "tags": [
+        "light",
+        "frost",
+        "ice",
+        "day"
+      ],
+      "file": "frost-light.json",
+      "preview": {
+        "background": "#EEF3F7",
+        "surface": "#FAFCFD",
+        "text": "#0F1A24",
+        "accent": "#1F6F96",
+        "accent2": "#5FA9D6",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "sunset-vinyl",
+      "name": "Закатный винил",
+      "group": "warm",
+      "tags": [
+        "dark",
+        "solid",
+        "warm",
+        "music",
+        "retro"
+      ],
+      "file": "sunset-vinyl.json",
+      "preview": {
+        "background": "#1C1416",
+        "surface": "#2A1E21",
+        "text": "#F6EBDD",
+        "accent": "#EE8A5E",
+        "accent2": "#D97A93",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "ember",
+      "name": "Угли",
+      "group": "warm",
+      "tags": [
+        "dark",
+        "glass",
+        "warm",
+        "evening"
+      ],
+      "file": "ember.json",
+      "preview": {
+        "background": "#140E0C",
+        "surface": "#211714",
+        "text": "#F4EAE4",
+        "accent": "#F0956A",
+        "accent2": "#C2554A",
+        "material": "glass"
+      }
+    },
+    {
+      "id": "amber-lounge",
+      "name": "Янтарный зал",
+      "group": "warm",
+      "tags": [
+        "dark",
+        "frost",
+        "warm",
+        "evening"
+      ],
+      "file": "amber-lounge.json",
+      "preview": {
+        "background": "#17120B",
+        "surface": "#231B11",
+        "text": "#F3EADB",
+        "accent": "#E8B45C",
+        "accent2": "#B97C3E",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "wine",
+      "name": "Вино",
+      "group": "warm",
+      "tags": [
+        "dark",
+        "solid",
+        "warm",
+        "evening"
+      ],
+      "file": "wine.json",
+      "preview": {
+        "background": "#150C0F",
+        "surface": "#22141A",
+        "text": "#F3E7EA",
+        "accent": "#E58BA0",
+        "accent2": "#B58A5C",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "mono",
+      "name": "Моно",
+      "group": "mono",
+      "tags": [
+        "dark",
+        "solid",
+        "monochrome",
+        "minimal"
+      ],
+      "file": "mono.json",
+      "preview": {
+        "background": "#000000",
+        "surface": "#111111",
+        "text": "#FFFFFF",
+        "accent": "#FFFFFF",
+        "accent2": "#6B6B6B",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "ink",
+      "name": "Тушь",
+      "group": "mono",
+      "tags": [
+        "light",
+        "solid",
+        "monochrome",
+        "minimal"
+      ],
+      "file": "ink.json",
+      "preview": {
+        "background": "#FFFFFF",
+        "surface": "#F4F4F4",
+        "text": "#0A0A0A",
+        "accent": "#0A0A0A",
+        "accent2": "#7A7A7A",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "graphite",
+      "name": "Графит",
+      "group": "metal",
+      "tags": [
+        "dark",
+        "metal",
+        "minimal",
+        "work"
+      ],
+      "file": "graphite.json",
+      "preview": {
+        "background": "#141516",
+        "surface": "#1F2123",
+        "text": "#E8E9EA",
+        "accent": "#B9C3CF",
+        "accent2": "#6F7B8A",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "titanium",
+      "name": "Титан",
+      "group": "metal",
+      "tags": [
+        "dark",
+        "metal",
+        "cool",
+        "premium"
+      ],
+      "file": "titanium.json",
+      "preview": {
+        "background": "#16181B",
+        "surface": "#202328",
+        "text": "#ECEEF0",
+        "accent": "#C9D3DC",
+        "accent2": "#8C98A6",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "bronze",
+      "name": "Бронза",
+      "group": "metal",
+      "tags": [
+        "dark",
+        "metal",
+        "warm",
+        "premium"
+      ],
+      "file": "bronze.json",
+      "preview": {
+        "background": "#15110D",
+        "surface": "#211A14",
+        "text": "#F1E9DF",
+        "accent": "#D2A26E",
+        "accent2": "#8C6A4A",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "paper",
+      "name": "Бумага",
+      "group": "paper",
+      "tags": [
+        "light",
+        "solid",
+        "warm",
+        "reading"
+      ],
+      "file": "paper.json",
+      "preview": {
+        "background": "#F3EEE4",
+        "surface": "#FBF8F1",
+        "text": "#2A2520",
+        "accent": "#B0502A",
+        "accent2": "#3F6B5C",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "newsprint",
+      "name": "Газета",
+      "group": "paper",
+      "tags": [
+        "light",
+        "solid",
+        "reading",
+        "editorial"
+      ],
+      "file": "newsprint.json",
+      "preview": {
+        "background": "#ECEAE4",
+        "surface": "#F6F5F1",
+        "text": "#1C1B19",
+        "accent": "#9E2B25",
+        "accent2": "#3B4F6B",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "kraft",
+      "name": "Крафт",
+      "group": "paper",
+      "tags": [
+        "light",
+        "solid",
+        "warm",
+        "craft"
+      ],
+      "file": "kraft.json",
+      "preview": {
+        "background": "#E6D9C3",
+        "surface": "#F1E8D8",
+        "text": "#2B2216",
+        "accent": "#8A4B1F",
+        "accent2": "#4F6B3A",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "crt-amber",
+      "name": "Янтарный терминал",
+      "group": "retro",
+      "tags": [
+        "dark",
+        "solid",
+        "retro",
+        "terminal"
+      ],
+      "file": "crt-amber.json",
+      "preview": {
+        "background": "#0E0B06",
+        "surface": "#17130B",
+        "text": "#F2DFB8",
+        "accent": "#FFB547",
+        "accent2": "#C98A2E",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "cassette",
+      "name": "Кассета",
+      "group": "retro",
+      "tags": [
+        "dark",
+        "solid",
+        "retro",
+        "music"
+      ],
+      "file": "cassette.json",
+      "preview": {
+        "background": "#18171B",
+        "surface": "#232227",
+        "text": "#EFE9DF",
+        "accent": "#E9A45B",
+        "accent2": "#6FA3A8",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "forest",
+      "name": "Хвоя",
+      "group": "nature",
+      "tags": [
+        "dark",
+        "glass",
+        "nature",
+        "calm"
+      ],
+      "file": "forest.json",
+      "preview": {
+        "background": "#0F1A14",
+        "surface": "#18271E",
+        "text": "#EDF1E8",
+        "accent": "#9CC48A",
+        "accent2": "#D9B26A",
+        "material": "glass"
+      }
+    },
+    {
+      "id": "fjord",
+      "name": "Фьорд",
+      "group": "nature",
+      "tags": [
+        "dark",
+        "frost",
+        "nature",
+        "cool"
+      ],
+      "file": "fjord.json",
+      "preview": {
+        "background": "#0C1416",
+        "surface": "#142024",
+        "text": "#E7F0F0",
+        "accent": "#79C7C2",
+        "accent2": "#5E8FB0",
+        "material": "frost"
+      }
+    },
+    {
+      "id": "moss",
+      "name": "Мох",
+      "group": "nature",
+      "tags": [
+        "dark",
+        "solid",
+        "nature",
+        "calm"
+      ],
+      "file": "moss.json",
+      "preview": {
+        "background": "#121410",
+        "surface": "#1C1F18",
+        "text": "#ECEEE4",
+        "accent": "#B7C77E",
+        "accent2": "#7F9A6A",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "sage",
+      "name": "Шалфей",
+      "group": "nature",
+      "tags": [
+        "light",
+        "solid",
+        "nature",
+        "calm"
+      ],
+      "file": "sage.json",
+      "preview": {
+        "background": "#E9EEE6",
+        "surface": "#F5F8F3",
+        "text": "#1B2419",
+        "accent": "#3F6E47",
+        "accent2": "#9A7B3F",
+        "material": "solid"
+      }
+    },
+    {
+      "id": "dune",
+      "name": "Дюна",
+      "group": "nature",
+      "tags": [
+        "light",
+        "solid",
+        "nature",
+        "warm"
+      ],
+      "file": "dune.json",
+      "preview": {
+        "background": "#F1E6D6",
+        "surface": "#F9F2E7",
+        "text": "#2E2418",
+        "accent": "#A65A2A",
+        "accent2": "#7A8C5A",
+        "material": "solid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "wine",
+    "name": "Вино",
+    "author": "morphix",
+    "description": "Бордо и тёмный бархат: розовый блик и золотистая пробка.",
+    "tags": ["dark", "solid", "warm", "evening"]
+  },
+  "colors": {
+    "background": "#150C0F",
+    "surface": "#22141A",
+    "text": "#F3E7EA",
+    "textMuted": "#AC939A",
+    "accent": "#E58BA0",
+    "accent2": "#B58A5C"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.06, "edge": 0.3, "tint": 0.08, "shadow": "deep", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 6, "md": 12, "lg": 18, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "rounded", "stroke": 1.5 },
+  "typography": { "display": "Cormorant Garamond", "text": "Literata", "scale": [12, 14, 16, 21, 30, 44], "pair": "cormorant-literata", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.85, "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)", "spring": { "stiffness": 190, "damping": 26 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "soft-clicks", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#150C0F", "#2A1219"], "angle": 200, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "lyrics"], "artwork": "rounded", "visualizer": "none", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 180, "expandOn": "click", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.4 }, "widgets": ["music", "calendar", "clock"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "rounded", "iconLabels": true, "dock": ["phone", "messages", "music", "camera"] },
+    "keyboard": { "keyStyle": "solid", "haptics": true, "keySound": false }
+  }
+}

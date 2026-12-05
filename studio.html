@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" class="booting" data-mx-theme="morphix" data-mx-scheme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Студия тем — Morphix</title>
+  <meta name="description" content="Собери свою тему Morphix прямо в браузере: цвета, материалы, шрифты, анимации и обои. Сразу видно на всех приложениях, а спрайт меняется вместе с темой.">
+  <meta name="theme-color" content="#0D0B0C">
+  <link rel="icon" href="./vendor/morphix/brand/icons/favicon/morphix.ico" sizes="any">
+  <link rel="icon" href="./vendor/morphix/brand/icons/morphix-app-small.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./vendor/morphix/brand/icons/png/morphix-256.png">
+  <link rel="stylesheet" href="./vendor/morphix/fonts/fonts.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./assets/studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header" data-site-header></header>
+  <main id="main" class="wrap">
+    <div class="page-head" style="padding-bottom:24px">
+      <div class="page-head__title"><i class="mark mark--morphix"></i><h1 class="h2">Студия тем</h1></div>
+      <p class="lead">Тот же редактор, что в приложениях. Что соберёшь тут, откроется в плеере, острове, на Windows, в лаунчере и клавиатуре — файлом <code>.morphix.json</code> или кодом.</p>
+    </div>
+    <div class="studio">
+      <aside class="panel studio__side" aria-label="Настройки темы">
+        <div class="studio__tabs" role="tablist" data-tabs></div>
+        <div data-panes></div>
+      </aside>
+      <div class="studio__main">
+        <div class="studio__bar">
+          <div class="studio__who"><span class="studio__sprite" data-sw></span><label class="studio__name"><span class="sr">Название темы</span><input class="input" maxlength="48" data-name><span class="studio__id" data-sprite-id></span></label></div>
+          <div class="studio__actions">
+            <button class="btn btn--sm" type="button" data-act="undo" title="Отменить (Ctrl+Z)" aria-label="Отменить"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 5 11l4 4M5 11h9a5 5 0 0 1 0 10h-2"/></svg></button>
+            <button class="btn btn--sm" type="button" data-act="photo">Из фото</button>
+            <button class="btn btn--sm" type="button" data-act="random">Случайная</button>
+            <button class="btn btn--sm" type="button" data-act="reset">Сбросить</button>
+            <button class="btn btn--sm" type="button" data-act="download">Скачать</button>
+            <button class="btn btn--sm btn--accent" type="button" data-act="save">Сохранить в «Мои темы»</button>
+          </div>
+        </div>
+        <div class="studio-stage" data-stage>
+          <div class="v-windows" data-k="windows"></div>
+          <div class="v-launcher" data-k="launcher"></div>
+          <div class="v-player" data-k="player"></div>
+          <div class="v-keyboard" data-k="keyboard"></div>
+          <div class="v-island" data-k="island"></div>
+        </div>
+        <div class="stage-legend" aria-hidden="true" data-legend></div>
+        <div class="studio-tools">
+          <section class="panel studio-code studio-sprites" data-my-sprites>
+            <div class="ctl__label"><span>Мои спрайты</span><b>выпадают в Morphix для Windows</b></div>
+            <div data-spr-body></div>
+          </section>
+          <section class="panel studio-code">
+            <div class="ctl__label"><span>Код темы</span><b>только отличия от фирменной</b></div>
+            <div class="studio-code__row"><input class="input" readonly data-code aria-label="Код темы"><button class="btn btn--sm" type="button" data-act="copy-code">Копировать</button></div>
+            <div class="studio-code__row"><input class="input" placeholder="Вставь код mx1.… или ссылку" data-import aria-label="Импорт кода"><button class="btn btn--sm" type="button" data-act="import-code">Открыть</button></div>
+            <div class="chips">
+              <button class="chip" type="button" data-act="copy-link">Скопировать ссылку</button>
+              <button class="chip" type="button" data-act="site">Поставить на сайт</button>
+              <label class="chip" style="cursor:pointer">Открыть файл .morphix.json<input type="file" accept=".json,application/json" data-file hidden></label>
+            </div>
+          </section>
+          <section class="panel studio-code">
+            <div class="ctl__label"><span>Смешать две темы</span><b data-mix-out>50 / 50</b></div>
+            <div class="mix-row"><select class="select" data-mix-a aria-label="Первая тема"></select><select class="select" data-mix-b aria-label="Вторая тема"></select></div>
+            <input type="range" min="0" max="100" value="50" data-mix-t aria-label="Пропорция смеси">
+            <div class="chips"><button class="chip is-on" type="button" data-act="mix">Смешать в редактор</button><span class="tiny">Цвета и числа смешаются плавно, шрифты возьмутся у той, что ближе.</span></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "crt-amber",
+    "name": "Янтарный терминал",
+    "author": "morphix",
+    "description": "Монитор восьмидесятых: янтарный люминофор на чёрном, строки развёртки, моноширинный шрифт.",
+    "tags": ["dark", "solid", "retro", "terminal"]
+  },
+  "colors": {
+    "background": "#0E0B06",
+    "surface": "#17130B",
+    "text": "#F2DFB8",
+    "textMuted": "#A8946B",
+    "accent": "#FFB547",
+    "accent2": "#C98A2E"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.08, "edge": 0.2, "tint": 0.1, "shadow": "none", "pattern": "lines" },
+  "geometry": { "radius": { "sm": 2, "md": 4, "lg": 6, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "compact", "iconShape": "square", "stroke": 1.5 },
+  "typography": { "display": "JetBrains Mono", "text": "JetBrains Mono", "scale": [12, 13, 15, 18, 24, 34], "pair": "jetbrains-mono", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 1, "easing": "linear", "spring": { "stiffness": 600, "damping": 60 }, "style": "none", "reduce": false },
+  "sound": { "pack": "tape", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "solid", "colors": ["#0E0B06"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "repeat"], "artwork": "square", "visualizer": "bars", "lyrics": "off" },
+    "island": { "position": "top-left", "idleWidth": 140, "expandOn": "click", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "left", "transparency": 0 }, "widgets": ["clock", "system"], "accentBorders": true },
+    "launcher": { "columns": 5, "iconShape": "square", "iconLabels": true, "dock": ["phone", "messages", "browser", "notes"] },
+    "keyboard": { "keyStyle": "outline", "haptics": false, "keySound": true }
+  }
+}

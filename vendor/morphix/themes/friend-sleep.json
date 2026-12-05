@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "friend-sleep",
+    "name": "Спит",
+    "author": "morphix",
+    "description": "Друг уснул. Тёмно-синий, красный еле тлеет, всё двигается медленно — сиди хоть до утра.",
+    "tags": [
+      "dark",
+      "red",
+      "pixel",
+      "night",
+      "calm"
+    ]
+  },
+  "colors": {
+    "background": "#0A0B12",
+    "surface": "#12141F",
+    "text": "#ECEAF2",
+    "textMuted": "#8F8FA6",
+    "accent": "#E2615B",
+    "accent2": "#6E7BD8"
+  },
+  "material": {
+    "type": "frost",
+    "blur": 26,
+    "opacity": 0.74,
+    "noise": 0.03,
+    "edge": 0.4,
+    "tint": 0.06,
+    "shadow": "deep",
+    "pattern": "grain"
+  },
+  "geometry": {
+    "radius": {
+      "sm": 8,
+      "md": 14,
+      "lg": 22,
+      "pill": 999
+    },
+    "spacing": 8,
+    "borderWidth": 1,
+    "density": "cozy",
+    "iconShape": "squircle",
+    "stroke": 1.5
+  },
+  "typography": {
+    "display": "Unbounded",
+    "text": "Manrope",
+    "scale": [
+      12,
+      14,
+      16,
+      20,
+      28,
+      40
+    ],
+    "pair": "unbounded-manrope",
+    "weight": "regular",
+    "letterSpacing": 0
+  },
+  "motion": {
+    "speed": 0.8,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "spring": {
+      "stiffness": 220,
+      "damping": 32
+    },
+    "style": "calm",
+    "reduce": false
+  },
+  "sound": {
+    "pack": "pixel",
+    "volume": 0.25,
+    "clicks": "default",
+    "notify": "default",
+    "success": "default"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#0A0B12",
+      "#0E1020",
+      "#171222"
+    ],
+    "angle": 170,
+    "image": "",
+    "dim": 0,
+    "blur": 0
+  },
+  "layout": {
+    "player": {
+      "controlsOrder": [
+        "shuffle",
+        "prev",
+        "play",
+        "next",
+        "repeat"
+      ],
+      "artwork": "rounded",
+      "visualizer": "wave",
+      "lyrics": "karaoke"
+    },
+    "island": {
+      "position": "top-center",
+      "idleWidth": 180,
+      "expandOn": "activity",
+      "showWhenIdle": true
+    },
+    "windows": {
+      "taskbar": {
+        "align": "center",
+        "transparency": 0.6
+      },
+      "widgets": [
+        "clock",
+        "music",
+        "weather"
+      ],
+      "accentBorders": false
+    },
+    "launcher": {
+      "columns": 4,
+      "iconShape": "squircle",
+      "iconLabels": true,
+      "dock": [
+        "phone",
+        "messages",
+        "camera",
+        "browser"
+      ]
+    },
+    "keyboard": {
+      "keyStyle": "frost",
+      "haptics": true,
+      "keySound": true
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "obsidian",
+    "name": "Обсидиан",
+    "author": "morphix",
+    "description": "Вулканическое стекло: глубокий чёрный, тёплый серый акцент, глянцевая тень.",
+    "tags": ["dark", "glass", "minimal"]
+  },
+  "colors": {
+    "background": "#0B0B0D",
+    "surface": "#151518",
+    "text": "#EDEDEF",
+    "textMuted": "#9A9AA3",
+    "accent": "#D7D2C8",
+    "accent2": "#7E7A73"
+  },
+  "material": { "type": "glass", "blur": 20, "opacity": 0.78, "noise": 0.02, "edge": 0.35, "tint": 0, "shadow": "deep", "pattern": "none" },
+  "geometry": { "radius": { "sm": 6, "md": 10, "lg": 16, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "rounded", "stroke": 1.5 },
+  "typography": { "display": "Inter Tight", "text": "Inter", "scale": [12, 14, 15, 19, 26, 38], "pair": "inter-tight", "weight": "regular", "letterSpacing": -0.01 },
+  "motion": { "speed": 1.15, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "spring": { "stiffness": 420, "damping": 32 }, "style": "snappy", "reduce": false },
+  "sound": { "pack": "deep-keys", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "solid", "colors": ["#0B0B0D"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "queue"], "artwork": "square", "visualizer": "bars", "lyrics": "off" },
+    "island": { "position": "top-center", "idleWidth": 160, "expandOn": "hover", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.35 }, "widgets": ["clock", "music", "system"], "accentBorders": false },
+    "launcher": { "columns": 5, "iconShape": "rounded", "iconLabels": false, "dock": ["phone", "messages", "camera", "browser"] },
+    "keyboard": { "keyStyle": "solid", "haptics": true, "keySound": true }
+  }
+}

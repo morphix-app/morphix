@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "midnight-ink",
+    "name": "Чернила",
+    "author": "morphix",
+    "description": "Фиолетовые чернила на тёмно-синей бумаге: мягкий барвинок и сирень.",
+    "tags": ["dark", "frost", "night", "writing"]
+  },
+  "colors": {
+    "background": "#0C0F1C",
+    "surface": "#151A2E",
+    "text": "#E9EBF4",
+    "textMuted": "#9298B4",
+    "accent": "#9AA8FF",
+    "accent2": "#C59BEA"
+  },
+  "material": { "type": "frost", "blur": 26, "opacity": 0.66, "noise": 0.05, "edge": 0.45, "tint": 0.1, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 8, "md": 14, "lg": 20, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "squircle", "stroke": 1.5 },
+  "typography": { "display": "Playfair Display", "text": "Manrope", "scale": [12, 14, 16, 20, 28, 42], "pair": "playfair-manrope", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.9, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 220, "damping": 26 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "soft-clicks", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#0C0F1C", "#1A1636"], "angle": 150, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "lyrics", "like"], "artwork": "rounded", "visualizer": "wave", "lyrics": "karaoke" },
+    "island": { "position": "top-center", "idleWidth": 180, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.5 }, "widgets": ["notes", "clock", "music"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "squircle", "iconLabels": true, "dock": ["phone", "messages", "notes", "music"] },
+    "keyboard": { "keyStyle": "frost", "haptics": true, "keySound": true }
+  }
+}

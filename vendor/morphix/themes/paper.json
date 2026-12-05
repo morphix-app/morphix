@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "paper",
+    "name": "Бумага",
+    "author": "morphix",
+    "description": "Тёплая бумага: светлый матовый фон, чернильный текст, терракота и бутылочно-зелёный.",
+    "tags": ["light", "solid", "warm", "reading"]
+  },
+  "colors": {
+    "background": "#F3EEE4",
+    "surface": "#FBF8F1",
+    "text": "#2A2520",
+    "textMuted": "#6B6257",
+    "accent": "#B0502A",
+    "accent2": "#3F6B5C"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.06, "edge": 0.4, "tint": 0, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 4, "md": 8, "lg": 14, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "rounded", "stroke": 1.5 },
+  "typography": { "display": "Lora", "text": "Golos Text", "scale": [12, 14, 16, 20, 28, 40], "pair": "lora-golos", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.9, "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)", "spring": { "stiffness": 220, "damping": 28 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "paper-taps", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "noise", "colors": ["#F3EEE4"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "lyrics"], "artwork": "square", "visualizer": "none", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 200, "expandOn": "click", "showWhenIdle": false },
+    "windows": { "taskbar": { "align": "left", "transparency": 0 }, "widgets": ["calendar", "notes", "weather"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "rounded", "iconLabels": true, "dock": ["phone", "messages", "notes", "browser"] },
+    "keyboard": { "keyStyle": "flat", "haptics": true, "keySound": false }
+  }
+}

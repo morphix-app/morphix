@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "ink",
+    "name": "Тушь",
+    "author": "morphix",
+    "description": "Тушь на белом листе: чистый контраст, тонкие линии, ничего лишнего.",
+    "tags": ["light", "solid", "monochrome", "minimal"]
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F4F4F4",
+    "text": "#0A0A0A",
+    "textMuted": "#595959",
+    "accent": "#0A0A0A",
+    "accent2": "#7A7A7A"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0, "edge": 0, "tint": 0, "shadow": "none", "pattern": "lines" },
+  "geometry": { "radius": { "sm": 2, "md": 4, "lg": 6, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "square", "stroke": 1.25 },
+  "typography": { "display": "JetBrains Mono", "text": "JetBrains Mono", "scale": [11, 13, 15, 18, 24, 34], "pair": "jetbrains-mono", "weight": "regular", "letterSpacing": -0.01 },
+  "motion": { "speed": 1.3, "easing": "cubic-bezier(0.4, 0, 0.2, 1)", "spring": { "stiffness": 520, "damping": 40 }, "style": "snappy", "reduce": false },
+  "sound": { "pack": "paper-taps", "volume": 0.25, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "solid", "colors": ["#FFFFFF"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "queue"], "artwork": "square", "visualizer": "none", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 130, "expandOn": "click", "showWhenIdle": false },
+    "windows": { "taskbar": { "align": "left", "transparency": 0 }, "widgets": ["clock", "notes"], "accentBorders": true },
+    "launcher": { "columns": 5, "iconShape": "square", "iconLabels": true, "dock": ["phone", "messages", "notes", "browser"] },
+    "keyboard": { "keyStyle": "outline", "haptics": true, "keySound": false }
+  }
+}

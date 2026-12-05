@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru" class="booting" data-mx-theme="morphix" data-mx-scheme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор тем — Morphix</title>
+  <meta name="description" content="Опиши настроение словами — получишь тему Morphix: цвета, шрифты, движение и свой пиксельный спрайт.">
+  <meta name="theme-color" content="#0D0B0C">
+  <link rel="icon" href="./vendor/morphix/brand/icons/favicon/morphix.ico" sizes="any">
+  <link rel="icon" href="./vendor/morphix/brand/icons/morphix-app-small.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./vendor/morphix/brand/icons/png/morphix-256.png">
+  <link rel="stylesheet" href="./vendor/morphix/fonts/fonts.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./assets/ai.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header" data-site-header></header>
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <div class="page-head__title"><i class="mark mark--ai"></i><h1 class="h1">Генератор тем</h1></div>
+      <p class="lead">Опиши настроение парой слов — получишь тему целиком: цвета, материал, шрифты, движение и свой спрайт. Допилить можно в Студии.</p>
+      <span class="note" data-source>Собирается прямо в браузере, интернет не нужен</span>
+    </div>
+    <div class="ai-layout">
+      <div class="ai-side" style="display:grid;gap:16px">
+        <form class="panel ai-form" data-form>
+          <label class="field"><span>Что за настроение?</span><textarea class="textarea" name="prompt" maxlength="280" placeholder="Например: тихий зимний вечер, тёплый свет из окна" data-prompt></textarea></label>
+          <div class="chips" data-examples></div>
+          <div class="ai-form__actions">
+            <button class="btn btn--accent" type="submit" data-go>Собрать тему</button>
+            <button class="btn" type="button" data-again disabled>Ещё вариант</button>
+          </div>
+        </form>
+        <div class="panel" style="padding:20px;display:grid;gap:12px">
+          <div class="ctl__label"><span>Уже собранные</span><button class="chip" type="button" data-clear hidden>Очистить</button></div>
+          <div class="ai-history" data-history></div>
+        </div>
+      </div>
+      <div class="ai-result" data-result hidden>
+        <div class="ai-result__head">
+          <div class="ai-result__sprite" data-sprite></div>
+          <div class="ai-result__title"><span class="eyebrow" data-how></span><h2 data-name style="margin-top:8px"></h2><p class="tiny" data-matched style="margin-top:6px"></p></div>
+          <div class="chips">
+            <button class="chip" type="button" data-act="apply">Поставить на сайт</button>
+            <a class="chip is-on" href="./studio.html" data-studio>Допилить в Студии</a>
+            <button class="chip" type="button" data-act="download">Скачать</button>
+            <button class="chip" type="button" data-act="code">Скопировать код</button>
+          </div>
+        </div>
+        <div class="ai-view" data-view><div class="v-island"></div><div class="v-player"></div><div class="v-launcher"></div></div>
+        <div class="colors-row" data-colors style="margin-top:0"></div>
+      </div>
+      <div class="empty" data-placeholder style="grid-column:auto;align-self:stretch;display:grid;place-items:center">Тут пока пусто. Опиши настроение — и тема появится на плеере, острове и лаунчере.</div>
+    </div>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

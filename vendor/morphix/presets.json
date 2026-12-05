@@ -1,0 +1,1408 @@
+{
+  "version": 1,
+  "description": "Готовые варианты для редакторов тем во всех приложениях Morphix. Источник — engine/presets.json; в приложения копирует tools/sync.mjs.",
+  "paletteOrder": [
+    "background",
+    "surface",
+    "text",
+    "textMuted",
+    "accent",
+    "accent2"
+  ],
+  "palettes": [
+    {
+      "id": "friend-sleep",
+      "name": "Спит",
+      "scheme": "dark",
+      "colors": [
+        "#0A0B12",
+        "#12141F",
+        "#ECEAF2",
+        "#8F8FA6",
+        "#E2615B",
+        "#6E7BD8"
+      ]
+    },
+    {
+      "id": "friend-dance",
+      "name": "Танцует",
+      "scheme": "dark",
+      "colors": [
+        "#0C0A0E",
+        "#17131B",
+        "#F6EEF2",
+        "#A898A6",
+        "#FF4D6D",
+        "#FFC23D"
+      ]
+    },
+    {
+      "id": "friend-warm",
+      "name": "Греется",
+      "scheme": "dark",
+      "colors": [
+        "#120D0A",
+        "#1C1511",
+        "#F7EEE6",
+        "#AE9C8E",
+        "#FF8A3D",
+        "#E04A3A"
+      ]
+    },
+    {
+      "id": "friend-morning",
+      "name": "Утро",
+      "scheme": "light",
+      "colors": [
+        "#F7F2EE",
+        "#FFFCFA",
+        "#1A1213",
+        "#6E5E5F",
+        "#C93C35",
+        "#F2655F"
+      ]
+    },
+    {
+      "id": "ice",
+      "name": "Morphix",
+      "scheme": "dark",
+      "colors": [
+        "#0D0B0C",
+        "#171314",
+        "#F5EFEE",
+        "#A89B9C",
+        "#FFFFFF",
+        "#BDB6B4"
+      ]
+    },
+    {
+      "id": "glacier",
+      "name": "Ледник",
+      "scheme": "dark",
+      "colors": [
+        "#0B1117",
+        "#131C25",
+        "#E6F1F6",
+        "#8EA3B3",
+        "#7FD3F0",
+        "#3E8FC4"
+      ]
+    },
+    {
+      "id": "aurora",
+      "name": "Сияние",
+      "scheme": "dark",
+      "colors": [
+        "#090D12",
+        "#111821",
+        "#ECF4F3",
+        "#8FA3A6",
+        "#8FF0D2",
+        "#7AA8F0"
+      ]
+    },
+    {
+      "id": "polar-night",
+      "name": "Полярная ночь",
+      "scheme": "dark",
+      "colors": [
+        "#070912",
+        "#0F1322",
+        "#E8ECF6",
+        "#8C95AE",
+        "#B4C8FF",
+        "#6E86D8"
+      ]
+    },
+    {
+      "id": "frost-light",
+      "name": "Иней",
+      "scheme": "light",
+      "colors": [
+        "#F5EFEE",
+        "#FAFCFD",
+        "#0F1A24",
+        "#4D5F6F",
+        "#1F6F96",
+        "#5FA9D6"
+      ]
+    },
+    {
+      "id": "lime",
+      "name": "Лайм",
+      "scheme": "dark",
+      "colors": [
+        "#0E0F1A",
+        "#171933",
+        "#F3F1EC",
+        "#B8BCD6",
+        "#C8F560",
+        "#7C5CFF"
+      ]
+    },
+    {
+      "id": "obsidian",
+      "name": "Обсидиан",
+      "scheme": "dark",
+      "colors": [
+        "#0B0B0D",
+        "#151518",
+        "#EDEDEF",
+        "#9A9AA3",
+        "#D7D2C8",
+        "#7E7A73"
+      ]
+    },
+    {
+      "id": "midnight-ink",
+      "name": "Чернила",
+      "scheme": "dark",
+      "colors": [
+        "#0C0F1C",
+        "#151A2E",
+        "#E9EBF4",
+        "#9298B4",
+        "#9AA8FF",
+        "#C59BEA"
+      ]
+    },
+    {
+      "id": "graphite",
+      "name": "Графит",
+      "scheme": "dark",
+      "colors": [
+        "#141516",
+        "#1F2123",
+        "#E8E9EA",
+        "#9A9FA5",
+        "#B9C3CF",
+        "#6F7B8A"
+      ]
+    },
+    {
+      "id": "titanium",
+      "name": "Титан",
+      "scheme": "dark",
+      "colors": [
+        "#16181B",
+        "#202328",
+        "#ECEEF0",
+        "#A0A6AE",
+        "#C9D3DC",
+        "#8C98A6"
+      ]
+    },
+    {
+      "id": "bronze",
+      "name": "Бронза",
+      "scheme": "dark",
+      "colors": [
+        "#15110D",
+        "#211A14",
+        "#F1E9DF",
+        "#A99A88",
+        "#D2A26E",
+        "#8C6A4A"
+      ]
+    },
+    {
+      "id": "ember",
+      "name": "Угли",
+      "scheme": "dark",
+      "colors": [
+        "#140E0C",
+        "#211714",
+        "#F4EAE4",
+        "#A89389",
+        "#F0956A",
+        "#C2554A"
+      ]
+    },
+    {
+      "id": "sunset-vinyl",
+      "name": "Закатный винил",
+      "scheme": "dark",
+      "colors": [
+        "#1C1416",
+        "#2A1E21",
+        "#F6EBDD",
+        "#B9A595",
+        "#EE8A5E",
+        "#D97A93"
+      ]
+    },
+    {
+      "id": "amber-lounge",
+      "name": "Янтарный зал",
+      "scheme": "dark",
+      "colors": [
+        "#17120B",
+        "#231B11",
+        "#F3EADB",
+        "#AE9D82",
+        "#E8B45C",
+        "#B97C3E"
+      ]
+    },
+    {
+      "id": "forest",
+      "name": "Хвоя",
+      "scheme": "dark",
+      "colors": [
+        "#0F1A14",
+        "#18271E",
+        "#EDF1E8",
+        "#A3B3A2",
+        "#9CC48A",
+        "#D9B26A"
+      ]
+    },
+    {
+      "id": "fjord",
+      "name": "Фьорд",
+      "scheme": "dark",
+      "colors": [
+        "#0C1416",
+        "#142024",
+        "#E7F0F0",
+        "#90A6A8",
+        "#79C7C2",
+        "#5E8FB0"
+      ]
+    },
+    {
+      "id": "moss",
+      "name": "Мох",
+      "scheme": "dark",
+      "colors": [
+        "#121410",
+        "#1C1F18",
+        "#ECEEE4",
+        "#A2A893",
+        "#B7C77E",
+        "#7F9A6A"
+      ]
+    },
+    {
+      "id": "plum",
+      "name": "Слива",
+      "scheme": "dark",
+      "colors": [
+        "#140F16",
+        "#1F1822",
+        "#F1EAF2",
+        "#A898AA",
+        "#D7A6E0",
+        "#9C7BC4"
+      ]
+    },
+    {
+      "id": "crt-amber",
+      "name": "Янтарный терминал",
+      "scheme": "dark",
+      "colors": [
+        "#0E0B06",
+        "#17130B",
+        "#F2DFB8",
+        "#A8946B",
+        "#FFB547",
+        "#C98A2E"
+      ]
+    },
+    {
+      "id": "cassette",
+      "name": "Кассета",
+      "scheme": "dark",
+      "colors": [
+        "#18171B",
+        "#232227",
+        "#EFE9DF",
+        "#A59F95",
+        "#E9A45B",
+        "#6FA3A8"
+      ]
+    },
+    {
+      "id": "mono",
+      "name": "Моно",
+      "scheme": "dark",
+      "colors": [
+        "#000000",
+        "#111111",
+        "#FFFFFF",
+        "#A3A3A3",
+        "#FFFFFF",
+        "#6B6B6B"
+      ]
+    },
+    {
+      "id": "ink",
+      "name": "Тушь",
+      "scheme": "light",
+      "colors": [
+        "#FFFFFF",
+        "#F4F4F4",
+        "#0A0A0A",
+        "#595959",
+        "#0A0A0A",
+        "#7A7A7A"
+      ]
+    },
+    {
+      "id": "paper",
+      "name": "Бумага",
+      "scheme": "light",
+      "colors": [
+        "#F3EEE4",
+        "#FBF8F1",
+        "#2A2520",
+        "#6B6257",
+        "#B0502A",
+        "#3F6B5C"
+      ]
+    },
+    {
+      "id": "newsprint",
+      "name": "Газета",
+      "scheme": "light",
+      "colors": [
+        "#ECEAE4",
+        "#F6F5F1",
+        "#1C1B19",
+        "#5E5C56",
+        "#9E2B25",
+        "#3B4F6B"
+      ]
+    },
+    {
+      "id": "kraft",
+      "name": "Крафт",
+      "scheme": "light",
+      "colors": [
+        "#E6D9C3",
+        "#F1E8D8",
+        "#2B2216",
+        "#65553F",
+        "#8A4B1F",
+        "#4F6B3A"
+      ]
+    },
+    {
+      "id": "arctic",
+      "name": "Арктика",
+      "scheme": "light",
+      "colors": [
+        "#E8EFF3",
+        "#F7FAFC",
+        "#14222E",
+        "#4F6475",
+        "#2A779E",
+        "#7FA9BF"
+      ]
+    },
+    {
+      "id": "porcelain",
+      "name": "Фарфор",
+      "scheme": "light",
+      "colors": [
+        "#F4F5F7",
+        "#FFFFFF",
+        "#161A22",
+        "#585F6B",
+        "#2F5FB8",
+        "#8A6FD1"
+      ]
+    },
+    {
+      "id": "linen",
+      "name": "Лён",
+      "scheme": "light",
+      "colors": [
+        "#F2EFE9",
+        "#FAF8F4",
+        "#24221E",
+        "#666159",
+        "#6B5B95",
+        "#B07D62"
+      ]
+    },
+    {
+      "id": "sage",
+      "name": "Шалфей",
+      "scheme": "light",
+      "colors": [
+        "#E9EEE6",
+        "#F5F8F3",
+        "#1B2419",
+        "#56634F",
+        "#3F6E47",
+        "#9A7B3F"
+      ]
+    },
+    {
+      "id": "dune",
+      "name": "Дюна",
+      "scheme": "light",
+      "colors": [
+        "#F1E6D6",
+        "#F9F2E7",
+        "#2E2418",
+        "#6E5D47",
+        "#A65A2A",
+        "#7A8C5A"
+      ]
+    },
+    {
+      "id": "sakura",
+      "name": "Сакура",
+      "scheme": "light",
+      "colors": [
+        "#F7EEEF",
+        "#FDF8F8",
+        "#2A1E21",
+        "#6E5A5E",
+        "#B0476A",
+        "#6F7FA8"
+      ]
+    },
+    {
+      "id": "lagoon",
+      "name": "Лагуна",
+      "scheme": "light",
+      "colors": [
+        "#E6F1F0",
+        "#F5FAF9",
+        "#102423",
+        "#4B6462",
+        "#0F7A73",
+        "#3F6FA0"
+      ]
+    },
+    {
+      "id": "slate",
+      "name": "Сланец",
+      "scheme": "dark",
+      "colors": [
+        "#101418",
+        "#1A2027",
+        "#E5EAF0",
+        "#94A0AE",
+        "#8FB7E0",
+        "#B6A27A"
+      ]
+    },
+    {
+      "id": "wine",
+      "name": "Вино",
+      "scheme": "dark",
+      "colors": [
+        "#150C0F",
+        "#22141A",
+        "#F3E7EA",
+        "#AC939A",
+        "#E58BA0",
+        "#B58A5C"
+      ]
+    },
+    {
+      "id": "steel-blue",
+      "name": "Сталь",
+      "scheme": "dark",
+      "colors": [
+        "#0F131A",
+        "#181E28",
+        "#E6EBF2",
+        "#929DAD",
+        "#9DB6D6",
+        "#6C88B0"
+      ]
+    },
+    {
+      "id": "desert-night",
+      "name": "Ночь в пустыне",
+      "scheme": "dark",
+      "colors": [
+        "#120F14",
+        "#1C1820",
+        "#EFE7E0",
+        "#A49A99",
+        "#E3B07A",
+        "#8E7BB8"
+      ]
+    }
+  ],
+  "fontPairs": [
+    {
+      "id": "unbounded-manrope",
+      "name": "Unbounded и Manrope",
+      "display": "Unbounded",
+      "text": "Manrope",
+      "mood": "наш фирменный голос"
+    },
+    {
+      "id": "inter-tight",
+      "name": "Inter Tight и Inter",
+      "display": "Inter Tight",
+      "text": "Inter",
+      "mood": "тихо и по делу"
+    },
+    {
+      "id": "golos-onest",
+      "name": "Onest и Golos Text",
+      "display": "Onest",
+      "text": "Golos Text",
+      "mood": "просто и по-дружески"
+    },
+    {
+      "id": "geologica-manrope",
+      "name": "Geologica и Manrope",
+      "display": "Geologica",
+      "text": "Manrope",
+      "mood": "чёткая, как чертёж"
+    },
+    {
+      "id": "commissioner-inter",
+      "name": "Commissioner и Inter",
+      "display": "Commissioner",
+      "text": "Inter",
+      "mood": "спокойная и тёплая"
+    },
+    {
+      "id": "playfair-manrope",
+      "name": "Playfair Display и Manrope",
+      "display": "Playfair Display",
+      "text": "Manrope",
+      "mood": "как глянцевый журнал"
+    },
+    {
+      "id": "cormorant-literata",
+      "name": "Cormorant Garamond и Literata",
+      "display": "Cormorant Garamond",
+      "text": "Literata",
+      "mood": "для долгого чтения"
+    },
+    {
+      "id": "lora-golos",
+      "name": "Lora и Golos Text",
+      "display": "Lora",
+      "text": "Golos Text",
+      "mood": "тёплая бумага"
+    },
+    {
+      "id": "jetbrains-mono",
+      "name": "JetBrains Mono",
+      "display": "JetBrains Mono",
+      "text": "JetBrains Mono",
+      "mood": "как в терминале"
+    },
+    {
+      "id": "plex-mono",
+      "name": "IBM Plex Mono и Plex Sans",
+      "display": "IBM Plex Mono",
+      "text": "IBM Plex Sans",
+      "mood": "инженерная строгость"
+    },
+    {
+      "id": "exo-onest",
+      "name": "Exo 2 и Onest",
+      "display": "Exo 2",
+      "text": "Onest",
+      "mood": "ретро-футуризм"
+    },
+    {
+      "id": "dela-gothic-rubik",
+      "name": "Dela Gothic One и Rubik",
+      "display": "Dela Gothic One",
+      "text": "Rubik",
+      "mood": "жирно и громко"
+    },
+    {
+      "id": "rubik-mono-rubik",
+      "name": "Rubik Mono One и Rubik",
+      "display": "Rubik Mono One",
+      "text": "Rubik",
+      "mood": "уличный плакат"
+    },
+    {
+      "id": "russo-exo",
+      "name": "Russo One и Exo 2",
+      "display": "Russo One",
+      "text": "Exo 2",
+      "mood": "на гоночной скорости"
+    },
+    {
+      "id": "tektur-jost",
+      "name": "Tektur и Jost",
+      "display": "Tektur",
+      "text": "Jost",
+      "mood": "пульт звездолёта"
+    },
+    {
+      "id": "press-start-jetbrains",
+      "name": "Press Start 2P и JetBrains Mono",
+      "display": "Press Start 2P",
+      "text": "JetBrains Mono",
+      "mood": "восемь бит"
+    },
+    {
+      "id": "caveat-nunito",
+      "name": "Caveat и Nunito",
+      "display": "Caveat",
+      "text": "Nunito",
+      "mood": "записка от руки"
+    },
+    {
+      "id": "pacifico-raleway",
+      "name": "Pacifico и Raleway",
+      "display": "Pacifico",
+      "text": "Raleway",
+      "mood": "вывеска у моря"
+    },
+    {
+      "id": "comfortaa-nunito",
+      "name": "Comfortaa и Nunito",
+      "display": "Comfortaa",
+      "text": "Nunito",
+      "mood": "круглая и мягкая"
+    },
+    {
+      "id": "montserrat-golos",
+      "name": "Montserrat и Golos Text",
+      "display": "Montserrat",
+      "text": "Golos Text",
+      "mood": "уверенный город"
+    },
+    {
+      "id": "oswald-rubik",
+      "name": "Oswald и Rubik",
+      "display": "Oswald",
+      "text": "Rubik",
+      "mood": "узкая, как афиша"
+    },
+    {
+      "id": "raleway-lora",
+      "name": "Raleway и Lora",
+      "display": "Raleway",
+      "text": "Lora",
+      "mood": "лёгкая и изящная"
+    },
+    {
+      "id": "alumni-jost",
+      "name": "Alumni Sans и Jost",
+      "display": "Alumni Sans",
+      "text": "Jost",
+      "mood": "высокая и стройная"
+    },
+    {
+      "id": "pt-serif-golos",
+      "name": "PT Serif и Golos Text",
+      "display": "PT Serif",
+      "text": "Golos Text",
+      "mood": "хорошая газета"
+    },
+    {
+      "id": "spectral-manrope",
+      "name": "Spectral и Manrope",
+      "display": "Spectral",
+      "text": "Manrope",
+      "mood": "тонкая литература"
+    },
+    {
+      "id": "rubik",
+      "name": "Rubik",
+      "display": "Rubik",
+      "text": "Rubik",
+      "mood": "мягкие углы"
+    },
+    {
+      "id": "yeseva-raleway",
+      "name": "Yeseva One и Raleway",
+      "display": "Yeseva One",
+      "text": "Raleway",
+      "mood": "нарядная открытка"
+    },
+    {
+      "id": "amatic-nunito",
+      "name": "Amatic SC и Nunito",
+      "display": "Amatic SC",
+      "text": "Nunito",
+      "mood": "мелом на доске"
+    },
+    {
+      "id": "jost-lora",
+      "name": "Jost и Lora",
+      "display": "Jost",
+      "text": "Lora",
+      "mood": "баухаус и книга"
+    }
+  ],
+  "weights": [
+    {
+      "id": "light",
+      "name": "Тонкий",
+      "text": 300,
+      "display": 500
+    },
+    {
+      "id": "regular",
+      "name": "Обычный",
+      "text": 400,
+      "display": 600
+    },
+    {
+      "id": "bold",
+      "name": "Плотный",
+      "text": 500,
+      "display": 700
+    }
+  ],
+  "scales": [
+    {
+      "id": "compact",
+      "name": "Мелкий",
+      "scale": [
+        11,
+        13,
+        15,
+        18,
+        24,
+        34
+      ]
+    },
+    {
+      "id": "standard",
+      "name": "Обычный",
+      "scale": [
+        12,
+        14,
+        16,
+        20,
+        28,
+        40
+      ]
+    },
+    {
+      "id": "large",
+      "name": "Крупный",
+      "scale": [
+        13,
+        15,
+        17,
+        22,
+        31,
+        46
+      ]
+    },
+    {
+      "id": "editorial",
+      "name": "Журнальный",
+      "scale": [
+        12,
+        14,
+        16,
+        21,
+        30,
+        48
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "frost",
+      "name": "Иней",
+      "material": {
+        "type": "frost",
+        "blur": 28,
+        "opacity": 0.68,
+        "noise": 0.03,
+        "edge": 0.55,
+        "tint": 0.08,
+        "shadow": "soft",
+        "pattern": "grain"
+      }
+    },
+    {
+      "id": "frost-dense",
+      "name": "Плотный иней",
+      "material": {
+        "type": "frost",
+        "blur": 40,
+        "opacity": 0.6,
+        "noise": 0.05,
+        "edge": 0.6,
+        "tint": 0.12,
+        "shadow": "deep",
+        "pattern": "frost"
+      }
+    },
+    {
+      "id": "glass",
+      "name": "Стекло",
+      "material": {
+        "type": "glass",
+        "blur": 24,
+        "opacity": 0.72,
+        "noise": 0.02,
+        "edge": 0.45,
+        "tint": 0.06,
+        "shadow": "soft",
+        "pattern": "none"
+      }
+    },
+    {
+      "id": "glass-clear",
+      "name": "Прозрачное стекло",
+      "material": {
+        "type": "glass",
+        "blur": 14,
+        "opacity": 0.5,
+        "noise": 0,
+        "edge": 0.35,
+        "tint": 0,
+        "shadow": "none",
+        "pattern": "none"
+      }
+    },
+    {
+      "id": "metal",
+      "name": "Металл",
+      "material": {
+        "type": "metal",
+        "blur": 8,
+        "opacity": 0.94,
+        "noise": 0.03,
+        "edge": 0.5,
+        "tint": 0,
+        "shadow": "soft",
+        "pattern": "lines"
+      }
+    },
+    {
+      "id": "solid",
+      "name": "Матовый",
+      "material": {
+        "type": "solid",
+        "blur": 0,
+        "opacity": 1,
+        "noise": 0,
+        "edge": 0.3,
+        "tint": 0,
+        "shadow": "soft",
+        "pattern": "none"
+      }
+    },
+    {
+      "id": "paper",
+      "name": "Бумага",
+      "material": {
+        "type": "solid",
+        "blur": 0,
+        "opacity": 1,
+        "noise": 0.08,
+        "edge": 0.3,
+        "tint": 0,
+        "shadow": "soft",
+        "pattern": "grain"
+      }
+    },
+    {
+      "id": "flat",
+      "name": "Плоский",
+      "material": {
+        "type": "solid",
+        "blur": 0,
+        "opacity": 1,
+        "noise": 0,
+        "edge": 0,
+        "tint": 0,
+        "shadow": "none",
+        "pattern": "none"
+      }
+    }
+  ],
+  "patterns": [
+    {
+      "id": "none",
+      "name": "Без фактуры"
+    },
+    {
+      "id": "grain",
+      "name": "Зерно"
+    },
+    {
+      "id": "frost",
+      "name": "Иней"
+    },
+    {
+      "id": "lines",
+      "name": "Линии"
+    },
+    {
+      "id": "dots",
+      "name": "Точки"
+    },
+    {
+      "id": "grid",
+      "name": "Сетка",
+      "plus": "studio"
+    },
+    {
+      "id": "scan",
+      "name": "Сканлайны",
+      "plus": "studio"
+    },
+    {
+      "id": "snow",
+      "name": "Снежинки",
+      "plus": "studio"
+    },
+    {
+      "id": "honey",
+      "name": "Соты",
+      "plus": "studio"
+    }
+  ],
+  "shadows": [
+    {
+      "id": "none",
+      "name": "Без тени"
+    },
+    {
+      "id": "soft",
+      "name": "Мягкая"
+    },
+    {
+      "id": "deep",
+      "name": "Глубокая"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "sharp",
+      "name": "Острые",
+      "radius": {
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "pill": 0
+      },
+      "iconShape": "square"
+    },
+    {
+      "id": "crisp",
+      "name": "Собранные",
+      "radius": {
+        "sm": 3,
+        "md": 6,
+        "lg": 10,
+        "pill": 999
+      },
+      "iconShape": "rounded"
+    },
+    {
+      "id": "balanced",
+      "name": "Сбалансированные",
+      "radius": {
+        "sm": 8,
+        "md": 14,
+        "lg": 22,
+        "pill": 999
+      },
+      "iconShape": "squircle"
+    },
+    {
+      "id": "soft",
+      "name": "Мягкие",
+      "radius": {
+        "sm": 10,
+        "md": 18,
+        "lg": 28,
+        "pill": 999
+      },
+      "iconShape": "squircle"
+    },
+    {
+      "id": "round",
+      "name": "Круглые",
+      "radius": {
+        "sm": 12,
+        "md": 20,
+        "lg": 32,
+        "pill": 999
+      },
+      "iconShape": "circle"
+    }
+  ],
+  "iconShapes": [
+    {
+      "id": "circle",
+      "name": "Круг"
+    },
+    {
+      "id": "squircle",
+      "name": "Сквиркл"
+    },
+    {
+      "id": "rounded",
+      "name": "Скруглённый квадрат"
+    },
+    {
+      "id": "square",
+      "name": "Квадрат"
+    }
+  ],
+  "densities": [
+    {
+      "id": "compact",
+      "name": "Плотно",
+      "scale": 0.75
+    },
+    {
+      "id": "cozy",
+      "name": "Удобно",
+      "scale": 1
+    },
+    {
+      "id": "roomy",
+      "name": "Просторно",
+      "scale": 1.25
+    }
+  ],
+  "strokes": [
+    1,
+    1.25,
+    1.5,
+    1.75,
+    2,
+    2.5
+  ],
+  "motionStyles": {
+    "calm": {
+      "name": "Спокойно",
+      "speed": 0.85,
+      "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "spring": {
+        "stiffness": 180,
+        "damping": 26
+      }
+    },
+    "snappy": {
+      "name": "Чётко",
+      "speed": 1.15,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "spring": {
+        "stiffness": 420,
+        "damping": 32
+      }
+    },
+    "bouncy": {
+      "name": "Упруго",
+      "speed": 1,
+      "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      "spring": {
+        "stiffness": 260,
+        "damping": 15
+      }
+    },
+    "none": {
+      "name": "Без анимаций",
+      "speed": 1,
+      "easing": "linear",
+      "spring": {
+        "stiffness": 600,
+        "damping": 60
+      }
+    }
+  },
+  "soundDefault": "Значение default в sound.clicks/notify/success — первый звук этого списка у выбранного пака.",
+  "soundPacks": [
+    {
+      "id": "none",
+      "name": "Без звука",
+      "clicks": [],
+      "notify": [],
+      "success": []
+    },
+    {
+      "id": "pixel",
+      "name": "Пиксель",
+      "note": "фирменный: мягкие 8-битные «пуфы», низко, без писка",
+      "clicks": [
+        "px-blip",
+        "px-pop"
+      ],
+      "notify": [
+        "px-coin"
+      ],
+      "success": [
+        "px-level"
+      ]
+    },
+    {
+      "id": "frost",
+      "name": "Лёд",
+      "note": "глубокие мягкие касания, без писка",
+      "clicks": [
+        "ice-tap",
+        "soft-tick"
+      ],
+      "notify": [
+        "glass-chime",
+        "low-chime"
+      ],
+      "success": [
+        "frost-rise"
+      ]
+    },
+    {
+      "id": "soft-clicks",
+      "name": "Мягкие щелчки",
+      "clicks": [
+        "soft-click",
+        "soft-tick"
+      ],
+      "notify": [
+        "soft-chime"
+      ],
+      "success": [
+        "soft-rise"
+      ]
+    },
+    {
+      "id": "deep-keys",
+      "name": "Глубокие клавиши",
+      "clicks": [
+        "thock",
+        "deep-key"
+      ],
+      "notify": [
+        "low-bell"
+      ],
+      "success": [
+        "deep-rise"
+      ]
+    },
+    {
+      "id": "bubbles",
+      "name": "Пузырьки",
+      "clicks": [
+        "bubble",
+        "pop-soft"
+      ],
+      "notify": [
+        "drop"
+      ],
+      "success": [
+        "bubble-rise"
+      ]
+    },
+    {
+      "id": "paper-taps",
+      "name": "Бумага",
+      "clicks": [
+        "paper-tap",
+        "pencil"
+      ],
+      "notify": [
+        "page-turn"
+      ],
+      "success": [
+        "stamp"
+      ]
+    },
+    {
+      "id": "metal-ticks",
+      "name": "Металл",
+      "clicks": [
+        "metal-tick",
+        "latch"
+      ],
+      "notify": [
+        "steel-bell"
+      ],
+      "success": [
+        "click-lock"
+      ]
+    },
+    {
+      "id": "wood-knocks",
+      "name": "Дерево",
+      "clicks": [
+        "wood-knock",
+        "wood-tap"
+      ],
+      "notify": [
+        "marimba"
+      ],
+      "success": [
+        "wood-chord"
+      ]
+    },
+    {
+      "id": "vinyl-crackle",
+      "name": "Винил",
+      "clicks": [
+        "needle",
+        "soft-click"
+      ],
+      "notify": [
+        "vinyl-chime"
+      ],
+      "success": [
+        "vinyl-drop"
+      ]
+    },
+    {
+      "id": "tape",
+      "name": "Плёнка",
+      "clicks": [
+        "tape-button",
+        "tape-click"
+      ],
+      "notify": [
+        "tape-bell"
+      ],
+      "success": [
+        "rewind"
+      ]
+    },
+    {
+      "id": "dry-clicks",
+      "name": "Сухие щелчки",
+      "clicks": [
+        "dry-click"
+      ],
+      "notify": [
+        "dry-bell"
+      ],
+      "success": [
+        "dry-double"
+      ]
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": "none",
+      "name": "Без обоев",
+      "wallpaper": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "theme-solid",
+      "name": "Цвет фона",
+      "wallpaper": {
+        "type": "solid",
+        "colors": []
+      }
+    },
+    {
+      "id": "theme-gradient",
+      "name": "Градиент темы",
+      "wallpaper": {
+        "type": "gradient",
+        "colors": [],
+        "angle": 165
+      }
+    },
+    {
+      "id": "theme-noise",
+      "name": "Шум",
+      "wallpaper": {
+        "type": "noise",
+        "colors": []
+      }
+    },
+    {
+      "id": "frost",
+      "name": "Иней",
+      "wallpaper": {
+        "type": "gradient",
+        "colors": [
+          "#0D0B0C",
+          "#141011",
+          "#1A1213"
+        ],
+        "angle": 165
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Сияние",
+      "wallpaper": {
+        "type": "mesh",
+        "colors": [
+          "#090D12",
+          "#1E4B47",
+          "#22355E",
+          "#15302F"
+        ]
+      }
+    },
+    {
+      "id": "polar",
+      "name": "Полярная ночь",
+      "wallpaper": {
+        "type": "gradient",
+        "colors": [
+          "#070912",
+          "#0E1530",
+          "#070912"
+        ],
+        "angle": 180,
+        "dim": 0.1
+      }
+    },
+    {
+      "id": "morning",
+      "name": "Утро",
+      "wallpaper": {
+        "type": "gradient",
+        "colors": [
+          "#F5EFEE",
+          "#DDE8F0"
+        ],
+        "angle": 165
+      }
+    },
+    {
+      "id": "image",
+      "name": "Своя картинка",
+      "wallpaper": {
+        "type": "image",
+        "image": "",
+        "dim": 0.2,
+        "blur": 0
+      }
+    }
+  ],
+  "schedules": [
+    {
+      "id": "off",
+      "name": "Вручную",
+      "schedule": {
+        "mode": "off"
+      }
+    },
+    {
+      "id": "daytime",
+      "name": "День и ночь (07:00–20:00)",
+      "schedule": {
+        "mode": "daytime",
+        "day": "friend-morning",
+        "night": "morphix"
+      }
+    },
+    {
+      "id": "custom",
+      "name": "Своё время",
+      "schedule": {
+        "mode": "custom",
+        "day": "frost-light",
+        "night": "morphix",
+        "from": "08:00",
+        "to": "21:00"
+      }
+    }
+  ]
+}

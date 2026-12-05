@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "forest",
+    "name": "Хвоя",
+    "author": "morphix",
+    "description": "Хвойный лес: тёмная зелень, мох и янтарная смола, неспешно.",
+    "tags": ["dark", "glass", "nature", "calm"]
+  },
+  "colors": {
+    "background": "#0F1A14",
+    "surface": "#18271E",
+    "text": "#EDF1E8",
+    "textMuted": "#A3B3A2",
+    "accent": "#9CC48A",
+    "accent2": "#D9B26A"
+  },
+  "material": { "type": "glass", "blur": 20, "opacity": 0.7, "noise": 0.05, "edge": 0.35, "tint": 0.08, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 10, "md": 18, "lg": 28, "pill": 999 }, "spacing": 9, "borderWidth": 1, "density": "roomy", "iconShape": "circle", "stroke": 1.5 },
+  "typography": { "display": "Lora", "text": "Golos Text", "scale": [12, 14, 16, 20, 28, 42], "pair": "lora-golos", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.85, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 200, "damping": 24 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "wood-knocks", "volume": 0.4, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#0F1A14", "#1A2A1E"], "angle": 190, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["shuffle", "prev", "play", "next", "like"], "artwork": "rounded", "visualizer": "wave", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 190, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.55 }, "widgets": ["weather", "music", "clock"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "circle", "iconLabels": true, "dock": ["phone", "messages", "camera", "maps"] },
+    "keyboard": { "keyStyle": "glass", "haptics": true, "keySound": true }
+  }
+}

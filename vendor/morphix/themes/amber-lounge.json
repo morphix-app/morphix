@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "amber-lounge",
+    "name": "Янтарный зал",
+    "author": "morphix",
+    "description": "Лаунж с янтарным светом: тёмное дерево, мёд и медь, неторопливо.",
+    "tags": ["dark", "frost", "warm", "evening"]
+  },
+  "colors": {
+    "background": "#17120B",
+    "surface": "#231B11",
+    "text": "#F3EADB",
+    "textMuted": "#AE9D82",
+    "accent": "#E8B45C",
+    "accent2": "#B97C3E"
+  },
+  "material": { "type": "frost", "blur": 24, "opacity": 0.7, "noise": 0.05, "edge": 0.4, "tint": 0.12, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 10, "md": 16, "lg": 24, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "squircle", "stroke": 1.5 },
+  "typography": { "display": "Playfair Display", "text": "Manrope", "scale": [12, 14, 16, 20, 28, 42], "pair": "playfair-manrope", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.85, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 200, "damping": 26 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "wood-knocks", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#17120B", "#2B1F10"], "angle": 170, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "lyrics", "like"], "artwork": "rounded", "visualizer": "wave", "lyrics": "karaoke" },
+    "island": { "position": "top-center", "idleWidth": 190, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.45 }, "widgets": ["music", "clock", "weather"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "squircle", "iconLabels": true, "dock": ["phone", "messages", "music", "camera"] },
+    "keyboard": { "keyStyle": "frost", "haptics": true, "keySound": true }
+  }
+}

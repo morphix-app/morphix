@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "fjord",
+    "name": "Фьорд",
+    "author": "morphix",
+    "description": "Северный фьорд: тёмная вода, бирюза у берега и сизый туман.",
+    "tags": ["dark", "frost", "nature", "cool"]
+  },
+  "colors": {
+    "background": "#0C1416",
+    "surface": "#142024",
+    "text": "#E7F0F0",
+    "textMuted": "#90A6A8",
+    "accent": "#79C7C2",
+    "accent2": "#5E8FB0"
+  },
+  "material": { "type": "frost", "blur": 30, "opacity": 0.66, "noise": 0.03, "edge": 0.45, "tint": 0.1, "shadow": "soft", "pattern": "frost" },
+  "geometry": { "radius": { "sm": 8, "md": 14, "lg": 22, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "squircle", "stroke": 1.5 },
+  "typography": { "display": "Onest", "text": "Golos Text", "scale": [12, 14, 16, 20, 28, 40], "pair": "golos-onest", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.9, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 230, "damping": 26 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "bubbles", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#0C1416", "#12272A", "#0C1416"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "shuffle", "repeat"], "artwork": "rounded", "visualizer": "wave", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 170, "expandOn": "hover", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.6 }, "widgets": ["weather", "clock", "music"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "squircle", "iconLabels": true, "dock": ["phone", "messages", "camera", "maps"] },
+    "keyboard": { "keyStyle": "frost", "haptics": true, "keySound": true }
+  }
+}

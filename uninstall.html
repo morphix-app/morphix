@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru" class="booting" data-mx-theme="morphix" data-mx-scheme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как удалить Morphix и вернуть всё как было</title>
+  <meta name="description" content="Сначала верни настройки Windows кнопкой в приложении, потом удали его. Что лежит на компьютере и как убрать остатки.">
+  <meta name="theme-color" content="#0D0B0C">
+  <link rel="icon" href="./vendor/morphix/brand/icons/favicon/morphix.ico" sizes="any">
+  <link rel="stylesheet" href="./vendor/morphix/fonts/fonts.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./assets/uninstall.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header" data-site-header></header>
+  <main id="main" class="wrap howto">
+    <div class="page-head">
+      <div class="page-head__title"><h1 class="h1">Как удалить и вернуть всё как было</h1></div>
+      <p class="lead">Ничего не держим и ни о чём не спрашиваем. Но удаление программы само не откатывает настройки Windows, поэтому порядок такой.</p>
+    </div>
+
+    <section>
+      <h2>1. Верни настройки Windows</h2>
+      <p>Перед первой записью в систему Morphix для Windows делает копию «как было» (курсоры, звуки, обои, значки, анимации окон). Открой приложение и нажми «Вернуть как было». В разделах та же кнопка называется «Откатить».</p>
+      <ol class="steps">
+        <li><span>Открой <b>Morphix для Windows</b>.</span></li>
+        <li><span>Нажми <b>«Вернуть как было»</b> или зайди в нужный раздел и нажми <b>«Откатить»</b>.</span></li>
+        <li><span>Подтверди в окне Windows. Вернутся твои прежние курсоры, звуки, обои и настройки анимаций.</span></li>
+      </ol>
+      <p>Тема самих приложений (цвета, спрайт) не лежит в системе, возвращать там нечего: она пропадёт вместе с приложением.</p>
+    </section>
+
+    <section>
+      <h2>2. Удали приложение</h2>
+      <ol class="steps">
+        <li><span>Открой <b>Параметры</b>, затем <b>Приложения</b>, затем <b>Установленные приложения</b>.</span></li>
+        <li><span>Найди <b>Morphix для Windows</b> (или Morphix Остров, Morphix Студия, Harmonic) и нажми <b>Удалить</b>.</span></li>
+        <li><span>Если пользовался портативной версией, просто удали файл <code>.exe</code>.</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>3. Убери остатки, если хочешь</h2>
+      <p>Деинсталлятор не трогает твои данные, чтобы ничего не потерялось при переустановке. Хочешь стереть совсем, удали эти папки (вставь путь в адресную строку Проводника):</p>
+      <ol class="steps">
+        <li><span><code>%APPDATA%\Morphix</code> — данные приложений, местный сервис и его ключ.</span></li>
+        <li><span><code>%APPDATA%\morphix-windows</code> — твои темы, копии «как было», обои и значки.</span></li>
+        <li><span><code>%LOCALAPPDATA%\Morphix</code> — оболочка приложений, если она есть.</span></li>
+      </ol>
+      <p><b>Удаляй копии «как было» только после того, как вернул настройки.</b> Без них откат невозможен.</p>
+    </section>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

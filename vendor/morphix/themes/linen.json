@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "linen",
+    "name": "Лён",
+    "author": "morphix",
+    "description": "Небелёный лён: тёплый светлый, приглушённая лаванда и глина, крупный воздух.",
+    "tags": ["light", "solid", "warm", "calm"]
+  },
+  "colors": {
+    "background": "#F2EFE9",
+    "surface": "#FAF8F4",
+    "text": "#24221E",
+    "textMuted": "#666159",
+    "accent": "#6B5B95",
+    "accent2": "#B07D62"
+  },
+  "material": { "type": "solid", "blur": 0, "opacity": 1, "noise": 0.05, "edge": 0.5, "tint": 0, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 10, "md": 16, "lg": 24, "pill": 999 }, "spacing": 9, "borderWidth": 1, "density": "roomy", "iconShape": "circle", "stroke": 1.25 },
+  "typography": { "display": "Commissioner", "text": "Inter", "scale": [12, 14, 16, 20, 28, 40], "pair": "commissioner-inter", "weight": "light", "letterSpacing": 0 },
+  "motion": { "speed": 0.85, "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)", "spring": { "stiffness": 180, "damping": 26 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "paper-taps", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "noise", "colors": ["#F2EFE9"], "angle": 180, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "lyrics"], "artwork": "circle", "visualizer": "none", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 190, "expandOn": "click", "showWhenIdle": false },
+    "windows": { "taskbar": { "align": "left", "transparency": 0 }, "widgets": ["notes", "calendar", "weather"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "circle", "iconLabels": true, "dock": ["phone", "messages", "notes", "camera"] },
+    "keyboard": { "keyStyle": "flat", "haptics": true, "keySound": false }
+  }
+}

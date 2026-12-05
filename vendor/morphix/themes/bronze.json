@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "bronze",
+    "name": "Бронза",
+    "author": "morphix",
+    "description": "Старая бронза: тёплый тёмный металл, патина и медный отблеск.",
+    "tags": ["dark", "metal", "warm", "premium"]
+  },
+  "colors": {
+    "background": "#15110D",
+    "surface": "#211A14",
+    "text": "#F1E9DF",
+    "textMuted": "#A99A88",
+    "accent": "#D2A26E",
+    "accent2": "#8C6A4A"
+  },
+  "material": { "type": "metal", "blur": 10, "opacity": 0.92, "noise": 0.04, "edge": 0.5, "tint": 0.1, "shadow": "deep", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 4, "md": 10, "lg": 16, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "rounded", "stroke": 1.75 },
+  "typography": { "display": "Playfair Display", "text": "Manrope", "scale": [12, 14, 16, 20, 28, 40], "pair": "playfair-manrope", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.9, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 240, "damping": 28 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "metal-ticks", "volume": 0.3, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#15110D", "#2A2016"], "angle": 160, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "like"], "artwork": "vinyl", "visualizer": "glow", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 180, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.3 }, "widgets": ["clock", "music", "weather"], "accentBorders": true },
+    "launcher": { "columns": 4, "iconShape": "rounded", "iconLabels": true, "dock": ["phone", "messages", "music", "camera"] },
+    "keyboard": { "keyStyle": "metal", "haptics": true, "keySound": true }
+  }
+}

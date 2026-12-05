@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "frost-light",
+    "name": "Иней",
+    "author": "morphix",
+    "description": "Светлая фирменная: утренний иней, холодный белый, синий лёд как акцент. Дневная пара к Morphix.",
+    "tags": ["light", "frost", "ice", "day"]
+  },
+  "colors": {
+    "background": "#EEF3F7",
+    "surface": "#FAFCFD",
+    "text": "#0F1A24",
+    "textMuted": "#4D5F6F",
+    "accent": "#1F6F96",
+    "accent2": "#5FA9D6"
+  },
+  "material": { "type": "frost", "blur": 30, "opacity": 0.7, "noise": 0.02, "edge": 0.7, "tint": 0.06, "shadow": "soft", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 8, "md": 14, "lg": 22, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "squircle", "stroke": 1.5 },
+  "typography": { "display": "Unbounded", "text": "Manrope", "scale": [12, 14, 16, 20, 28, 40], "pair": "unbounded-manrope", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 1, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "spring": { "stiffness": 380, "damping": 30 }, "style": "snappy", "reduce": false },
+  "sound": { "pack": "frost", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#EEF3F7", "#DDE8F0"], "angle": 165, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["shuffle", "prev", "play", "next", "repeat"], "artwork": "rounded", "visualizer": "wave", "lyrics": "karaoke" },
+    "island": { "position": "top-center", "idleWidth": 180, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.5 }, "widgets": ["clock", "weather", "calendar"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "squircle", "iconLabels": true, "dock": ["phone", "messages", "camera", "browser"] },
+    "keyboard": { "keyStyle": "frost", "haptics": true, "keySound": true }
+  }
+}

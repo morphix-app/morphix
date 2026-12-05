@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/theme.v1.json",
+  "version": 1,
+  "meta": {
+    "id": "ember",
+    "name": "Угли",
+    "author": "morphix",
+    "description": "Догорающий костёр: тёплый уголь, коралловый жар и кирпичный отсвет.",
+    "tags": ["dark", "glass", "warm", "evening"]
+  },
+  "colors": {
+    "background": "#140E0C",
+    "surface": "#211714",
+    "text": "#F4EAE4",
+    "textMuted": "#A89389",
+    "accent": "#F0956A",
+    "accent2": "#C2554A"
+  },
+  "material": { "type": "glass", "blur": 22, "opacity": 0.74, "noise": 0.06, "edge": 0.35, "tint": 0.14, "shadow": "deep", "pattern": "grain" },
+  "geometry": { "radius": { "sm": 8, "md": 14, "lg": 22, "pill": 999 }, "spacing": 8, "borderWidth": 1, "density": "cozy", "iconShape": "rounded", "stroke": 1.5 },
+  "typography": { "display": "Geologica", "text": "Manrope", "scale": [12, 14, 16, 20, 28, 40], "pair": "geologica-manrope", "weight": "regular", "letterSpacing": 0 },
+  "motion": { "speed": 0.9, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "spring": { "stiffness": 220, "damping": 24 }, "style": "calm", "reduce": false },
+  "sound": { "pack": "wood-knocks", "volume": 0.35, "clicks": "default", "notify": "default", "success": "default" },
+  "wallpaper": { "type": "gradient", "colors": ["#140E0C", "#2A1510"], "angle": 190, "image": "", "dim": 0, "blur": 0 },
+  "layout": {
+    "player": { "controlsOrder": ["prev", "play", "next", "shuffle", "like"], "artwork": "rounded", "visualizer": "glow", "lyrics": "inline" },
+    "island": { "position": "top-center", "idleWidth": 180, "expandOn": "activity", "showWhenIdle": true },
+    "windows": { "taskbar": { "align": "center", "transparency": 0.5 }, "widgets": ["weather", "music", "clock"], "accentBorders": false },
+    "launcher": { "columns": 4, "iconShape": "rounded", "iconLabels": true, "dock": ["phone", "messages", "camera", "music"] },
+    "keyboard": { "keyStyle": "glass", "haptics": true, "keySound": true }
+  }
+}

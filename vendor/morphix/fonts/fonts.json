@@ -1,0 +1,548 @@
+{
+  "license": "OFL-1.1",
+  "subsets": [
+    "cyrillic",
+    "latin"
+  ],
+  "families": [
+    {
+      "family": "Unbounded",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "unbounded-cyrillic-wght-normal.woff2",
+        "unbounded-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Manrope",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "manrope-cyrillic-wght-normal.woff2",
+        "manrope-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Inter Tight",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "inter-tight-cyrillic-wght-normal.woff2",
+        "inter-tight-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Inter",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "inter-cyrillic-wght-normal.woff2",
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Onest",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "onest-cyrillic-wght-normal.woff2",
+        "onest-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Golos Text",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "golos-text-cyrillic-wght-normal.woff2",
+        "golos-text-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Geologica",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "geologica-cyrillic-wght-normal.woff2",
+        "geologica-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Commissioner",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "commissioner-cyrillic-wght-normal.woff2",
+        "commissioner-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Playfair Display",
+      "kind": "serif",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "playfair-display-cyrillic-wght-normal.woff2",
+        "playfair-display-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Cormorant Garamond",
+      "kind": "serif",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "cormorant-garamond-cyrillic-wght-normal.woff2",
+        "cormorant-garamond-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Literata",
+      "kind": "serif",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "literata-cyrillic-wght-normal.woff2",
+        "literata-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Lora",
+      "kind": "serif",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "lora-cyrillic-wght-normal.woff2",
+        "lora-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "kind": "mono",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "jetbrains-mono-cyrillic-wght-normal.woff2",
+        "jetbrains-mono-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "IBM Plex Mono",
+      "kind": "mono",
+      "variable": false,
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "files": [
+        "ibm-plex-mono-cyrillic-400-normal.woff2",
+        "ibm-plex-mono-cyrillic-500-normal.woff2",
+        "ibm-plex-mono-cyrillic-600-normal.woff2",
+        "ibm-plex-mono-latin-400-normal.woff2",
+        "ibm-plex-mono-latin-500-normal.woff2",
+        "ibm-plex-mono-latin-600-normal.woff2"
+      ]
+    },
+    {
+      "family": "IBM Plex Sans",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "ibm-plex-sans-cyrillic-wght-normal.woff2",
+        "ibm-plex-sans-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Exo 2",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "exo-2-cyrillic-wght-normal.woff2",
+        "exo-2-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Rubik",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "rubik-cyrillic-wght-normal.woff2",
+        "rubik-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Dela Gothic One",
+      "kind": "sans",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "dela-gothic-one-cyrillic-400-normal.woff2",
+        "dela-gothic-one-latin-400-normal.woff2"
+      ]
+    },
+    {
+      "family": "Rubik Mono One",
+      "kind": "sans",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "rubik-mono-one-cyrillic-400-normal.woff2",
+        "rubik-mono-one-latin-400-normal.woff2"
+      ]
+    },
+    {
+      "family": "Russo One",
+      "kind": "sans",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "russo-one-cyrillic-400-normal.woff2",
+        "russo-one-latin-400-normal.woff2"
+      ]
+    },
+    {
+      "family": "Tektur",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "tektur-cyrillic-wght-normal.woff2",
+        "tektur-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Jost",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "jost-cyrillic-wght-normal.woff2",
+        "jost-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Press Start 2P",
+      "kind": "mono",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "press-start-2p-cyrillic-400-normal.woff2",
+        "press-start-2p-latin-400-normal.woff2"
+      ]
+    },
+    {
+      "family": "Caveat",
+      "kind": "script",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "caveat-cyrillic-wght-normal.woff2",
+        "caveat-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Pacifico",
+      "kind": "script",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "pacifico-cyrillic-400-normal.woff2",
+        "pacifico-latin-400-normal.woff2"
+      ]
+    },
+    {
+      "family": "Amatic SC",
+      "kind": "script",
+      "variable": false,
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        "amatic-sc-cyrillic-400-normal.woff2",
+        "amatic-sc-cyrillic-700-normal.woff2",
+        "amatic-sc-latin-400-normal.woff2",
+        "amatic-sc-latin-700-normal.woff2"
+      ]
+    },
+    {
+      "family": "Nunito",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "nunito-cyrillic-wght-normal.woff2",
+        "nunito-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Comfortaa",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "comfortaa-cyrillic-wght-normal.woff2",
+        "comfortaa-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Raleway",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "raleway-cyrillic-wght-normal.woff2",
+        "raleway-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Montserrat",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "montserrat-cyrillic-wght-normal.woff2",
+        "montserrat-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Oswald",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "oswald-cyrillic-wght-normal.woff2",
+        "oswald-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "Alumni Sans",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "alumni-sans-cyrillic-wght-normal.woff2",
+        "alumni-sans-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "family": "PT Serif",
+      "kind": "serif",
+      "variable": false,
+      "weights": [
+        400,
+        700
+      ],
+      "files": [
+        "pt-serif-cyrillic-400-normal.woff2",
+        "pt-serif-cyrillic-700-normal.woff2",
+        "pt-serif-latin-400-normal.woff2",
+        "pt-serif-latin-700-normal.woff2"
+      ]
+    },
+    {
+      "family": "Spectral",
+      "kind": "serif",
+      "variable": false,
+      "weights": [
+        400,
+        600
+      ],
+      "files": [
+        "spectral-cyrillic-400-normal.woff2",
+        "spectral-cyrillic-600-normal.woff2",
+        "spectral-latin-400-normal.woff2",
+        "spectral-latin-600-normal.woff2"
+      ]
+    },
+    {
+      "family": "Yeseva One",
+      "kind": "serif",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "yeseva-one-cyrillic-400-normal.woff2",
+        "yeseva-one-latin-400-normal.woff2"
+      ]
+    },
+    {
+      "family": "Pixelify Sans",
+      "kind": "sans",
+      "variable": true,
+      "weights": [
+        100,
+        900
+      ],
+      "files": [
+        "pixelify-sans-cyrillic-wght-normal.woff2",
+        "pixelify-sans-latin-wght-normal.woff2"
+      ],
+      "plus": "studio"
+    },
+    {
+      "family": "Tiny5",
+      "kind": "mono",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "tiny5-cyrillic-400-normal.woff2",
+        "tiny5-latin-400-normal.woff2"
+      ],
+      "plus": "studio"
+    },
+    {
+      "family": "Rubik Glitch",
+      "kind": "sans",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "rubik-glitch-cyrillic-400-normal.woff2",
+        "rubik-glitch-latin-400-normal.woff2"
+      ],
+      "plus": "studio"
+    },
+    {
+      "family": "Rubik Bubbles",
+      "kind": "sans",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "rubik-bubbles-cyrillic-400-normal.woff2",
+        "rubik-bubbles-latin-400-normal.woff2"
+      ],
+      "plus": "studio"
+    },
+    {
+      "family": "Rubik Wet Paint",
+      "kind": "sans",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "rubik-wet-paint-cyrillic-400-normal.woff2",
+        "rubik-wet-paint-latin-400-normal.woff2"
+      ],
+      "plus": "studio"
+    },
+    {
+      "family": "Ruslan Display",
+      "kind": "serif",
+      "variable": false,
+      "weights": [
+        400
+      ],
+      "files": [
+        "ruslan-display-cyrillic-400-normal.woff2",
+        "ruslan-display-latin-400-normal.woff2"
+      ],
+      "plus": "studio"
+    }
+  ]
+}
