@@ -1065,3 +1065,7 @@ html, .mx-scope { transition-timing-function: steps(6, end); }
 .howto h2 { font: 700 24px/1.25 var(--mx-font-text); margin: 0 0 10px; }
 .howto p, .howto li { color: var(--muted); line-height: 1.6; }
 .howto code { font-size: .92em; }
+
+/* ---------- облегчённый режим (слабый ПК, экономия трафика): без размытия фона ---------- */
+.lite *, .lite *::before, .lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.lite .is-scrolled .site-header, .lite .menu-open .site-header { background: rgba(var(--mx-bg-rgb), .97); }

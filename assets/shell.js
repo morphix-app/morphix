@@ -154,7 +154,17 @@ export function toast(text) {
   toastTimer = setTimeout(() => el.classList.remove('is-on'), 2400);
 }
 
-export async function initShell(page) {
+// Облегчённый режим на слабых машинах (как на главной): без размытия фона, дешевле перерисовка. Внутри приложения (mx://) не трогаем.
+function autoLite() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const c = navigator.connection || {};
+  let mem = false; try { mem = Date.now() - +localStorage.getItem('mx-perf') < 14 * 864e5; } catch { /* ничего */ }
+  if (mem || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '') || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4)
+    document.documentElement.classList.add('lite');
+}
+
+export async function initShell(page, { lazy = false } = {}) {
+  autoLite();
   restoreSiteTheme();
   const h = document.querySelector('[data-site-header]');
   if (h) h.innerHTML = header(page);
@@ -166,6 +176,16 @@ export async function initShell(page) {
   const onScroll = () => document.body.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   await initI18n();
+  if (lazy) {   // страницы-документы: каталог тем (20 файлов) грузим не на критическом пути, а в простое или по первому касанию переключателя
+    reveal(); pauseOffscreen();
+    requestAnimationFrame(() => document.documentElement.classList.remove('booting'));
+    const sw = document.querySelector('[data-switcher]');
+    let started = false;
+    const go = async () => { if (started) return; started = true; catalog = await loadCatalog(); buildSwitcher(); };
+    sw?.addEventListener('pointerenter', go, { once: true }); sw?.addEventListener('focusin', go, { once: true }); sw?.addEventListener('touchstart', go, { once: true, passive: true });
+    (window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)))(go, { timeout: 4000 });
+    return null;
+  }
   catalog = await loadCatalog();
   buildSwitcher();
   reveal();

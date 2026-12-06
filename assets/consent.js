@@ -1,0 +1,87 @@
+// Плашка про куки + Яндекс Метрика только с согласия.
+// Работает только на сайте morphix-app.ru: внутри приложений (Студия и т. п.) ничего не делает и никуда не ходит.
+// Пока человек не нажал «Разрешить», к Яндексу не уходит ни одного запроса.
+(() => {
+  const METRIKA_ID = 114908314; // счётчик «Morphix — сайт» (аккаунт Метрики Раймонда); 0 — выключить Метрику и плашку
+  const HOSTS = ['morphix-app.ru', 'www.morphix-app.ru', 'morphix-app.github.io'];
+  const KEY = 'mx-consent';
+  if (!HOSTS.includes(location.hostname)) return;
+
+  const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const set = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
+
+  let loaded = false;
+  function loadMetrika() {
+    if (loaded || !METRIKA_ID) return;
+    loaded = true;
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://mc.yandex.ru/metrika/tag.js';
+    document.head.appendChild(s);
+    window.ym(METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+  }
+
+  // скачивания — отдельной целью «download» с названием приложения
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="/releases/latest/download/"]');
+    if (!a || !loaded) return;
+    const app = (a.href.match(/Morphix-(\w+)-Setup/) || [])[1] || 'other';
+    window.ym(METRIKA_ID, 'reachGoal', 'download', { app });
+  }, true);
+
+  function banner() {
+    if (document.getElementById('mx-consent')) return;
+    const st = document.createElement('style');
+    st.textContent = `
+#mx-consent{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);opacity:0;z-index:2147483000;
+  width:min(640px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:16px;
+  padding:14px 14px 14px 20px;border-radius:18px;background:rgba(18,16,17,.97);color:#F4F1EE;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.45);
+  font-family:inherit;font-size:14px;line-height:1.45;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+#mx-consent.on{transform:translate(-50%,0);opacity:1}
+#mx-consent p{margin:0;flex:1;color:rgba(244,241,238,.82)}
+#mx-consent a{color:#fff;text-underline-offset:3px}
+#mx-consent .b{display:flex;gap:8px;flex-shrink:0}
+#mx-consent button{font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:10px 16px;border:1px solid rgba(255,255,255,.18);
+  background:transparent;color:#fff;transition:background .2s,color .2s}
+#mx-consent button:hover{background:rgba(255,255,255,.08)}
+#mx-consent button.y{background:#fff;color:#0D0B0C;border-color:#fff}
+#mx-consent button.y:hover{background:#E6E2DE}
+#mx-consent button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:560px){#mx-consent{flex-direction:column;align-items:stretch;gap:12px;padding:16px}#mx-consent .b>*{flex:1}}
+@media (prefers-reduced-motion:reduce){#mx-consent{transition:none}}`;
+    document.head.appendChild(st);
+    const el = document.createElement('div');
+    el.id = 'mx-consent';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Куки и статистика');
+    el.innerHTML = '<p>Сайт может считать посещения через Яндекс Метрику — без имени и почты. Для этого нужны куки. <a href="./legal.html#site">Подробнее</a></p>'
+      + '<div class="b"><button type="button" class="n">Не надо</button><button type="button" class="y">Разрешить</button></div>';
+    const close = (v) => { set(v); el.classList.remove('on'); setTimeout(() => el.remove(), 400); if (v === 'yes') loadMetrika(); };
+    el.querySelector('.y').addEventListener('click', () => close('yes'));
+    el.querySelector('.n').addEventListener('click', () => close('no'));
+    document.body.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+  }
+
+  // кнопка «Изменить выбор» на странице документов
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || !e.target.closest('[data-consent-reset]')) return;
+    e.preventDefault();
+    const was = get();
+    try { localStorage.removeItem(KEY); } catch {}
+    if (was === 'yes') { location.reload(); return; } // выключить уже загруженный счётчик можно только перезагрузкой
+    banner();
+  });
+
+  const start = () => {
+    if (!METRIKA_ID) return;
+    const v = get();
+    if (v === 'yes') loadMetrika();
+    else if (v !== 'no') setTimeout(banner, 1200);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

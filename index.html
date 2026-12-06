@@ -9,11 +9,12 @@
 <link rel="icon" href="./vendor/morphix/brand/logo/morphix-mark.svg" type="image/svg+xml">
 <link rel="preload" href="./vendor/morphix/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./vendor/morphix/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./vendor/morphix/fonts/unbounded-latin-min.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:200 900;src:url('./vendor/morphix/fonts/unbounded-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:200 900;src:url('./vendor/morphix/fonts/unbounded-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:200 900;src:url('./vendor/morphix/fonts/unbounded-latin-min.woff2') format('woff2');unicode-range:U+0020-00FF,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2116,U+20AC,U+20BD,U+2122,U+2190-2193,U+2212}
 @font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url('./vendor/morphix/fonts/manrope-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url('./vendor/morphix/fonts/manrope-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url('./vendor/morphix/fonts/manrope-latin-min.woff2') format('woff2');unicode-range:U+0020-00FF,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2116,U+20AC,U+20BD,U+2122,U+2190-2193,U+2212}
 @font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url('./vendor/morphix/fonts/onest-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url('./vendor/morphix/fonts/onest-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Golos Text';font-style:normal;font-display:swap;font-weight:400 900;src:url('./vendor/morphix/fonts/golos-text-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -108,8 +109,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .w--music b{display:block;font:600 13px var(--t-fh)}
 .w--music span{font-size:11px;color:var(--t-mu)}
 .bars{display:flex;gap:2px;align-items:flex-end;height:14px;margin-top:6px}
-.bars i{width:3px;background:var(--t-ac);border-radius:1px;animation:bar 1s ease-in-out infinite alternate;transition:background .7s}
-@keyframes bar{from{height:3px}to{height:14px}}
+.bars i{width:3px;height:14px;background:var(--t-ac);border-radius:1px;transform-origin:50% 100%;animation:bar 1s ease-in-out infinite alternate;transition:background .7s}
+@keyframes bar{from{transform:scaleY(.21)}to{transform:scaleY(1)}}
 .w--cal{right:26px;top:70px;width:190px;padding:14px;transform:translateZ(40px)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;font-size:9px;text-align:center;color:var(--t-mu)}
 .cal span{padding:3px 0;border-radius:5px}
@@ -125,7 +126,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   display:flex;align-items:center;gap:8px;font:600 10px 'Manrope';min-width:120px;justify-content:space-between;box-shadow:0 10px 30px -10px #000;transition:min-width .6s var(--spring),height .6s var(--spring)}
 .mini-isl .dot{width:7px;height:7px;border-radius:2px;background:var(--t-ac);transition:background .7s}
 .mini-isl.wide{min-width:210px}
-.themes-pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.themes-pick{min-height:34px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 .chip{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 6px;border-radius:12px;border:1px solid var(--ln);font-size:13px;font-weight:600;color:var(--mu);transition:all .25s}
 .chip i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
 .chip:hover{color:var(--tx);border-color:#4a4243}
@@ -225,11 +226,11 @@ section.sec{padding:130px 0;position:relative}
 .s--music b{font:600 15px 'Unbounded';display:block}
 .s--music small{color:#9a9192;font-size:12px}
 .prog{height:4px;border-radius:2px;background:#2a2627;margin-top:10px;overflow:hidden}
-.prog i{display:block;height:100%;width:30%;background:#fff;border-radius:2px;animation:prog 30s linear infinite}
-@keyframes prog{to{width:100%}}
+.prog i{display:block;height:100%;width:100%;background:#fff;border-radius:2px;transform-origin:0 50%;transform:scaleX(.3);animation:prog 30s linear infinite}
+@keyframes prog{to{transform:scaleX(1)}}
 .eq{display:flex;gap:3px;align-items:center;height:30px}
-.eq i{width:4px;border-radius:2px;background:#fff;animation:eq .8s ease-in-out infinite alternate}
-@keyframes eq{from{height:4px}to{height:28px}}
+.eq i{width:4px;height:28px;border-radius:2px;background:#fff;animation:eq .8s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.14)}to{transform:scaleY(1)}}
 .s--timer{justify-content:space-between}
 .ring{width:30px;height:30px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:4}
@@ -319,9 +320,22 @@ footer{padding:60px 0 50px;border-top:1px solid var(--ln);margin-top:40px}
 .paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
 section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 .lite .nav.is-solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(13,11,12,.96)}
-.lite .bars i,.lite .eq i{animation-duration:1.6s!important}
+
+/* облегчённый режим: слабый ПК, тач, экономия трафика или просадки FPS */
+.lite .desk{will-change:auto;box-shadow:0 30px 50px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.lite .desk__wall::after{display:none}
+.lite .w{box-shadow:none}
+.lite .desk *,.lite .tile,.lite .tile *,.lite .mini-isl,.lite .w{transition:none!important}
+.lite .bars i,.lite .eq i,.lite .prog i,.lite .hero__txt .mono i{animation:none!important}
+.lite .bars i:nth-child(3n),.lite .eq i:nth-child(3n){transform:scaleY(.45)}
+.lite .bars i:nth-child(3n+1),.lite .eq i:nth-child(3n+1){transform:scaleY(.8)}
+.lite .bars i:nth-child(3n+2),.lite .eq i:nth-child(3n+2){transform:scaleY(.6)}
+.lite .isl .s{filter:none;transition:opacity .2s}
+.lite .reveal{transition-duration:.4s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+  <script src="./assets/consent.js" defer></script>
+  <link rel="canonical" href="https://morphix-app.ru/">
 </head>
 <body>
 
@@ -506,7 +520,7 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
       <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 11h16v3H4z"/><path d="M10 5h4v15h-4z" opacity=".35"/></svg><b>Бесплатно</b><span>Целиком, без пробных периодов</span></div>
       <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 4h8v3H8zM5 7h3v10H5zM16 7h3v10h-3zM8 17h8v3H8z"/></svg><b>Без аккаунта</b><span>Ни почты, ни пароля</span></div>
       <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9h18v3H3zM6 13h12v3H6zM9 17h6v3H9z"/><path d="M3 4l18 17" stroke="#fff" stroke-width="2.4"/></svg><b>Без интернета</b><span>Сеть нужна только погоде</span></div>
-      <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 10h12v10H6zM9 4h6v3H9zM8 7h2v3H8zM14 7h2v3h-2z"/></svg><b>Ничего не собираем</b><span>Ни имени, ни почты, ни статистики</span></div>
+      <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 10h12v10H6zM9 4h6v3H9zM8 7h2v3H8zM14 7h2v3h-2z"/></svg><b>Приложения ничего не собирают</b><span>Ни имени, ни почты, ни статистики</span></div>
       <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 6h14v3H5zM7 9h10v11H7zM10 3h4v3h-4z"/></svg><b>Удаляется начисто</b><span>Через «Установленные приложения»</span></div>
     </div>
   </div>

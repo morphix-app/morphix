@@ -8,7 +8,7 @@ let dict = null;
 
 export function lang() {
   try { const v = localStorage.getItem(KEY); if (v === 'ru' || v === 'en') return v; } catch {}
-  return /^ru|^uk|^be|^kk/i.test(navigator.language || 'ru') ? 'ru' : 'en';
+  return 'ru'; // сайт по-русски; английский только по кнопке (автовыбор по языку браузера давал полуанглийские условия)
 }
 export function setLang(v) { try { localStorage.setItem(KEY, v); } catch {} location.reload(); }
 /** Перевод одной фразы для скриптов (тосты, подписи): t('Скопировано') */

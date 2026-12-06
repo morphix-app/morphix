@@ -3,8 +3,11 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Слабое железо, тач-экран или режим экономии трафика — облегчённый режим: без слежения за мышью и с меньшим числом частиц.
 const conn = navigator.connection || {};
-const lite = reduce || conn.saveData || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer: coarse)').matches;
+// Слабое железо определяем заранее (ядра, память, медленная сеть, тач), а потом проверяем замером FPS: если кадры тяжёлые, уходим в lite на лету.
+let remembered = false; try { remembered = Date.now() - +localStorage.getItem('mx-perf') < 14*864e5; } catch {}   // запомнено на 14 дней
+let lite = reduce || conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '') || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer: coarse)').matches || remembered;
 if (lite) document.documentElement.classList.add('lite');
+let goLite = () => {};   // подменяется ниже, когда есть что останавливать
 // Что сейчас на экране: анимации за его пределами ставятся на паузу.
 const vis = new Map();
 const watch = (el, cb) => new IntersectionObserver(([e]) => { vis.set(el, e.isIntersecting); el.classList.toggle('paused', !e.isIntersecting); cb && cb(e.isIntersecting); }, {rootMargin:'100px'}).observe(el);
@@ -43,10 +46,12 @@ for (const box of ['#pick','#pick2']) {
 const tg = $('#tgrid');
 THEMES.forEach(t => {
   const b = document.createElement('button'); b.className = 'tcard'; b.style.background = t.bg; b.title = t.n;
-  b.innerHTML = `<span style="color:${t.tx};font-family:'${t.fh}'">${t.n}</span><i style="background:${t.sf}"></i><u style="background:${t.ac}"></u>`;
+  b.innerHTML = `<span style="color:${t.tx}" data-ff="${t.fh}">${t.n}</span><i style="background:${t.sf}"></i><u style="background:${t.ac}"></u>`;
   b.onclick = () => { applyTheme(t); click(); document.getElementById('top').scrollIntoView({behavior:'smooth'}); };
   tg.append(b);
 });
+// шрифты карточек тем подгружаем, только когда сетка подъехала к экрану (иначе ~100 КБ шрифтов уходят зря)
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); $$('[data-ff]', tg).forEach(e => e.style.fontFamily = `'${e.dataset.ff}'`); }, {rootMargin:'400px'}).observe(tg);
 
 /* ---------- часы, календарь ---------- */
 const days = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
@@ -68,12 +73,21 @@ const eq = $('#eq'); for (let i = 0; i < 6; i++) { const e = document.createElem
 /* ---------- 3D-стол следует за мышью ---------- */
 const desk = $('#desk'), hero = $('.hero');
 let mx = 0, my = 0, tx = 0, ty = 0, inHero = false;
-hero.addEventListener('pointermove', e => { if (lite) return; const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; inHero = true; });
-hero.addEventListener('pointerleave', () => inHero = false);
+let hr = hero.getBoundingClientRect(), hrT = 0, px = 0, py = 0;   // прямоугольник героя читаем редко, не на каждое движение мыши
+const hrRead = () => { hr = hero.getBoundingClientRect(); };
+addEventListener('scroll', () => { if (!hrT) hrT = setTimeout(() => { hrT = 0; hrRead(); }, 200); }, {passive:true});
+addEventListener('resize', hrRead, {passive:true});
+hero.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (performance.now() - lastAct > 400) wake(); lastAct = performance.now(); if (lite || e.pointerType === 'touch') return; mx = (px - hr.left) / hr.width - .5; my = (py - hr.top) / hr.height - .5; inHero = true; }, {passive:true});
+hero.addEventListener('pointerleave', () => inHero = false, {passive:true});
 const small = () => innerWidth <= 700;
 let deskRaf = 0, isSmall = small(); addEventListener('resize', () => isSmall = small(), {passive:true});
+let lastDesk = 0, lastAct = performance.now();
+const wake = () => { lastAct = performance.now(); startDesk(); startField(); };
 function loop(t){
-  deskRaf = 0; if (!shown(hero)) return;
+  deskRaf = 0; if (lite || !shown(hero)) return;
+  // в простое стол лишь чуть покачивается: хватит 30 кадров; за мышью — все 60
+  if (t - lastAct > 9000) return;   // 9 с без мыши: стол замирает, пока не шевельнёшь мышью
+  if (!inHero && t - lastDesk < 48) { deskRaf = requestAnimationFrame(loop); return; } lastDesk = t;
   const ix = inHero ? mx : Math.sin(t/3200)*.18, iy = inHero ? my : Math.cos(t/4100)*.12;
   const nx = tx + (ix - tx) * .06, ny = ty + (iy - ty) * .06;
   if (Math.abs(nx - tx) + Math.abs(ny - ty) > .0004) { tx = nx; ty = ny;
@@ -88,16 +102,22 @@ const cv = $('#field'), cx = cv.getContext('2d'); let W, H, P = [], pm = {x:-999
 const MARK = 'M6 9h27v3h-27ZM6 12h33v3h-33ZM6 15h6v3h-6ZM21 15h6v3h-6ZM33 15h9v3h-9ZM6 18h6v3h-6ZM21 18h6v3h-6ZM36 18h6v3h-6ZM6 21h6v3h-6ZM21 21h6v3h-6ZM36 21h6v3h-6ZM6 24h6v3h-6ZM21 24h6v3h-6ZM36 24h6v3h-6ZM6 27h6v3h-6ZM21 27h6v3h-6ZM36 27h6v3h-6ZM6 30h6v3h-6ZM21 30h6v3h-6ZM36 30h6v3h-6ZM6 33h6v3h-6ZM21 33h6v3h-6ZM36 33h6v3h-6ZM6 36h6v3h-6ZM21 36h6v3h-6ZM36 36h6v3h-6Z';
 const cells = []; MARK.replace(/M(\d+) (\d+)h(\d+)/g, (_, x, y, w) => { for (let i = 0; i < +w; i += 3) cells.push([+x + i, +y]); });
 function size(){
-  const dpr = 1;   // пиксели и так квадратные — высокая чёткость не нужна, а нагрузка ×4 W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  // пиксели и так квадратные: высокая чёткость не нужна, а нагрузка на ретине выросла бы вчетверо, поэтому DPR = 1
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W; cv.height = H;
   const s = Math.max(5, Math.min(W, H) / 70), ox = W - 15*s, oy = H - 12*s;   // знак собирается в правом нижнем углу героя
   P = cells.map(([x, y]) => ({ hx: ox + x/3*s, hy: oy + y/3*s, x: Math.random()*W, y: Math.random()*H, vx: 0, vy: 0, s: s*.86 }));
-  for (let i = 0, n = lite ? 50 : 110; i < n; i++) P.push({ hx: Math.random()*W, hy: Math.random()*H, x: Math.random()*W, y: Math.random()*H, vx: 0, vy: 0, s: 2 + Math.random()*2, dust: true, ph: Math.random()*6 });
+  for (let i = 0, n = lite ? 50 : 70; i < n; i++) P.push({ hx: Math.random()*W, hy: Math.random()*H, x: Math.random()*W, y: Math.random()*H, vx: 0, vy: 0, s: 2 + Math.random()*2, dust: true, ph: Math.random()*6 });
 }
-hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); pm.x = e.clientX - r.left; pm.y = e.clientY - r.top; }, {passive:true});
+let cvr = cv.getBoundingClientRect(); addEventListener('scroll', () => { cvr = cv.getBoundingClientRect(); }, {passive:true});
+hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; pm.x = e.clientX - cvr.left; pm.y = e.clientY - cvr.top; }, {passive:true});
 hero.addEventListener('pointerleave', () => { pm.x = pm.y = -999; });
-let fieldRaf = 0;
+let fieldRaf = 0, lastField = 0;
 function draw(t){
-  fieldRaf = 0; cx.clearRect(0, 0, W, H);
+  fieldRaf = 0;
+  if (!lite && t - lastField < 45 && pm.x < -900) { if (shown(hero)) fieldRaf = requestAnimationFrame(draw); return; } lastField = t;   // без мыши рисуем ~20 кадров/с
+  for (const p of P) {
+    cx.clearRect(p.ox - 1, p.oy - 1, p.s + 2, p.s + 2);   // стираем только прошлое место частицы, а не весь холст
+  }
   for (const p of P) {
     const dx = p.x - pm.x, dy = p.y - pm.y, d2 = dx*dx + dy*dy, R = 120;
     if (d2 < R*R) { const d = Math.sqrt(d2) + 1, f = (1 - d/R) * 2.2; p.vx += dx/d*f; p.vy += dy/d*f; }
@@ -105,19 +125,36 @@ function draw(t){
     p.vx += (p.hx - p.x) * .012; p.vy += (hy - p.y) * .012; p.vx *= .86; p.vy *= .86; p.x += p.vx; p.y += p.vy;
     const near = d2 < 160*160 ? 1 - Math.sqrt(d2)/160 : 0;
     cx.fillStyle = p.dust ? `rgba(255,255,255,${.08 + near*.5})` : `rgba(255,255,255,${.07 + near*.35})`;
-    cx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
+    p.ox = Math.round(p.x); p.oy = Math.round(p.y); cx.fillRect(p.ox, p.oy, p.s, p.s);
   }
-  if (!lite && shown(hero)) fieldRaf = requestAnimationFrame(draw);
+  if (!lite && shown(hero) && t - lastAct < 9000) fieldRaf = requestAnimationFrame(draw);
 }
 const startField = () => { if (!fieldRaf) fieldRaf = requestAnimationFrame(draw); };
-let rsz; size(); addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { size(); if (lite) { for (const p of P) { p.x = p.hx; p.y = p.hy; } startField(); } }, 150); }, {passive:true});
+let rsz; size(); addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { size(); cvr = cv.getBoundingClientRect(); if (lite) { for (const p of P) { p.x = p.hx; p.y = p.hy; } startField(); } }, 150); }, {passive:true});
 if (lite) for (const p of P) { p.x = p.hx; p.y = p.hy; }   // в облегчённом режиме знак сразу собран и рисуется один раз
 startField();
 watch(hero, on => { if (on) { startDesk(); startField(); } });
+// переход в облегчённый режим на лету
+goLite = () => {
+  if (lite) return; lite = true; document.documentElement.classList.add('lite');
+  try { localStorage.setItem('mx-perf', Date.now()); } catch {}
+  cancelAnimationFrame(deskRaf); deskRaf = 0; cancelAnimationFrame(fieldRaf); fieldRaf = 0; inHero = false;
+  desk.style.transition = ''; desk.style.transform = ''; 
+  for (const p of P) { p.x = p.hx; p.y = p.hy; } P.length = Math.min(P.length, cells.length + 50); startField();
+};
+// замер: после загрузки берём 90 кадров; если медиана хуже ~38 кадров/с, облегчаем сайт
+if (!lite) addEventListener('load', () => setTimeout(() => {
+  const d = []; let last = 0;
+  const f = n => { if (document.hidden || !shown(hero)) { last = 0; if (d.length < 90) requestAnimationFrame(f); return; }
+    if (last) d.push(n - last); last = n;
+    if (d.length < 90) return void requestAnimationFrame(f);
+    d.sort((a, b) => a - b); if (d[45] > 26) goLite(); };
+  requestAnimationFrame(f);
+}, 1200));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { startDesk(); startField(); } });
 
 /* ---------- шапка ---------- */
-const nav = $('#nav'); addEventListener('scroll', () => nav.classList.toggle('is-solid', scrollY > 20), {passive:true});
+const nav = $('#nav'); let solid = false; addEventListener('scroll', () => { const v = scrollY > 20; if (v !== solid) nav.classList.toggle('is-solid', solid = v); }, {passive:true});
 
 /* ---------- появление и счётчики ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
@@ -156,10 +193,10 @@ $('#wcard').style.cssText = 'width:240px;height:130px';
 let wallKind = 'grad', seed = 7;
 const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
 function drawWall(){
-  const c = $('#wall'); if (!c.clientWidth) return; const g = c.getContext('2d'), w = c.width = c.clientWidth*2, h = c.height = c.clientHeight*2;
+  const c = $('#wall'); if (!c.clientWidth) return; const g = c.getContext('2d'), k = lite ? 1 : 2, w = c.width = c.clientWidth*k, h = c.height = c.clientHeight*k;
   const cs = getComputedStyle(document.documentElement), bg = cs.getPropertyValue('--t-bg').trim(), ac = cs.getPropertyValue('--t-ac').trim(), ac2 = cs.getPropertyValue('--t-ac2').trim();
   const s0 = seed; g.fillStyle = bg; g.fillRect(0, 0, w, h);
-  if (wallKind === 'pix') { const s = 18; for (let y = 0; y < h; y += s) for (let x = 0; x < w; x += s) { const v = rnd(); const k = (x/w + (1-y/h))/2; if (v < k*.5) { g.globalAlpha = .15 + v; g.fillStyle = v < k*.2 ? ac : ac2; g.fillRect(x+1, y+1, s-2, s-2); } } g.globalAlpha = 1; }
+  if (wallKind === 'pix') { const s = 9*k; for (let y = 0; y < h; y += s) for (let x = 0; x < w; x += s) { const v = rnd(); const k = (x/w + (1-y/h))/2; if (v < k*.5) { g.globalAlpha = .15 + v; g.fillStyle = v < k*.2 ? ac : ac2; g.fillRect(x+1, y+1, s-2, s-2); } } g.globalAlpha = 1; }
   else { const n = wallKind === 'light' ? 2 : 3; for (let i = 0; i < n; i++) { const x = rnd()*w, y = rnd()*h*.8, r = (wallKind === 'light' ? .5 : .75)*w*(.6 + rnd()*.5);
       const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, (i%2 ? ac2 : ac) + (wallKind === 'light' ? 'aa' : '66')); gr.addColorStop(1, (i%2 ? ac2 : ac) + '00'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
     const im = g.getImageData(0, 0, w, h), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = (Math.random() - .5)*14; d[i] += v; d[i+1] += v; d[i+2] += v; } g.putImageData(im, 0, 0); }
