@@ -2,4 +2,4 @@
 
 Windows и остров в одном стиле. Бесплатно, без регистрации.
 
-Сайт: https://rajmondmatonis-a11y.github.io/morphix/ · Скачать: [последний выпуск](https://github.com/rajmondmatonis-a11y/morphix/releases/latest)
+Сайт: https://morphix-app.ru/ · Скачать: [последний выпуск](https://github.com/morphix-app/morphix/releases/latest)
