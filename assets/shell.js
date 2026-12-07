@@ -159,7 +159,7 @@ function autoLite() {
   if (!/^https?:$/.test(location.protocol)) return;
   const c = navigator.connection || {};
   let mem = false; try { mem = Date.now() - +localStorage.getItem('mx-perf') < 14 * 864e5; } catch { /* ничего */ }
-  if (mem || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '') || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4)
+  if (mem || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4)
     document.documentElement.classList.add('lite');
 }
 

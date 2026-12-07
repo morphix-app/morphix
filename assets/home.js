@@ -4,8 +4,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Слабое железо, тач-экран или режим экономии трафика — облегчённый режим: без слежения за мышью и с меньшим числом частиц.
 const conn = navigator.connection || {};
 // Слабое железо определяем заранее (ядра, память, медленная сеть, тач), а потом проверяем замером FPS: если кадры тяжёлые, уходим в lite на лету.
-let remembered = false; try { remembered = Date.now() - +localStorage.getItem('mx-perf') < 14*864e5; } catch {}   // запомнено на 14 дней
-let lite = reduce || conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '') || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer: coarse)').matches || remembered;
+// 7.12: замер больше не запоминаем — один неудачный замер (вкладка в фоне, окно перекрыто, шрифты грузятся) выключал анимацию на ПК на 14 дней
+let remembered = false; try { localStorage.removeItem('mx-perf'); } catch {}
+let lite = reduce || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '') || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer: coarse)').matches || remembered;
 if (lite) document.documentElement.classList.add('lite');
 let goLite = () => {};   // подменяется ниже, когда есть что останавливать
 // Что сейчас на экране: анимации за его пределами ставятся на паузу.
@@ -137,7 +138,6 @@ watch(hero, on => { if (on) { startDesk(); startField(); } });
 // переход в облегчённый режим на лету
 goLite = () => {
   if (lite) return; lite = true; document.documentElement.classList.add('lite');
-  try { localStorage.setItem('mx-perf', Date.now()); } catch {}
   cancelAnimationFrame(deskRaf); deskRaf = 0; cancelAnimationFrame(fieldRaf); fieldRaf = 0; inHero = false;
   desk.style.transition = ''; desk.style.transform = ''; 
   for (const p of P) { p.x = p.hx; p.y = p.hy; } P.length = Math.min(P.length, cells.length + 50); startField();
@@ -145,12 +145,13 @@ goLite = () => {
 // замер: после загрузки берём 90 кадров; если медиана хуже ~38 кадров/с, облегчаем сайт
 if (!lite) addEventListener('load', () => setTimeout(() => {
   const d = []; let last = 0;
-  const f = n => { if (document.hidden || !shown(hero)) { last = 0; if (d.length < 90) requestAnimationFrame(f); return; }
-    if (last) d.push(n - last); last = n;
+  const f = n => { if (document.hidden || !shown(hero) || !document.hasFocus()) { last = 0; if (d.length < 90) requestAnimationFrame(f); return; }
+    const gap = last ? n - last : 0; last = n;
+    if (gap && gap < 250) d.push(gap);   // провалы >250 мс — окно было перекрыто или вкладку душил браузер, это не про железо
     if (d.length < 90) return void requestAnimationFrame(f);
-    d.sort((a, b) => a - b); if (d[45] > 26) goLite(); };
+    d.sort((a, b) => a - b); if (d[45] > 34) goLite(); };   // медиана хуже ~30 кадров/с
   requestAnimationFrame(f);
-}, 1200));
+}, 2500));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { startDesk(); startField(); } });
 
 /* ---------- шапка ---------- */
