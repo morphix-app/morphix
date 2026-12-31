@@ -393,17 +393,6 @@ function drawWall(){
 }
 $$('#wallKind button').forEach(b => b.onclick = () => { if (b.dataset.k === 'again') seed = (seed*48271 + 11) % 2147483647; else { wallKind = b.dataset.k; $$('#wallKind button').forEach(x => x.dataset.k !== 'again' && x.setAttribute('aria-pressed', x === b)); } drawWall(); click(); });
 
-// курсоры
-const CUR = {
-  round: `<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M6 4 L6 25 L11.5 20 L15.5 28.5 L19 27 L15 18.5 L23 18.5 Z' fill='%230D0B0C' stroke='white' stroke-width='2.4' stroke-linejoin='round'/></svg>`,
-  thin:  `<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M6 4 L6 24 L11 19.5 L14.8 27.5 L16.6 26.7 L12.9 18.6 L20.5 18.6 Z' fill='white' stroke='%230D0B0C' stroke-width='1'/></svg>`,
-  sharp: `<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M5 3 L5 26 L11 20.5 L15 29 L18.5 27.5 L14.6 19 L23.5 19 Z' fill='white' stroke='%230D0B0C' stroke-width='1.6' stroke-linejoin='miter'/></svg>`
-};
-function setCur(k){ const svg = CUR[k]; $('#curArea').style.cursor = `url("data:image/svg+xml,${svg.replace(/"/g,"'").replace(/#/g,'%23')}") 5 3, auto`;
-  $('#curShow').innerHTML = ['round','thin','sharp'].map(x => `<span style="opacity:${x === k ? 1 : .25};display:inline-block;transition:opacity .3s">${decodeURIComponent(CUR[x]).replace(/width='32' height='32'/, "width='56' height='56'")}</span>`).join('');
-  $$('#curKind button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === k)); }
-$$('#curKind button').forEach(b => b.onclick = () => { setCur(b.dataset.c); click(); }); setCur('round');
-
 // звуки
 $$('#sndKind button').forEach(b => b.onclick = () => { pack = b.dataset.s; $$('#sndKind button').forEach(x => x.setAttribute('aria-pressed', x === b)); play(); });
 $$('.key').forEach(k => k.addEventListener('click', () => play()));

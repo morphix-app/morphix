@@ -215,7 +215,6 @@ section.sec{padding:clamp(74px,8.4vw,132px) 0}
 #panel .wcard{background:var(--t-sf);color:var(--t-tx)}
 #panel .wcard .mono,#panel .wcard #wextra{color:var(--t-mu)}
 #panel .key{background:linear-gradient(#3a3b4b,#242535);border-color:#484959}
-#panel .cur-area{border-color:#686a86}
 #panel .row button,#panel .sizes button{min-height:38px;border-radius:24px}
 #panel .row button:hover,#panel .sizes button:hover{border-color:#fff}
 #tryDesk{display:inline-flex;gap:6px;align-items:center}

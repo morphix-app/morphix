@@ -163,7 +163,6 @@ section.sec{padding:clamp(56px,7vw,100px) 0;position:relative}
   .tcard i{height:8px}
   .pane .row button{padding-inline:10px}
   .keys{gap:6px}
-  .pane .cur-area svg{margin:0 6px}
 }
 /* виджеты */
 .wdemo{flex:1;display:flex;gap:12px;align-items:center;justify-content:center}
@@ -176,10 +175,6 @@ section.sec{padding:clamp(56px,7vw,100px) 0;position:relative}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);font-size:13px;font-weight:600;color:var(--mu)}
 .row [aria-pressed=true]{background:#fff;color:#0D0B0C;border-color:#fff}
-/* курсоры */
-.cur-area{flex:1;margin:16px 0 12px;border-radius:16px;border:1px dashed #3a3334;display:grid;place-items:center;text-align:center;color:var(--mu);font-size:14px;
-  background:radial-gradient(circle at 50% 50%,#211b1c,transparent 70%)}
-.cur-area svg{width:56px;height:56px;margin:0 10px}
 /* звуки */
 .keys{flex:1;display:flex;gap:12px;align-items:center;justify-content:center}
 .key{width:78px;height:78px;border-radius:18px;background:linear-gradient(#2a2425,#1c1718);border:1px solid #3a3233;box-shadow:0 6px 0 #0a0809,0 14px 24px -8px #000;
@@ -344,7 +339,7 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 }
 </style>
   <script src="./assets/consent.js?v=orbit-1" defer></script>
-  <link rel="stylesheet" href="./assets/premiere.css?v=orbit-1">
+  <link rel="stylesheet" href="./assets/premiere.css?v=orbit-2">
 
 <noscript><style>
 .nav .nav__toggle,.hero__preview,.hero__controls,.feat,.screen,.pick-note,#pick2,.theme-canvas,.desk-chooser{display:none!important}
@@ -402,7 +397,7 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
           <button type="button" id="pet" aria-label="Сменить спрайта" title="Сменить спрайта"><img src="./assets/skyline/sprite-02.svg" width="66" height="66" alt=""></button>
           <div class="task" aria-label="Панель задач в примере" role="group">
 <button type="button" class="apps" data-open-tool="0" aria-label="Темы Windows" title="Темы Windows"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="glassflag" x2="0.85" y2="1"><stop stop-color="#6de0ff"/><stop offset="1" stop-color="#1078ed"/></linearGradient></defs><path fill="url(#glassflag)" d="M2 2h13v13H2zm15 0h13v13H17zM2 17h13v13H2zm15 0h13v13H17z"/></svg></button>
-<button type="button" class="apps" data-open-tool="5" aria-label="Профили" title="Профили"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="folderCase" x2=".2" y2="1"><stop stop-color="#ffeb87"/><stop offset="1" stop-color="#f8b32f"/></linearGradient></defs><path fill="#f3a332" d="M1 6q0-2 2-2h10l3 3h13q2 0 2 2v15H1z"/><rect x="3" y="9" width="26" height="16" rx="2" fill="#ffefca"/><path fill="url(#folderCase)" d="M1 11h30v14q0 2-2 2H3q-2 0-2-2z"/><path fill="#368ad5" d="M10 22h12v5H10z"/><path fill="#1e62b9" d="M12 22h8v2h-8z"/></svg></button>
+<button type="button" class="apps" data-open-tool="4" aria-label="Профили" title="Профили"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="folderCase" x2=".2" y2="1"><stop stop-color="#ffeb87"/><stop offset="1" stop-color="#f8b32f"/></linearGradient></defs><path fill="#f3a332" d="M1 6q0-2 2-2h10l3 3h13q2 0 2 2v15H1z"/><rect x="3" y="9" width="26" height="16" rx="2" fill="#ffefca"/><path fill="url(#folderCase)" d="M1 11h30v14q0 2-2 2H3q-2 0-2-2z"/><path fill="#368ad5" d="M10 22h12v5H10z"/><path fill="#1e62b9" d="M12 22h8v2h-8z"/></svg></button>
 <button type="button" class="apps" data-open-tool="2" aria-label="Обои" title="Обои"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="photoIcon" x2="0.75" y2=".93"><stop stop-color="#e7f7ff"/><stop offset=".6" stop-color="#7fd2fa"/><stop offset="1" stop-color="#568aff"/></linearGradient></defs><rect x="1" y="2" width="30" height="28" rx="6" fill="url(#photoIcon)"/><circle cx="9.5" cy="11" r="3.5" fill="#fff"/><path fill="#2a6ad9" d="M1 23 10 16 22 26 31 25q0 5-6 5H7q-6 0-6-7"/><path fill="#0d51a9" d="m6 30 16-17 9 8v3q0 6-6 6z"/><path fill="#60a8ff" d="m22 13 9 8v3l-9-6-7 3z"/></svg></button>
 <button type="button" class="apps current" data-open-music aria-label="Переключить плеер и виджеты" title="Плеер Острова"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="iconSong" x2=".65" y2="1"><stop stop-color="#ff96ad"/><stop offset="1" stop-color="#e82c57"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="8" fill="url(#iconSong)"/><path fill="white" d="M12 9 24 6v14c0 3-6 5-6.7 2-.5-2.2 1.2-3.5 4.7-4V11l-8 2v10c0 3-6 5-6.7 2-.5-2.2 1.2-3.5 4.7-4z"/></svg></button>
 <button type="button" class="apps" data-open-tool="1" aria-label="Виджеты Windows" title="Виджеты Windows"><img alt="" src="./vendor/morphix/brand/logo/products/windows.svg" width="32" height="32"></button>
@@ -424,7 +419,7 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
     <div class="sec__head reveal">
       <div class="sec__num"><img src="./vendor/morphix/brand/logo/products/windows.svg" alt=""></div>
       <h2 class="h2">Morphix для Windows</h2>
-      <p class="lead">Подбери курсор, расставь виджеты и выбери звук клавиш. Вернуть исходное оформление можно одной кнопкой.</p>
+      <p class="lead">Выбери обои, расставь виджеты и настрой звук клавиш. Вернуть исходное оформление можно одной кнопкой.</p>
     </div>
 
     <div class="feat">
@@ -432,10 +427,9 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
         <li><button role="tab" aria-selected="true" data-p="0"><span class="n">01</span><b>Темы</b><span class="ar"></span><em>Выбери одну из 36 тем или создай свою в Студии. Попробуй цвета и шрифты на примере рабочего стола.</em></button></li>
         <li><button role="tab" aria-selected="false" data-p="1"><span class="n">02</span><b>Виджеты</b><span class="ar"></span><em>Часы, календарь, погода, дела, заметки, «Сейчас играет», помидор. Три размера, прилипают к сетке.</em></button></li>
         <li><button role="tab" aria-selected="false" data-p="2"><span class="n">03</span><b>Обои</b><span class="ar"></span><em>Выбирай из 400 обоев в приложении или создай фон из цветов темы прямо здесь.</em></button></li>
-        <li><button role="tab" aria-selected="false" data-p="3"><span class="n">04</span><b>Курсоры</b><span class="ar"></span><em>В приложении 17 указателей и 11 стилей. Здесь можно примерить три. Выбери стиль и наведи курсор на пример.</em></button></li>
-        <li><button role="tab" aria-selected="false" data-p="4"><span class="n">05</span><b>Звуки</b><span class="ar"></span><em>В приложении шесть наборов. Здесь можно послушать четыре. Выбери звук и нажми клавишу.</em></button></li>
-        <li><button role="tab" aria-selected="false" data-p="5"><span class="n">06</span><b>Профили</b><span class="ar"></span><em>У профилей «Работа», «Игры» и «Вечер» свои темы и виджеты. Переключение в одно нажатие.</em></button></li>
-        <li><button role="tab" aria-selected="false" data-p="6"><span class="n">07</span><b>Сброс</b><span class="ar"></span><em>Morphix запоминает настройки Windows до себя и возвращает их одной кнопкой.</em></button></li>
+        <li><button role="tab" aria-selected="false" data-p="3"><span class="n">04</span><b>Звуки</b><span class="ar"></span><em>В приложении шесть наборов. Здесь можно послушать четыре. Выбери звук и нажми клавишу.</em></button></li>
+        <li><button role="tab" aria-selected="false" data-p="4"><span class="n">05</span><b>Профили</b><span class="ar"></span><em>У профилей «Работа», «Игры» и «Вечер» свои темы и виджеты. Переключение в одно нажатие.</em></button></li>
+        <li><button role="tab" aria-selected="false" data-p="5"><span class="n">06</span><b>Сброс</b><span class="ar"></span><em>Morphix запоминает настройки Windows до себя и возвращает их одной кнопкой.</em></button></li>
       </ul>
 
       <p class="feat__description" id="featureDescription"></p>
@@ -460,11 +454,6 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
           <div class="row" id="wallKind"><button aria-pressed="true" data-k="grad">Градиент</button><button aria-pressed="false" data-k="light">Свет</button><button aria-pressed="false" data-k="pix">Пиксели</button><button data-k="again">Ещё вариант</button></div>
         </div>
         <div class="pane">
-          <div class="mono">Курсоры · выбери стиль</div>
-          <div class="cur-area" id="curArea"><div><div id="curShow"></div><p style="margin-top:14px">Здесь курсор уже другой</p></div></div>
-          <div class="row" id="curKind"><button aria-pressed="true" data-c="round">Округлые</button><button aria-pressed="false" data-c="thin">Тонкие</button><button aria-pressed="false" data-c="sharp">Острые</button></div>
-        </div>
-        <div class="pane">
           <div class="mono">Звуки · нажимай клавиши</div>
           <div class="keys"><button class="key" data-k>M</button><button class="key" data-k>X</button><button class="key key--w" data-k>Enter</button></div>
           <div class="row" id="sndKind"><button aria-pressed="true" data-s="keys">Глубокие клавиши</button><button aria-pressed="false" data-s="bubble">Пузырьки</button><button aria-pressed="false" data-s="wood">Дерево</button><button aria-pressed="false" data-s="soft">Мягкие щелчки</button></div>
@@ -485,7 +474,7 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
     <div class="stats reveal">
       <div><b data-count="36">36</b><span>тем в комплекте</span></div>
       <div><b data-count="13">13</b><span>виджетов</span></div>
-      <div><b data-count="17">17</b><span>курсоров × 11 стилей</span></div>
+      <div><b data-count="400">400</b><span>обоев</span></div>
       <div><b data-count="6">6</b><span>звуковых наборов</span></div>
     </div>
   </div>
@@ -598,6 +587,6 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
   </div>
 </footer>
 
-<script src="./assets/home.js?v=orbit-1" defer></script>
+<script src="./assets/home.js?v=orbit-2" defer></script>
 </body>
 </html>
