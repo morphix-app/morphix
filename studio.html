@@ -19,7 +19,7 @@
   <main id="main" class="wrap">
     <div class="page-head" style="padding-bottom:24px">
       <div class="page-head__title"><i class="mark mark--morphix"></i><h1 class="h2">Студия тем</h1></div>
-      <p class="lead">Тот же редактор, что в приложениях. Что соберёшь тут, откроется в плеере, острове, на Windows, в лаунчере и клавиатуре — файлом <code>.morphix.json</code> или кодом.</p>
+      <p class="lead">Настрой цвета, шрифты и форму виджетов. Чтобы перенести тему в Morphix для Windows или Остров, скачай файл <code>.morphix.json</code> или скопируй код.</p>
     </div>
     <div class="studio">
       <aside class="panel studio__side" aria-label="Настройки темы">
@@ -47,7 +47,7 @@
         </div>
         <div class="stage-legend" aria-hidden="true" data-legend></div>
         <div class="studio-tools">
-          <section class="panel studio-code studio-sprites" data-my-sprites>
+          <section class="panel studio-code studio-sprites" data-my-sprites hidden>
             <div class="ctl__label"><span>Мои спрайты</span><b>выпадают в Morphix для Windows</b></div>
             <div data-spr-body></div>
           </section>
@@ -58,7 +58,7 @@
             <div class="chips">
               <button class="chip" type="button" data-act="copy-link">Скопировать ссылку</button>
               <button class="chip" type="button" data-act="site">Поставить на сайт</button>
-              <label class="chip" style="cursor:pointer">Открыть файл .morphix.json<input type="file" accept=".json,application/json" data-file hidden></label>
+              <label class="chip" style="cursor:pointer">Открыть файл .morphix.json<input type="file" accept=".json,application/json" data-file class="sr"></label>
             </div>
           </section>
           <section class="panel studio-code">

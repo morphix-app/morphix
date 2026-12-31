@@ -41,6 +41,10 @@ async function call(api, method, path, body) {
 export async function mountMySprites(el) {
   if (!el) return;
   const body = el.querySelector('[data-spr-body]');
+  if (!tok.get()) {
+    el.hidden = true;
+    return;
+  }
   const api = await serviceApi();
   let st = { items: null, active: null, err: '' }, es = null, busy = false;
 

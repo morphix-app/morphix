@@ -101,6 +101,9 @@ export const FONTS_CSS = new URL('fonts/fonts.css', VENDOR);
 export const PLUS_FONTS = ['Pixelify Sans', 'Tiny5', 'Rubik Glitch', 'Rubik Bubbles', 'Rubik Wet Paint', 'Ruslan Display'];
 const loadedFonts = new Set([...FONT_PAIRS.flatMap((p) => [p.display, p.text]), ...PLUS_FONTS]);
 export function ensureFonts(t) {
+  // На открытом сайте не передаём названия шрифтов из импортированных тем сторонним сервисам.
+  // Встроенные семейства уже подключены через fonts.css, пользовательские доступны через FontFace.
+  if (/^https?:$/.test(location.protocol) && !LOCAL_HOST) return;
   const names = [t?.typography?.display, t?.typography?.text];
   for (const name of names) {
     if (!name || loadedFonts.has(name) || ownFonts.names.has(name) || !/^[A-Za-z0-9 ]{2,40}$/.test(name)) continue;

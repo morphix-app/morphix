@@ -8,13 +8,14 @@ const conn = navigator.connection || {};
 let remembered = false; try { localStorage.removeItem('mx-perf'); } catch {}
 let lite = reduce || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '') || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer: coarse)').matches || remembered;
 if (lite) document.documentElement.classList.add('lite');
-let goLite = () => {};   // подменяется ниже, когда есть что останавливать
+
 // Что сейчас на экране: анимации за его пределами ставятся на паузу.
 const vis = new Map();
 const watch = (el, cb) => new IntersectionObserver(([e]) => { vis.set(el, e.isIntersecting); el.classList.toggle('paused', !e.isIntersecting); cb && cb(e.isIntersecting); }, {rootMargin:'100px'}).observe(el);
 const shown = el => vis.get(el) !== false && !document.hidden;
 
 /* ---------- темы ---------- */
+const scenes={morphix:'001',neon:'012',vinyl:'009',forest:'004',paper:'008',sleep:'017',wine:'006',aurora:'003'};
 const THEMES = [
   {id:'morphix',n:'Morphix',bg:'#0D0B0C',sf:'#171314',tx:'#F5EFEE',mu:'#A89B9C',ac:'#FFFFFF',ac2:'#BDB6B4',fh:'Unbounded',fb:'Manrope'},
   {id:'neon',n:'Неоновая ночь',bg:'#0E0F1A',sf:'#171933',tx:'#F3F1EC',mu:'#B8BCD6',ac:'#C8F560',ac2:'#7C5CFF',fh:'Unbounded',fb:'Manrope'},
@@ -27,142 +28,204 @@ const THEMES = [
 ];
 const lum = h => { const n = parseInt(h.slice(1),16), c = [n>>16,(n>>8)&255,n&255].map(v => (v/=255) <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
 function applyTheme(t){
+  paintDesk(t.id);
   const r = document.documentElement.style;
   r.setProperty('--t-bg',t.bg); r.setProperty('--t-sf',t.sf); r.setProperty('--t-tx',t.tx); r.setProperty('--t-mu',t.mu);
   r.setProperty('--t-ac',t.ac); r.setProperty('--t-ac2',t.ac2); r.setProperty('--t-on', lum(t.ac) > .45 ? '#111' : '#fff');
   r.setProperty('--t-fh',`'${t.fh}'`); r.setProperty('--t-fb',`'${t.fb}'`);
-  $$('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.t === t.id));
-  const mi = $('#miniIsl'); mi.classList.add('wide'); $('#miniTxt').textContent = 'Тема: ' + t.n;
+  $$('.chip,.tcard').forEach(c => c.setAttribute('aria-pressed', c.dataset.t === t.id));
+  $('.pick-note').textContent = 'В примере выбрана тема «' + t.n + '»';
+  $('#sceneName').textContent=t.n;
+  $('#sampleName').textContent=t.n;
+  $('#sampleFace').textContent=t.fh+' · '+t.fb;
+  const mi = $('#miniIsl'); mi.classList.add('wide'); $('#miniTxt').textContent = t.n;
   clearTimeout(applyTheme.tm); applyTheme.tm = setTimeout(() => { mi.classList.remove('wide'); $('#miniTxt').textContent = 'Morphix'; }, 1800);
-  drawWall();
+  if ($('#wall').closest('.pane').classList.contains('on')) drawWall();
 }
 for (const box of ['#pick','#pick2']) {
   const host = $(box);
-  THEMES.slice(0, box === '#pick' ? 6 : 8).forEach(t => {
+  THEMES.forEach(t => {
     const b = document.createElement('button'); b.className = 'chip'; b.dataset.t = t.id; b.setAttribute('aria-pressed', t.id === 'morphix');
     b.innerHTML = `<i style="background:linear-gradient(135deg,${t.ac} 0 50%,${t.bg} 50%)"></i>${t.n}`;
+    if(box==='#pick'){
+      b.title=t.n;
+      b.setAttribute('aria-label',t.n);
+      const thumb=new Image();
+      thumb.alt='';thumb.decoding='async';thumb.fetchPriority='low';
+      const tile=b.firstElementChild;
+      tile.textContent='';
+      b.replaceChildren(tile);
+      if(!conn.saveData){
+        thumb.onload=()=>tile.append(thumb);
+        thumb.src='./assets/scenes/mx'+scenes[t.id]+'.webp';
+      }
+    }
     b.onclick = () => { applyTheme(t); click(); }; host.append(b);
   });
 }
+// Use the same selection for keys, touch, theme cards and the desktop.
+function stepTheme(offset,group){
+  const pos=THEMES.findIndex(t=>t.id===$('#pick [aria-pressed=true]')?.dataset.t);
+  const target=THEMES[(pos+offset+THEMES.length)%THEMES.length];
+  applyTheme(target);
+  group?.querySelector('[data-t="'+target.id+'"]')?.focus({preventScroll:true});
+}
+for(const group of $$('.themes-pick'))group.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  e.preventDefault();stepTheme(e.key==='ArrowRight'?1:-1,group);
+});
+let swipe;
+$('#stage').addEventListener('touchstart',e=>{
+  swipe=e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+$('#stage').addEventListener('touchend',e=>{
+  const end=e.changedTouches[0],start=swipe;swipe=null;
+  if(!start||!end||start.identifier!==end.identifier)return;
+  const dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+  if(Math.abs(dx)>48&&Math.abs(dx)>2*Math.abs(dy))stepTheme(dx<0?1:-1);
+},{passive:true});
+$('#stage').addEventListener('touchcancel',()=>{swipe=null},{passive:true});
 const tg = $('#tgrid');
 THEMES.forEach(t => {
   const b = document.createElement('button'); b.className = 'tcard'; b.style.background = t.bg; b.title = t.n;
-  b.innerHTML = `<span style="color:${t.tx}" data-ff="${t.fh}">${t.n}</span><i style="background:${t.sf}"></i><u style="background:${t.ac}"></u>`;
-  b.onclick = () => { applyTheme(t); click(); document.getElementById('top').scrollIntoView({behavior:'smooth'}); };
+  b.innerHTML = `<span style="color:${t.tx}" data-ff="${t.fh}">${t.n}</span><i style="background:linear-gradient(to right,${t.ac} 25%,${t.ac2} 25% 50%,${t.sf} 50% 75%,${t.tx} 75%)"></i>`;
+  b.dataset.t = t.id;
+  b.setAttribute('aria-pressed', t.id === 'morphix');
+  b.onclick = () => {applyTheme(t);click();};
   tg.append(b);
 });
+$('#tryDesk').onclick=()=>{
+  const target=$('#pick [aria-pressed=true]')||$('.pick-note');
+  target.focus({preventScroll:true});
+  $('#stage').scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'});
+};
 // шрифты карточек тем подгружаем, только когда сетка подъехала к экрану (иначе ~100 КБ шрифтов уходят зря)
-new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); $$('[data-ff]', tg).forEach(e => e.style.fontFamily = `'${e.dataset.ff}'`); }, {rootMargin:'400px'}).observe(tg);
+if (!conn.saveData) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); $$('[data-ff]', tg).forEach(e => e.style.fontFamily = `'${e.dataset.ff}'`); }, {rootMargin:'400px'}).observe(tg);
 
 /* ---------- часы, календарь ---------- */
 const days = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 function tick(){
   const d = new Date(), hm = d.toTimeString().slice(0,5);
-  $('#clk').textContent = hm; $('#islClock').textContent = hm; $('#wtime').textContent = hm;
+  $('#clk').textContent = hm; $('#trayTime').textContent = hm; $('#islClock').textContent = hm; $('#wtime').textContent = hm;
   $('#clkd').textContent = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+  $('#wextra').textContent = $('#clkd').textContent;
+  if ($('#cal').dataset.day !== d.toDateString()) calendar(d);
 }
-tick(); setInterval(() => { if (!document.hidden) tick(); }, 5000);
-(() => { const cal = $('#cal'), d = new Date(), first = (new Date(d.getFullYear(), d.getMonth(), 1).getDay() + 6) % 7, n = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+let clockTimer;
+function syncClock(){
+  clearTimeout(clockTimer);
+  if (document.hidden) return;
+  tick();
+  clockTimer = setTimeout(syncClock, 60020 - Date.now() % 60000);
+}
+syncClock();
+document.addEventListener('visibilitychange', syncClock);
+function calendar(d){
+  const cal = $('#cal'), first = (new Date(d.getFullYear(), d.getMonth(), 1).getDay() + 6) % 7, n = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  cal.dataset.day = d.toDateString();
+  const month = d.toLocaleDateString('ru-RU',{month:'long'});
+  $('.w--cal .w__k').textContent = month[0].toUpperCase()+month.slice(1);
   let h = 'ПВСЧПСВ'.split('').map(x => `<span>${x}</span>`).join('');
   for (let i = 0; i < first; i++) h += '<span></span>';
-  for (let i = 1; i <= Math.min(n, 35 - first); i++) h += `<span class="${i === d.getDate() ? 'on' : ''}">${i}</span>`;
-  cal.innerHTML = h; })();
+  for (let i = 1; i <= n; i++) h += `<span class="${i === d.getDate() ? 'on' : ''}">${i}</span>`;
+  cal.innerHTML = h;
+}
 const bars = $('#bars'); for (let i = 0; i < 14; i++) { const e = document.createElement('i'); e.style.animationDelay = (-Math.random()).toFixed(2)+'s'; e.style.animationDuration = (.5+Math.random()*.6).toFixed(2)+'s'; bars.append(e); }
 const eq = $('#eq'); for (let i = 0; i < 6; i++) { const e = document.createElement('i'); e.style.animationDelay = (-Math.random()).toFixed(2)+'s'; e.style.animationDuration = (.4+Math.random()*.5).toFixed(2)+'s'; eq.append(e); }
 
-/* ---------- 3D-стол следует за мышью ---------- */
-const desk = $('#desk'), hero = $('.hero');
-let mx = 0, my = 0, tx = 0, ty = 0, inHero = false;
-let hr = hero.getBoundingClientRect(), hrT = 0, px = 0, py = 0;   // прямоугольник героя читаем редко, не на каждое движение мыши
-const hrRead = () => { hr = hero.getBoundingClientRect(); };
-addEventListener('scroll', () => { if (!hrT) hrT = setTimeout(() => { hrT = 0; hrRead(); }, 200); }, {passive:true});
-addEventListener('resize', hrRead, {passive:true});
-hero.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (performance.now() - lastAct > 400) wake(); lastAct = performance.now(); if (lite || e.pointerType === 'touch') return; mx = (px - hr.left) / hr.width - .5; my = (py - hr.top) / hr.height - .5; inHero = true; }, {passive:true});
-hero.addEventListener('pointerleave', () => inHero = false, {passive:true});
-const small = () => innerWidth <= 700;
-let deskRaf = 0, isSmall = small(); addEventListener('resize', () => isSmall = small(), {passive:true});
-let lastDesk = 0, lastAct = performance.now();
-const wake = () => { lastAct = performance.now(); startDesk(); startField(); };
-function loop(t){
-  deskRaf = 0; if (lite || !shown(hero)) return;
-  // в простое стол лишь чуть покачивается: хватит 30 кадров; за мышью — все 60
-  if (t - lastAct > 9000) return;   // 9 с без мыши: стол замирает, пока не шевельнёшь мышью
-  if (!inHero && t - lastDesk < 48) { deskRaf = requestAnimationFrame(loop); return; } lastDesk = t;
-  const ix = inHero ? mx : Math.sin(t/3200)*.18, iy = inHero ? my : Math.cos(t/4100)*.12;
-  const nx = tx + (ix - tx) * .06, ny = ty + (iy - ty) * .06;
-  if (Math.abs(nx - tx) + Math.abs(ny - ty) > .0004) { tx = nx; ty = ny;
-    desk.style.transform = `${isSmall ? 'scale(.56) ' : ''}rotateX(${(12 - ty*14).toFixed(2)}deg) rotateY(${(-14 + tx*22).toFixed(2)}deg) rotateZ(1deg)`; }
-  deskRaf = requestAnimationFrame(loop);
-}
-const startDesk = () => { if (!lite && !deskRaf) deskRaf = requestAnimationFrame(loop); };
-if (!lite) desk.style.transition = 'none';
-
-/* ---------- пиксельное поле в герое ---------- */
-const cv = $('#field'), cx = cv.getContext('2d'); let W, H, P = [], pm = {x:-999,y:-999};
-const MARK = 'M6 9h27v3h-27ZM6 12h33v3h-33ZM6 15h6v3h-6ZM21 15h6v3h-6ZM33 15h9v3h-9ZM6 18h6v3h-6ZM21 18h6v3h-6ZM36 18h6v3h-6ZM6 21h6v3h-6ZM21 21h6v3h-6ZM36 21h6v3h-6ZM6 24h6v3h-6ZM21 24h6v3h-6ZM36 24h6v3h-6ZM6 27h6v3h-6ZM21 27h6v3h-6ZM36 27h6v3h-6ZM6 30h6v3h-6ZM21 30h6v3h-6ZM36 30h6v3h-6ZM6 33h6v3h-6ZM21 33h6v3h-6ZM36 33h6v3h-6ZM6 36h6v3h-6ZM21 36h6v3h-6ZM36 36h6v3h-6Z';
-const cells = []; MARK.replace(/M(\d+) (\d+)h(\d+)/g, (_, x, y, w) => { for (let i = 0; i < +w; i += 3) cells.push([+x + i, +y]); });
-function size(){
-  // пиксели и так квадратные: высокая чёткость не нужна, а нагрузка на ретине выросла бы вчетверо, поэтому DPR = 1
-  W = cv.clientWidth; H = cv.clientHeight; cv.width = W; cv.height = H;
-  const s = Math.max(5, Math.min(W, H) / 70), ox = W - 15*s, oy = H - 12*s;   // знак собирается в правом нижнем углу героя
-  P = cells.map(([x, y]) => ({ hx: ox + x/3*s, hy: oy + y/3*s, x: Math.random()*W, y: Math.random()*H, vx: 0, vy: 0, s: s*.86 }));
-  for (let i = 0, n = lite ? 50 : 70; i < n; i++) P.push({ hx: Math.random()*W, hy: Math.random()*H, x: Math.random()*W, y: Math.random()*H, vx: 0, vy: 0, s: 2 + Math.random()*2, dust: true, ph: Math.random()*6 });
-}
-let cvr = cv.getBoundingClientRect(); addEventListener('scroll', () => { cvr = cv.getBoundingClientRect(); }, {passive:true});
-hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; pm.x = e.clientX - cvr.left; pm.y = e.clientY - cvr.top; }, {passive:true});
-hero.addEventListener('pointerleave', () => { pm.x = pm.y = -999; });
-let fieldRaf = 0, lastField = 0;
-function draw(t){
-  fieldRaf = 0;
-  if (!lite && t - lastField < 45 && pm.x < -900) { if (shown(hero)) fieldRaf = requestAnimationFrame(draw); return; } lastField = t;   // без мыши рисуем ~20 кадров/с
-  for (const p of P) {
-    cx.clearRect(p.ox - 1, p.oy - 1, p.s + 2, p.s + 2);   // стираем только прошлое место частицы, а не весь холст
+/* Each example is an illustration, never a request to change the desktop. */
+const desk=$('#desk'), hero=$('.hero'), wallArt=desk.querySelector('.desk__wall');
+let paintNumber=0;
+function paintDesk(id){
+  const revision=++paintNumber;
+  const old=wallArt.querySelector('.active');
+  if(old?.dataset.scene===id)return;
+  function show(next){
+    if(revision!==paintNumber)return;
+    document.querySelector('.themeSpecimen').style.setProperty('--preview-img','url("'+next.src+'")');
+    for(const node of wallArt.querySelectorAll('.vista'))if(node!==old && node!==next && node.dataset.scene!=='morphix')node.remove();
+    if(!next.isConnected)wallArt.append(next);
+    next.getBoundingClientRect();
+    next.classList.add('active');
+    if(old)old.classList.remove('active');
+    if(old&&old.dataset.scene!=='morphix')setTimeout(()=>{if(!old.classList.contains('active'))old.remove()},485);
   }
-  for (const p of P) {
-    const dx = p.x - pm.x, dy = p.y - pm.y, d2 = dx*dx + dy*dy, R = 120;
-    if (d2 < R*R) { const d = Math.sqrt(d2) + 1, f = (1 - d/R) * 2.2; p.vx += dx/d*f; p.vy += dy/d*f; }
-    const hy = p.dust ? p.hy + Math.sin(t/1800 + p.ph)*8 : p.hy;
-    p.vx += (p.hx - p.x) * .012; p.vy += (hy - p.y) * .012; p.vx *= .86; p.vy *= .86; p.x += p.vx; p.y += p.vy;
-    const near = d2 < 160*160 ? 1 - Math.sqrt(d2)/160 : 0;
-    cx.fillStyle = p.dust ? `rgba(255,255,255,${.08 + near*.5})` : `rgba(255,255,255,${.07 + near*.35})`;
-    p.ox = Math.round(p.x); p.oy = Math.round(p.y); cx.fillRect(p.ox, p.oy, p.s, p.s);
-  }
-  if (!lite && shown(hero) && t - lastAct < 9000) fieldRaf = requestAnimationFrame(draw);
+  if(id==='morphix'){show(wallArt.querySelector('[data-scene=morphix]'));return}
+  const link=document.querySelector('template#scenes').content.querySelector('[data-w="'+scenes[id]+'"]');
+  if(!link)return;
+  const img=new Image();
+  img.className='vista';img.alt='';img.dataset.scene=id;
+  img.src=link.dataset.url;
+  img.decode().then(()=>show(img)).catch(()=>{
+    if(revision!==paintNumber)return;
+    show(wallArt.querySelector('[data-scene=morphix]'));
+    $('.pick-note').textContent='Не удалось загрузить обои. Нажми на тему ещё раз.';
+  });
 }
-const startField = () => { if (!fieldRaf) fieldRaf = requestAnimationFrame(draw); };
-let rsz; size(); addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { size(); cvr = cv.getBoundingClientRect(); if (lite) { for (const p of P) { p.x = p.hx; p.y = p.hy; } startField(); } }, 150); }, {passive:true});
-if (lite) for (const p of P) { p.x = p.hx; p.y = p.hy; }   // в облегчённом режиме знак сразу собран и рисуется один раз
-startField();
-watch(hero, on => { if (on) { startDesk(); startField(); } });
-// переход в облегчённый режим на лету
-goLite = () => {
-  if (lite) return; lite = true; document.documentElement.classList.add('lite');
-  cancelAnimationFrame(deskRaf); deskRaf = 0; cancelAnimationFrame(fieldRaf); fieldRaf = 0; inHero = false;
-  desk.style.transition = ''; desk.style.transform = ''; 
-  for (const p of P) { p.x = p.hx; p.y = p.hy; } P.length = Math.min(P.length, cells.length + 50); startField();
+document.querySelector('.themeSpecimen').style.setProperty('--preview-img','url("'+wallArt.querySelector('.vista').src+'")');
+const extras=$('#showWidgets');
+extras.onclick=()=>{
+  const more=desk.classList.toggle('extras');
+  extras.setAttribute('aria-pressed',String(more));
+  extras.querySelector('span').textContent=more?'Часы и музыка':'Другие виджеты';
 };
-// замер: после загрузки берём 90 кадров; если медиана хуже ~38 кадров/с, облегчаем сайт
-if (!lite) addEventListener('load', () => setTimeout(() => {
-  const d = []; let last = 0;
-  const f = n => { if (document.hidden || !shown(hero) || !document.hasFocus()) { last = 0; if (d.length < 90) requestAnimationFrame(f); return; }
-    const gap = last ? n - last : 0; last = n;
-    if (gap && gap < 250) d.push(gap);   // провалы >250 мс — окно было перекрыто или вкладку душил браузер, это не про железо
-    if (d.length < 90) return void requestAnimationFrame(f);
-    d.sort((a, b) => a - b); if (d[45] > 34) goLite(); };   // медиана хуже ~30 кадров/с
-  requestAnimationFrame(f);
-}, 2500));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { startDesk(); startField(); } });
-
+watch(hero);
 /* ---------- шапка ---------- */
-const nav = $('#nav'); let solid = false; addEventListener('scroll', () => { const v = scrollY > 20; if (v !== solid) nav.classList.toggle('is-solid', solid = v); }, {passive:true});
+const nav = $('#nav'), toggle = $('.nav__toggle');
+const landmarks=$$('a[href^="#"]',nav).map(a=>[a,$(a.hash)]).filter(([,section])=>section&&section.id!=='top');
+let currentLink;
+const solidNav = () => {
+  nav.classList.toggle('is-solid', scrollY > 20);
+  let current;
+  for(const [a,section] of landmarks)if(section.getBoundingClientRect().top<=Math.min(190,innerHeight*.29))current=a;
+  if(currentLink!==current){
+    currentLink?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current','location');
+    currentLink=current;
+  }
+};
+for(const item of $$('.checksums div')){
+  if(!navigator.clipboard?.writeText)break;
+  const copy=document.createElement('button');
+  copy.type='button';copy.textContent='Копировать';
+  const label=$('dt',item).textContent, code=$('code',item).textContent;
+  copy.setAttribute('aria-label','Копировать SHA-256 · '+label);
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(code);
+      $('.copy-feedback').textContent='Скопирована сумма для «'+label+'»';
+    }catch{
+      const range=document.createRange();range.selectNodeContents($('code',item));
+      const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+      $('.copy-feedback').textContent='Сумма выделена. Скопируй её вручную.';
+    }
+  };
+  $('dd',item).append(copy);
+}
+solidNav();
+addEventListener('scroll', solidNav, {passive:true});
+function setMenu(open){ toggle.setAttribute('aria-expanded', open); }
+toggle.onclick = () => setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', e => { if (!toggle.contains(e.target)) setMenu(false); });
+document.addEventListener('focusin', e => { if (!nav.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+matchMedia('(max-width:820px)').addEventListener('change', () => setMenu(false));
 
 /* ---------- появление и счётчики ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.remove('pending');
+  io.unobserve(e.target);
   $$('[data-count]', e.target).forEach(b => { const to = +b.dataset.count, t0 = performance.now();
     const st = n => { const k = Math.min(1, (n - t0)/1100); b.textContent = Math.round(to * (1 - (1-k)**3)); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
-}), {threshold:.15});
-$$('.reveal').forEach(el => io.observe(el));
+}), {rootMargin:'60px'});
+if (!reduce) $$('.reveal').forEach(el => { el.classList.add('pending'); io.observe(el); });
 
 /* ---------- звук (синтез, низкие мягкие) ---------- */
 let AC, pack = 'keys';
@@ -182,12 +245,49 @@ const click = () => play('soft');
 
 /* ---------- Windows: вкладки фич ---------- */
 const tabs = $$('#flist button'), panes = $$('#panel .pane');
-tabs.forEach(b => b.onclick = () => { tabs.forEach(x => x.setAttribute('aria-selected', x === b)); panes.forEach((p, i) => p.classList.toggle('on', i == b.dataset.p)); if (b.dataset.p == 2) drawWall(); });
+const orientation = matchMedia('(max-width:900px)');
+function syncOrientation() {
+  $('#flist').setAttribute('aria-orientation', orientation.matches ? 'horizontal' : 'vertical');
+}
+syncOrientation();
+orientation.addEventListener('change', syncOrientation);
+function selectFeature(index) {
+  tabs.forEach((tab,i) => {
+    tab.setAttribute('aria-selected', i === index);
+    tab.tabIndex = i === index ? 0 : -1;
+    panes[i].classList.toggle('on', i === index);
+    panes[i].inert = i !== index;
+  });
+  $('#featureDescription').textContent = $('em', tabs[index]).textContent;
+  if (index === 2) drawWall();
+}
+tabs.forEach((tab,i) => {
+  tab.parentElement.setAttribute('role','presentation');
+  tab.id = 'feature-'+i;
+  tab.setAttribute('aria-label', $('b',tab).textContent);
+  $('em',tab).id = 'detail-'+i;
+  tab.setAttribute('aria-describedby', 'detail-'+i);
+  const pane = panes[i];
+  pane.setAttribute('role','tabpanel');
+  pane.id = 'preview-'+i;
+  pane.setAttribute('aria-labelledby',tab.id);
+  tab.setAttribute('aria-controls',pane.id);
+  tab.onclick = () => selectFeature(i);
+  tab.onkeydown = e => {
+    const next = {ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const target = (next + tabs.length) % tabs.length;
+    selectFeature(target);
+    tabs[target].focus();
+  };
+});
+selectFeature(0);
 
 // виджет: размеры
 const SZ = { s:[150,90,26,0], m:[240,130,46,1], l:[320,190,66,1] };
 $$('#sizes button').forEach(b => b.onclick = () => { $$('#sizes button').forEach(x => x.setAttribute('aria-pressed', x === b)); const [w,h,f,e] = SZ[b.dataset.s];
-  const c = $('#wcard'); c.style.width = w+'px'; c.style.height = h+'px'; $('#wtime').style.fontSize = f+'px'; $('#wextra').style.display = e ? '' : 'none'; click(); });
+  const c = $('#wcard'); c.style.width = w+'px'; c.style.height = h+'px'; $('#wtime').style.setProperty('--clock-size', f+'px'); $('#wtime').style.fontSize = f+'px'; $('#wextra').style.display = e ? '' : 'none'; click(); });
 $('#wcard').style.cssText = 'width:240px;height:130px';
 
 // обои
@@ -218,7 +318,7 @@ $$('#curKind button').forEach(b => b.onclick = () => { setCur(b.dataset.c); clic
 
 // звуки
 $$('#sndKind button').forEach(b => b.onclick = () => { pack = b.dataset.s; $$('#sndKind button').forEach(x => x.setAttribute('aria-pressed', x === b)); play(); });
-$$('.key').forEach(k => k.addEventListener('pointerdown', () => play()));
+$$('.key').forEach(k => k.addEventListener('click', () => play()));
 
 // профили
 const PROF = {
@@ -233,28 +333,86 @@ $('#undoBtn').onclick = () => { applyTheme(THEMES[0]); play('wood'); $('#undoBtn
 /* ---------- остров ---------- */
 const isl = $('#isl');
 const DIM = { idle:[230,44,22], music:[440,98,32], timer:[300,50,25], shelf:[400,64,26], note:[400,64,26], vol:[300,46,23] };
-let cur = 'idle', auto = true, volT;
+let cur = 'idle', auto = !reduce, volT;
 function setIsl(s, user){
   cur = s; const [w,h,r] = DIM[s]; isl.style.width = w+'px'; isl.style.height = h+'px'; isl.style.borderRadius = r+'px';
-  $$('.s', isl).forEach(e => e.classList.toggle('on', e.dataset.s === s));
+  $$('.s', isl).forEach(e => {
+    e.classList.toggle('on', e.dataset.s === s);
+    e.setAttribute('aria-hidden', e.dataset.s !== s);
+  });
+  isl.setAttribute('aria-label', s === 'vol' ? 'Громкость примера '+vol+'%. Вернуть часы' : s === 'idle' ? 'Показать музыку' : 'Вернуть часы');
   $$('#islCtl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s));
-  if (user) { auto = false; play('bubble'); }
-  if (s === 'shelf') { const f = $('.file', isl); f.style.animation = 'none'; f.offsetWidth; f.style.animation = ''; }
+  if (user) { clearTimeout(volT); auto = false; play('bubble'); }
+  syncIsland();
+  if (s === 'shelf' && !reduce) { const f = $('.file', isl); f.style.animation = 'none'; f.offsetWidth; f.style.animation = ''; }
 }
 $$('#islCtl button').forEach(b => b.onclick = () => setIsl(b.dataset.s, true));
 const order = ['idle','music','timer','idle','note','shelf'];
-let oi = 0; setInterval(() => { if (auto && inView) setIsl(order[++oi % order.length]); }, 3000);
-let inView = false; watch($('#screen'), on => inView = on);
+let oi = 0, cycleTimer, countdownTimer;
+function syncIsland() {
+  clearInterval(cycleTimer);
+  clearInterval(countdownTimer);
+  if (!shown($('#screen'))) return;
+  if (auto) cycleTimer = setInterval(() => setIsl(order[++oi % order.length]), 3000);
+  if (cur === 'timer') countdownTimer = setInterval(countdown, 1000);
+}
+setIsl('idle');
+document.addEventListener('visibilitychange',syncIsland);
+watch($('#screen'),syncIsland);
 let vol = 62, before = 'idle';
-isl.addEventListener('wheel', e => { e.preventDefault(); auto = false; if (cur !== 'vol') before = cur; vol = Math.max(0, Math.min(100, vol + (e.deltaY < 0 ? 4 : -4)));
-  $('#volI').style.width = vol+'%'; $('#volT').textContent = vol+'%'; setIsl('vol'); play('soft'); clearTimeout(volT); volT = setTimeout(() => setIsl(before), 1400); }, {passive:false});
-isl.addEventListener('click', () => setIsl(cur === 'idle' ? 'music' : 'idle', true));
+function changeVolume(by){
+  auto = false; if (cur !== 'vol') before = cur; vol = Math.max(0, Math.min(100, vol + by));
+  $('#volI').style.width = vol+'%'; $('#volT').textContent = vol+'%'; setIsl('vol'); play('soft'); clearTimeout(volT); volT = setTimeout(() => setIsl(before), 1400);
+}
+isl.addEventListener('wheel', e => {
+  if(e.ctrlKey||!e.deltaY||drag)return;
+  e.preventDefault();changeVolume(e.deltaY<0?4:-4);
+}, {passive:false});
+isl.addEventListener('click', e => {
+  if (e.detail && ignoreDragClick) return;
+  setIsl(cur === 'idle' ? 'music' : 'idle', true);
+});
+isl.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp'||e.key === 'ArrowDown') {
+    e.preventDefault();changeVolume(e.key==='ArrowUp'?4:-4);return;
+  }
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  if (!e.repeat) isl.click();
+});
 // таймер-помидор
 let left = 25*60 - 1;
-setInterval(() => { if (!inView) return; left = left > 0 ? left - 1 : 25*60; $('#tmr').textContent = String(Math.floor(left/60)).padStart(2,'0') + ':' + String(left%60).padStart(2,'0'); $('#ringC').style.strokeDashoffset = (75.4 * (1 - left/1500)).toFixed(2); }, 1000);
+function countdown(){
+  left = left > 0 ? left - 1 : 25*60;
+  $('#tmr').textContent = String(Math.floor(left/60)).padStart(2,'0') + ':' + String(left%60).padStart(2,'0');
+  $('#ringC').style.strokeDashoffset = (75.4 * (1 - left/1500)).toFixed(2);
+}
 // перетаскивание острова, как в приложении (и возврат на место)
-let drag = null;
-isl.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, moved:false}; isl.setPointerCapture(e.pointerId); isl.style.cursor = 'grabbing'; });
-isl.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true; isl.style.transition = 'none'; isl.style.transform = `translate(${dx}px,${Math.max(0,dy)}px)`; });
-isl.addEventListener('pointerup', () => { if (!drag) return; isl.style.cursor = ''; isl.style.transition = ''; isl.style.transform = ''; if (drag.moved) { play('wood'); isl.addEventListener('click', ev => ev.stopImmediatePropagation(), {once:true, capture:true}); } drag = null; });
+let drag = null,ignoreDragClick=false;
+isl.addEventListener('pointerdown', e => {
+  if(!e.isPrimary||e.button!==0||drag)return;
+  ignoreDragClick=false;
+  auto=false;clearInterval(cycleTimer);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+  isl.setPointerCapture(e.pointerId);isl.style.cursor='grabbing';
+});
+isl.addEventListener('pointermove', e => {
+  if (!drag||drag.id!==e.pointerId) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.abs(dx)+Math.abs(dy)<=4) return;
+  if (!drag.moved) $('#screen').setAttribute('data-drag','');
+  drag.moved=true;
+  const limit = Math.max(0, ($('#screen').clientWidth - isl.offsetWidth)/2 - 4);
+  const bottom = $('#islCtl').offsetTop - isl.offsetTop - isl.offsetHeight - 8;
+  isl.style.transition = 'none';
+  isl.style.transform = `translate(${Math.min(limit,Math.max(-limit,dx))}px,${Math.max(0,Math.min(bottom,dy))}px)`;
+});
+function endDrag(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  ignoreDragClick=drag.moved;
+  if(drag.moved&&e.type==='pointerup')play('wood');
+  drag=null;isl.style.cursor=isl.style.transition=isl.style.transform='';
+  $('#screen').removeAttribute('data-drag');
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])isl.addEventListener(type,endDrag);
 })();

@@ -104,8 +104,8 @@ void opt;
 
 /* ---------- отрисовка панелей ---------- */
 const panesEl = $('[data-panes]');
-$('[data-tabs]').innerHTML = TABS.map(([id, n], i) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${i === 0}">${n}</button>`).join('');
-panesEl.innerHTML = TABS.map(([id], i) => `<div class="studio__pane" role="tabpanel" data-pane="${id}" ${i ? 'hidden' : ''}>${C.map((c, ci) => c.pane === id ? ctlHtml(c, ci) : '').join('')}</div>`).join('');
+$('[data-tabs]').innerHTML = TABS.map(([id, n], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="pane-${id}" tabindex="${i ? -1 : 0}" data-tab="${id}" aria-selected="${i === 0}">${n}</button>`).join('');
+panesEl.innerHTML = TABS.map(([id], i) => `<div class="studio__pane" role="tabpanel" id="pane-${id}" aria-labelledby="tab-${id}" data-pane="${id}" ${i ? 'hidden' : ''}>${C.map((c, ci) => c.pane === id ? ctlHtml(c, ci) : '').join('')}</div>`).join('');
 (P.fontPairs || []).forEach((p) => ensureFonts({ typography: p }));
 
 function ctlHtml(c, i) {
@@ -121,8 +121,8 @@ function ctlHtml(c, i) {
     case 'palettes': return `<div class="ctl">${lab}<div class="palettes">${(P.palettes || []).map((p) => `<button type="button" class="pal" data-pal="${esc(p.id)}" title="${esc(p.name)}" aria-label="Палитра ${esc(p.name)}">${[p.colors[0], p.colors[4], p.colors[5]].map((x) => `<i style="background:${x}"></i>`).join('')}</button>`).join('')}</div></div>`;
     case 'colors': return `<div class="ctl">${lab}<div class="color-rows">${COLORS.map(([k, n]) => `<div class="color-row"><input type="color" data-color="${k}" aria-label="${n}: пипетка"><label for="hex-${k}">${n}</label><input class="input" id="hex-${k}" data-hex="${k}" maxlength="7" spellcheck="false"></div>`).join('')}</div></div>`;
     case 'contrast': return `<div class="ctl">${lab}<div class="contrast" data-contrast></div></div>`;
-    case 'image': return `<div class="ctl">${lab}<label class="drop" data-drop>Перетащи картинку или <u>выбери файл</u> (до 1,5 МБ)<input type="file" accept="image/*" data-img hidden></label><button class="chip" type="button" data-img-clear>Убрать картинку</button></div>`;
-    case 'ownfont': return `<div class="ctl">${lab}<label class="drop" data-font-drop>Перетащи шрифт или <u>выбери файл</u> — он останется на этом устройстве<input type="file" accept=".ttf,.otf,.woff,.woff2" data-font-file hidden></label><div class="own-fonts" data-own-fonts></div></div>`;
+    case 'image': return `<div class="ctl">${lab}<label class="drop" data-drop>Перетащи картинку или <u>выбери файл</u> (до 1,5 МБ)<input type="file" accept="image/*" data-img class="sr"></label><button class="chip" type="button" data-img-clear>Убрать картинку</button></div>`;
+    case 'ownfont': return `<div class="ctl">${lab}<label class="drop" data-font-drop>Перетащи шрифт или <u>выбери файл</u> — он останется на этом устройстве<input type="file" accept=".ttf,.otf,.woff,.woff2" data-font-file class="sr"></label><div class="own-fonts" data-own-fonts></div></div>`;
     case 'mine': return `<div class="ctl">${lab}<div class="mine" data-mine></div><p class="ctl__sub">Живут только в этом браузере. Хочешь перенести — скачай файл или скопируй код.</p></div>`;
     default: return '';
   }
@@ -211,10 +211,27 @@ function draw() {
 }
 
 /* ---------- события ---------- */
+const studioTabs = [...document.querySelectorAll('[data-tab]')];
+$('[data-tabs]').setAttribute('aria-label', 'Настройки темы');
+$('[data-tabs]').addEventListener('keydown', e => {
+  const i = studioTabs.indexOf(e.target);
+  if (i < 0) return;
+  const next = { ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:studioTabs.length-1 }[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  const tab = studioTabs[(next+studioTabs.length)%studioTabs.length];
+  tab.focus();
+  tab.click();
+});
 $('[data-tabs]').addEventListener('click', (e) => {
   const b = e.target.closest('[data-tab]');
   if (!b) return;
-  document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  studioTabs.forEach(tab => {
+    tab.setAttribute('aria-selected', String(tab === b));
+    tab.tabIndex = tab === b ? 0 : -1;
+  });
+  const bar = b.parentElement;
+  bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth)/2;
   document.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.tab; });
 });
 panesEl.addEventListener('click', (e) => {

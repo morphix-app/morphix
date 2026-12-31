@@ -6,8 +6,9 @@ import { initI18n, langSwitch } from './i18n.js';
 export const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const NAV = [
-  ['index', './index.html#products', 'Приложения'],
-  ['index', './index.html#themes', 'Темы'],
+  ['index', './index.html#windows', 'Windows'],
+  ['index', './index.html#island', 'Остров'],
+  ['index', './index.html#together', 'Темы'],
   ['studio', './studio.html', 'Студия'],
   ['ai', './ai.html', 'Генератор'],
   ['index', './index.html#download', 'Скачать']
@@ -22,7 +23,7 @@ function header(page) {
     </nav>
     <div class="header-tools">
       <div class="switcher" data-switcher>
-        <button type="button" class="switcher__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Тема сайта">
+        <button type="button" class="switcher__btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Тема сайта">
           <span class="sw-slot"></span><span class="sw-label">Тема</span>
           <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
         </button>
@@ -44,13 +45,13 @@ function header(page) {
 function footer() {
   return `
   <div class="wrap footer-in">
-    <div class="footer-brand"><img class="lockup-c" src="./vendor/morphix/brand/logo/morphix-lockup.svg" alt="" width="118" height="25"><i class="lockup lockup--mono" aria-hidden="true"></i><p>Одна тема на плеер, остров, Windows, лаунчер и клавиатуру. Всё бесплатно и живёт на твоём компьютере.</p></div>
+    <div class="footer-brand"><img class="lockup-c" src="./vendor/morphix/brand/logo/morphix-lockup.svg" alt="" width="118" height="25"><i class="lockup lockup--mono" aria-hidden="true"></i><p>Одна тема для Windows и Острова. Меняй цвета и шрифты в Студии.</p></div>
     <nav class="footer-nav" aria-label="Подвал">
-      <div><b>Приложения</b><a href="./index.html#products">Все приложения</a><a href="./studio.html">Студия тем</a><a href="./ai.html">Генератор тем</a><a href="./index.html#download">Скачать</a></div>
+      <div><b>Приложения</b><a href="./index.html#windows">Morphix для Windows</a><a href="./index.html#island">Остров</a><a href="./studio.html">Студия тем</a><a href="./ai.html">Генератор тем</a><a href="./index.html#download">Скачать</a></div>
       <div><b>Помощь</b><a href="./uninstall.html">Как удалить</a></div>
       <div><b>Документы</b><a href="./legal.html#privacy">Конфиденциальность</a><a href="./legal.html#terms">Лицензия</a><a href="./legal.html#content">Чужое содержимое</a></div>
     </nav>
-    <p class="footer-note">Morphix · ${new Date().getFullYear()} · Ещё делаем. Тема сайта живёт только в этом браузере.</p>
+    <p class="footer-note">Morphix · ${new Date().getFullYear()} · Тема сайта сохраняется в этом браузере.</p>
   </div>`;
 }
 
@@ -80,10 +81,13 @@ function buildSwitcher() {
     if (v) (list.querySelector('[aria-selected="true"]') || list.querySelector('.sw-item'))?.focus();
   };
   btn.addEventListener('click', () => open(!root.classList.contains('is-open')));
+  document.addEventListener('focusin', e => { if (!root.contains(e.target)) open(false); });
   list.addEventListener('click', (e) => {
     const b = e.target.closest('.sw-item');
     if (!b) return;
     setSiteTheme(catalog.byId[b.dataset.id]);
+    open(false);
+    btn.focus();
   });
   root.querySelector('[data-sw-random]').addEventListener('click', () => setSiteTheme(randomTheme(Date.now())));
   root.querySelector('[data-sw-reset]').addEventListener('click', () => resetSiteTheme());
@@ -105,14 +109,22 @@ function buildSwitcher() {
 function buildMenu() {
   const toggle = document.querySelector('[data-menu-toggle]');
   if (!toggle) return;
-  toggle.addEventListener('click', () => {
-    const v = !document.body.classList.contains('menu-open');
-    document.body.classList.toggle('menu-open', v);
-    toggle.setAttribute('aria-expanded', String(v));
+  const nav = document.getElementById('site-nav');
+  function setOpen(open) {
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) nav.querySelector('a')?.focus();
+  }
+  toggle.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+  document.addEventListener('click', e => { if (!toggle.contains(e.target)) setOpen(false); });
+  document.addEventListener('focusin', e => { if (!nav.contains(e.target) && e.target !== toggle) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
   });
-  document.querySelector('.site-nav')?.addEventListener('click', (e) => {
-    if (e.target.closest('a')) { document.body.classList.remove('menu-open'); toggle.setAttribute('aria-expanded', 'false'); }
-  });
+  matchMedia('(max-width:960px)').addEventListener('change', () => setOpen(false));
 }
 
 export function reveal(scope = document) {
@@ -137,7 +149,7 @@ function pauseOffscreen() {
   setInterval(sync, 2000);
   if (!('IntersectionObserver' in window)) return;
   const seen = new WeakSet();
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('mx-off', !e.isIntersecting)), { rootMargin: '200px 0px' });
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('mx-off', !e.isIntersecting)));
   const scan = () => document.querySelectorAll('section, .mk, .mk-eq, .tcard').forEach((el) => { if (!seen.has(el)) { seen.add(el); io.observe(el); } });
   scan();
   let t = 0;
@@ -158,6 +170,7 @@ export function toast(text) {
 function autoLite() {
   if (!/^https?:$/.test(location.protocol)) return;
   const c = navigator.connection || {};
+  if (c.saveData) document.documentElement.classList.add('save-data');
   let mem = false; try { mem = Date.now() - +localStorage.getItem('mx-perf') < 14 * 864e5; } catch { /* ничего */ }
   if (mem || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4)
     document.documentElement.classList.add('lite');
@@ -176,14 +189,22 @@ export async function initShell(page, { lazy = false } = {}) {
   const onScroll = () => document.body.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   await initI18n();
-  if (lazy) {   // страницы-документы: каталог тем (20 файлов) грузим не на критическом пути, а в простое или по первому касанию переключателя
+  if (lazy) {
     reveal(); pauseOffscreen();
     requestAnimationFrame(() => document.documentElement.classList.remove('booting'));
-    const sw = document.querySelector('[data-switcher]');
-    let started = false;
-    const go = async () => { if (started) return; started = true; catalog = await loadCatalog(); buildSwitcher(); };
-    sw?.addEventListener('pointerenter', go, { once: true }); sw?.addEventListener('focusin', go, { once: true }); sw?.addEventListener('touchstart', go, { once: true, passive: true });
-    (window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)))(go, { timeout: 4000 });
+    // На страницах помощи каталог нужен только при открытии списка.
+    const btn = document.querySelector('.switcher__btn');
+    if (!btn) return null;
+    const current = getSiteTheme();
+    btn.querySelector('.sw-slot').innerHTML = current ? swatch(current, 'swatch--sm') : '';
+    btn.addEventListener('click', async () => {
+      btn.setAttribute('aria-busy', 'true');
+      btn.focus();
+      catalog = await loadCatalog();
+      buildSwitcher();
+      btn.removeAttribute('aria-busy');
+      if (document.activeElement === btn) btn.click();
+    }, { once: true });
     return null;
   }
   catalog = await loadCatalog();

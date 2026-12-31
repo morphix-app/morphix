@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morphix — Windows и остров в одном стиле. Бесплатно</title>
-<meta name="description" content="Morphix для Windows и Morphix Остров: темы, виджеты, звуки и живая капсула сверху экрана. Бесплатно, без регистрации, без интернета.">
+<meta name="description" content="Выбери тему Windows, настрой панель задач и виджеты. Остров покажет музыку и таймер. Темы работают без интернета. Регистрация не нужна.">
 <meta name="theme-color" content="#0D0B0C">
 <link rel="icon" href="./vendor/morphix/brand/logo/morphix-mark.svg" type="image/svg+xml">
 <link rel="preload" href="./vendor/morphix/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,12 +25,12 @@
 @font-face{font-family:'Literata';font-style:normal;font-display:swap;font-weight:200 900;src:url('./vendor/morphix/fonts/literata-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Lora';font-style:normal;font-display:swap;font-weight:400 700;src:url('./vendor/morphix/fonts/lora-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Lora';font-style:normal;font-display:swap;font-weight:400 700;src:url('./vendor/morphix/fonts/lora-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url('./vendor/morphix/fonts/ibm-plex-mono-cyrillic-400-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url('./vendor/morphix/fonts/ibm-plex-mono-cyrillic-500-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:600;src:url('./vendor/morphix/fonts/ibm-plex-mono-cyrillic-600-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url('./vendor/morphix/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url('./vendor/morphix/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:600;src:url('./vendor/morphix/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 :root{
   --bg:#0D0B0C;--sf:#171314;--sf2:#1D1819;--ln:#2A2425;--tx:#F5EFEE;--mu:#A89B9C;--ac:#FFFFFF;
   /* тема демо-сцен (меняется переключателем) */
@@ -38,16 +38,20 @@
   --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark;scroll-padding-top:76px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #0D0B0C}
+.skip{position:fixed;left:12px;top:10px;z-index:60;padding:10px 16px;background:#fff;color:var(--bg);border-radius:10px;transform:translateY(-150%)}
+.skip:focus{transform:none}
 body{background:var(--bg);color:var(--tx);font:16px/1.55 'Manrope',system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:#fff;color:#0D0B0C}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
-.mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.mono{font-weight:500;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
 .h1,.h2,.h3{font-family:'Unbounded',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05}
 .h1{font-size:clamp(40px,6.4vw,84px)}
-.h2{font-size:clamp(32px,4.4vw,58px)}
+.h2{font-size:clamp(26px,7.9vw,32px);line-height:1.13;text-wrap:balance}
+@media (min-width:701px){.h2{font-size:clamp(32px,4.4vw,58px)}}
 .h3{font-size:20px;letter-spacing:-.01em}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--mu);max-width:34em}
 .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
@@ -66,14 +70,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav__links{display:flex;gap:4px;margin-left:auto}
 .nav__links a{padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mu);transition:color .2s,background .2s}
 .nav__links a:hover{color:var(--tx);background:var(--sf)}
-.nav .btn{height:40px;padding:0 16px;font-size:14px}
-@media (max-width:820px){.nav__links{display:none}.nav .btn{margin-left:auto}}
+.nav .btn{height:44px;padding:0 16px;font-size:14px;gap:0}
+.nav__toggle{display:none}
+@media (max-width:820px){
+  .wrap{width:calc(100% - 32px)}
+  .nav__in{height:60px;gap:8px}
+  .nav .btn{padding:0 14px}
+  .nav__toggle{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--ln)}
+  .nav__toggle::before{content:"";width:18px;height:10px;border-block:2px solid}
+  .nav__toggle[aria-expanded=true]::before{height:0;border-bottom:0}
+  .nav__links{display:none;position:absolute;inset:100% 0 auto;background:var(--bg);border-block:1px solid var(--ln);padding:8px 16px;max-height:calc(100dvh - 60px);overflow:auto}
+  .nav:has([aria-expanded=true]){background:var(--bg)}
+  .nav__toggle[aria-expanded=true]+.nav__links{display:grid}
+  .nav__links a{padding:12px;font-size:16px;color:var(--tx)}
+  .nav .btn span{display:none}
+}
+@media (max-width:360px){.logo{gap:6px;font-size:16px}.nav .btn{padding:0 10px}}
 
 /* ---------- герой ---------- */
 .hero{position:relative;min-height:100svh;padding:120px 0 70px;display:flex;align-items:center;overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero__grid{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
 .hero__grid>*{min-width:0}
+.hero__preview{container-type:inline-size}
 .stage{overflow:visible}
 .hero__txt .mono{margin-bottom:22px;display:flex;align-items:center;gap:10px}
 .hero__txt .mono i{width:8px;height:8px;background:#fff;animation:blink 1.6s steps(2) infinite}
@@ -91,11 +110,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   transform:rotateX(14deg) rotateY(-16deg) rotateZ(1deg);transition:transform .9s var(--ease);will-change:transform;
   background:var(--t-bg);box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
 .desk__wall{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
-  background:radial-gradient(120% 90% at 85% 10%,color-mix(in srgb,var(--t-ac) 28%,transparent),transparent 60%),
-             radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--t-ac2) 30%,transparent),transparent 65%),var(--t-bg);
-  transition:background .8s}
-.desk__wall::after{content:"";position:absolute;inset:0;opacity:.08;
-  background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:6px 6px}
+  background:radial-gradient(85% 72% at 75% 4%,color-mix(in srgb,var(--t-ac2) 16%,transparent),transparent 80%),var(--t-bg)}
+.desk__silk{display:block;width:100%;height:100%}
+.desk__silk stop,.desk__silk g{transition:stop-color .48s,stroke .48s}
 .w{position:absolute;border-radius:14px;background:color-mix(in srgb,var(--t-sf) 92%,transparent);color:var(--t-tx);
   border:1px solid color-mix(in srgb,var(--t-tx) 12%,transparent);
   box-shadow:0 24px 40px -20px rgba(0,0,0,.7);transition:background .7s,color .7s,border-color .7s;font-family:var(--t-fb)}
@@ -105,44 +122,75 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .w--clock .d{font-size:11px;color:var(--t-mu)}
 .w--music{left:28px;top:226px;width:250px;padding:12px;display:flex;gap:12px;align-items:center;transform:translateZ(110px)}
 .cover{width:54px;height:54px;border-radius:10px;flex:none;background:linear-gradient(135deg,var(--t-ac),var(--t-ac2));transition:background .7s;position:relative;overflow:hidden}
-.cover::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.18) 1px,transparent 1px);background-size:6px 6px}
+.cover svg{display:block;width:100%;height:100%}
 .w--music b{display:block;font:600 13px var(--t-fh)}
 .w--music span{font-size:11px;color:var(--t-mu)}
 .bars{display:flex;gap:2px;align-items:flex-end;height:14px;margin-top:6px}
 .bars i{width:3px;height:14px;background:var(--t-ac);border-radius:1px;transform-origin:50% 100%;animation:bar 1s ease-in-out infinite alternate;transition:background .7s}
 @keyframes bar{from{transform:scaleY(.21)}to{transform:scaleY(1)}}
-.w--cal{right:26px;top:70px;width:190px;padding:14px;transform:translateZ(40px)}
+.w--cal{right:26px;top:44px;width:190px;padding:12px;transform:translateZ(40px)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;font-size:9px;text-align:center;color:var(--t-mu)}
-.cal span{padding:3px 0;border-radius:5px}
+.cal span{padding:1px 0;border-radius:5px;line-height:13px;font-variant-numeric:tabular-nums}
 .cal .on{background:var(--t-ac);color:var(--t-on);font-weight:800}
-.w--note{right:46px;top:238px;width:170px;padding:14px;transform:translateZ(90px) rotateZ(-2deg)}
+.w--note{right:34px;top:230px;width:170px;padding:12px;transform:translateZ(66px) rotateZ(-2deg)}
 .w--note p{font-size:11px;line-height:1.7;border-bottom:1px dashed color-mix(in srgb,var(--t-tx) 16%,transparent)}
 .w--note p s{color:var(--t-mu)}
-.task{position:absolute;left:50%;bottom:12px;translate:-50% 0;display:flex;gap:7px;padding:7px 10px;border-radius:14px;
-  background:color-mix(in srgb,var(--t-sf) 86%,transparent);border:1px solid color-mix(in srgb,var(--t-tx) 10%,transparent);transform:translateZ(30px);transition:background .7s}
-.task i{width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--t-tx) 14%,transparent);transition:background .7s}
-.task i:first-child{background:var(--t-ac)}
+.task{position:absolute;left:50%;bottom:11px;translate:-50% 0;display:flex;align-items:center;gap:15px;
+  padding:10px 15px;border-radius:17px;color:var(--t-tx);background:color-mix(in srgb,var(--t-sf) 83%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--t-tx) 21%,transparent),0 6px 24px #0002;
+  transform:translateZ(30px);transition:color .45s,background .45s}
+.task svg{width:24px;height:24px;flex:none}
+.task svg:not([fill]){fill:currentColor}
+.task svg:first-child{color:var(--t-ac)}
+.task::after{content:"";position:absolute;left:139px;bottom:4px;width:10px;height:2px;background:var(--t-ac);border-radius:1px}
+.task span{padding-left:12px;border-left:1px solid color-mix(in srgb,currentColor 24%,transparent);font:650 13px var(--t-fb);font-variant-numeric:tabular-nums}
 .mini-isl{position:absolute;left:50%;top:12px;translate:-50% 0;transform:translateZ(60px);height:26px;padding:0 12px;border-radius:13px;background:#000;color:#fff;
   display:flex;align-items:center;gap:8px;font:600 10px 'Manrope';min-width:120px;justify-content:space-between;box-shadow:0 10px 30px -10px #000;transition:min-width .6s var(--spring),height .6s var(--spring)}
 .mini-isl .dot{width:7px;height:7px;border-radius:2px;background:var(--t-ac);transition:background .7s}
 .mini-isl.wide{min-width:210px}
 .themes-pick{min-height:34px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+#pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:510px;margin-inline:auto}
+#pick .chip{height:40px;padding-inline:10px}
 .chip{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 6px;border-radius:12px;border:1px solid var(--ln);font-size:13px;font-weight:600;color:var(--mu);transition:all .25s}
 .chip i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
 .chip:hover{color:var(--tx);border-color:#4a4243}
 .chip[aria-pressed=true]{color:#0D0B0C;background:#fff;border-color:#fff}
 .pick-note{text-align:center;font-size:13px;color:var(--mu);margin-top:12px}
-@media (max-width:700px){.stage{height:300px;perspective:none;display:block;position:relative}.desk{position:absolute;left:50%;top:50%;margin:-200px 0 0 -320px;transform:scale(.52)!important}}
+.stage{position:relative;height:min(500px,78cqw)}
+.desk{position:absolute;left:50%;top:50%;margin:-200px 0 0 -320px;scale:var(--desk-scale,1)}
+@container (max-width:495px){
+  #pick{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}
+  #pick .chip{height:44px;padding-inline:7px;gap:6px;font-size:clamp(12px,3.8cqw,13px)}
+}
+@media (max-width:700px){
+  .stage{perspective:none;height:72cqw}
+  .desk{transform:none!important}
+  .hero{padding:88px 0 44px}
+  .hero__grid{gap:22px}
+  .hero__txt .mono{margin-bottom:16px}
+  .hero__txt .lead{margin:18px 0 24px;font-size:16px}
+  .hero__facts{margin-top:24px}
+  .hero__cta{gap:8px}
+  .hero__cta .btn{justify-content:center;padding:0 12px;font-size:14px}
+  .hero__cta .btn--w{flex:1}
+  #pick2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pick2 .chip{padding-inline:7px;gap:6px;font-size:clamp(12px,3.8vw,13px)}
+}
 
 /* ---------- секции ---------- */
-section.sec{padding:130px 0;position:relative}
+section.sec{padding:clamp(56px,7vw,100px) 0;position:relative}
 .sec__head{display:grid;grid-template-columns:auto 1fr;gap:18px 34px;align-items:end;margin-bottom:64px}
-.sec__num{font:600 13px 'IBM Plex Mono';color:var(--mu);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;display:flex;gap:10px;align-items:center}
+.sec__num{font:500 13px 'IBM Plex Mono';color:var(--mu);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;display:flex;gap:10px;align-items:center}
 .sec__num img{width:20px;height:20px}
 .sec__head .lead{grid-column:1/-1}
-@media (max-width:700px){.sec__head{grid-template-columns:1fr}}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+@media (max-width:700px){
+  .sec__head{grid-template-columns:1fr;margin-bottom:28px;gap:14px}
+  .sec__num{justify-self:start}
+  .sec__head .lead{font-size:16px}
+}
+.reveal.pending:not(:focus-within){opacity:0;transform:translateY(16px)}
+.reveal{transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.reveal:focus-within{opacity:1;transform:none}
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--ln) 20%,var(--ln) 80%,transparent)}
 
 /* Windows: фичи */
@@ -156,7 +204,7 @@ section.sec{padding:130px 0;position:relative}
 .flist em{font-style:normal;color:var(--mu);font-size:14px;display:block;max-height:0;overflow:hidden;transition:max-height .45s var(--ease),margin .3s;grid-column:2}
 .flist .ar{width:10px;height:10px;border-right:2px solid var(--mu);border-top:2px solid var(--mu);transform:rotate(45deg);transition:transform .3s}
 .flist [aria-selected=true]{padding-left:14px}
-.flist [aria-selected=true] em{max-height:90px;margin-top:6px}
+.flist [aria-selected=true] em{max-height:none;margin-top:6px}
 .flist [aria-selected=true] .ar{border-color:#fff;transform:rotate(135deg)}
 .flist [aria-selected=true] .n{color:#fff}
 .panel{position:sticky;top:100px;height:460px;border-radius:24px;background:var(--sf);border:1px solid var(--ln);overflow:hidden}
@@ -169,14 +217,36 @@ section.sec{padding:130px 0;position:relative}
 .tcard{aspect-ratio:4/3;border-radius:12px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .3s var(--spring)}
 .tcard:hover{transform:translateY(-4px) rotate(-1deg)}
 .tcard i{position:absolute;left:8px;right:30%;bottom:8px;height:30%;border-radius:6px}
-.tcard u{position:absolute;right:8px;top:8px;width:16px;height:16px;border-radius:4px}
-.tcard span{position:absolute;left:8px;top:7px;font-size:10px;font-weight:700}
-@media (max-width:560px){.tgrid{grid-template-columns:repeat(2,1fr);gap:8px}.tcard{aspect-ratio:auto;height:52px}.tcard span{right:30px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.tcard span{position:absolute;left:8px;right:28px;top:7px;font-size:12px;line-height:1.2;font-weight:700;text-align:left}
+.tcard[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--t-ac)}
+@media (max-width:900px){
+  .feat{gap:18px}
+  .flist{display:flex;flex-wrap:wrap;gap:6px;border:0}
+  .flist li{border:0}
+  .flist button,.flist [aria-selected=true]{display:block;border:1px solid var(--ln);border-radius:10px;padding:9px 12px;min-height:44px}
+  .flist b{font:700 14px 'Manrope'}
+  .flist .n,.flist .ar,.flist em{display:none}
+  .flist [aria-selected=true]{background:var(--tx);color:var(--bg)}
+  .panel{position:relative;top:auto;height:390px}
+  .pane{padding:16px}
+  .feat__description{color:var(--mu);font-size:15px;min-height:4.65em}
+  .tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:901px){.feat__description{display:none}}
+@media (max-width:560px){
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tcard{aspect-ratio:auto;height:56px}
+  .tcard span{font-size:11px}
+  .tcard i{height:8px}
+  .pane .row button{padding-inline:10px}
+  .keys{gap:6px}
+  .pane .cur-area svg{margin:0 6px}
+}
 /* виджеты */
 .wdemo{flex:1;display:flex;gap:12px;align-items:center;justify-content:center}
 .wcard{background:var(--sf2);border:1px solid var(--ln);border-radius:16px;padding:14px;transition:width .5s var(--spring),height .5s var(--spring)}
 .sizes{display:flex;gap:6px;justify-content:center}
-.sizes button{width:36px;height:30px;border-radius:9px;border:1px solid var(--ln);font:600 12px 'IBM Plex Mono';color:var(--mu)}
+.sizes button{width:36px;height:30px;border-radius:9px;border:1px solid var(--ln);font:500 12px 'IBM Plex Mono';color:var(--mu)}
 .sizes [aria-pressed=true]{background:#fff;color:#0D0B0C;border-color:#fff}
 /* обои */
 #wall{flex:1;width:100%;border-radius:16px;margin:16px 0 12px;min-height:0}
@@ -210,9 +280,17 @@ section.sec{padding:130px 0;position:relative}
 @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--ln)}}
 
 /* ---------- остров ---------- */
-.screen{position:relative;height:460px;border-radius:28px;overflow:hidden;border:1px solid var(--ln);
-  background:radial-gradient(70% 60% at 50% 0%,#2a2223,transparent 70%),linear-gradient(#141011,#0D0B0C)}
-.screen::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;mask:linear-gradient(#000,transparent 85%)}
+.screen{position:relative;height:356px;border-radius:28px;overflow:hidden;border:1px solid var(--ln);
+  background:radial-gradient(ellipse 75% 180% at 50% -64%,color-mix(in srgb,var(--t-ac2) 32%,#131519),transparent 82%),#121315}
+.screen::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,243,236,.16) .85px,transparent 1px);background-size:18px 18px;mask:linear-gradient(#0005,#0004 46%,#0002 70%,transparent)}
+.screen__weave{position:absolute;inset:0;width:100%;height:100%;color:var(--t-ac2);pointer-events:none}
+.isl:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.screen .demo-note{position:absolute;bottom:115px;left:15px;right:15px;display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:8px 26px;color:#c5c6cb;text-align:center;pointer-events:none;font:600 13px/1.45 Manrope,sans-serif}
+.demo-note span{display:inline-flex;align-items:center;gap:7px}
+.demo-note svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#screen[data-drag] .demo-note{visibility:hidden}
+@media (max-width:930px){.screen .demo-note{bottom:95px}}
+@media (max-width:700px),(pointer:coarse){.screen .demo-note{display:none}}
 .isl{position:absolute;left:50%;top:22px;translate:-50% 0;background:#000;color:#fff;border-radius:22px;width:230px;height:44px;overflow:hidden;
   box-shadow:0 0 0 1px rgba(255,255,255,.07),0 24px 60px -20px #000;transition:width .6s var(--spring),height .6s var(--spring),border-radius .6s var(--spring),transform .5s var(--spring);cursor:grab;user-select:none}
 .isl .s{position:absolute;inset:0;padding:0 16px;display:flex;align-items:center;opacity:0;filter:blur(6px);transition:opacity .35s,filter .35s;pointer-events:none}
@@ -251,10 +329,27 @@ section.sec{padding:130px 0;position:relative}
 .s--vol .track i{display:block;height:100%;background:#fff;transition:width .15s}
 .isl-ctl{position:absolute;left:50%;bottom:26px;translate:-50% 0;display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(23,19,20,.94);border:1px solid var(--ln)}
 .isl-ctl button{height:36px;padding:0 14px;border-radius:11px;font-size:13px;font-weight:700;color:var(--mu);transition:all .2s}
-.isl-ctl button:hover{color:#fff}
+.isl-ctl button:not([aria-pressed=true]):hover{color:#fff}
 .isl-ctl [aria-pressed=true]{background:#fff;color:#0D0B0C}
-.hint{position:absolute;right:22px;top:82px;font-size:12px;color:var(--mu);text-align:right;max-width:200px}
-@media (max-width:700px){.hint{display:none}.isl-ctl{flex-wrap:wrap;justify-content:center;width:calc(100% - 24px)}}
+.isl{max-width:calc(100% - 24px);touch-action:none}
+@media (max-width:930px){.screen{height:300px}}
+@media (max-width:700px){
+  .isl-ctl{flex-wrap:wrap;justify-content:center;width:calc(100% - 24px);bottom:14px}
+  .isl-ctl button{height:44px;padding-inline:10px}
+  .s--music{gap:10px;padding-inline:12px!important}
+  .s--music .cover{width:44px;height:44px}
+  .s--music b{font-size:13px}
+  .s--music small{font-size:11px}
+  .s--music .eq{display:none}
+  .row button,.sizes button,.themes-pick .chip{min-height:44px;min-width:44px}
+  .wcard{max-width:100%}
+  #wtime{font-size:min(var(--clock-size,46px),17vw)!important}
+  .stats{margin-top:32px}
+  .stats div{padding:16px}
+  .icols{margin-top:28px}
+
+}
+@media (max-width:360px){.screen{height:324px}.s--note small,.s--shelf small{line-height:1.2}.isl-ctl button{padding-inline:8px}}
 .icols{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ln)}
 .icols div{padding:24px 22px 26px 0}
 .icols div+div{padding-left:22px;border-left:1px solid var(--ln)}
@@ -269,7 +364,7 @@ section.sec{padding:130px 0;position:relative}
   transition:background .7s var(--d,0s),color .7s var(--d,0s),border-color .7s var(--d,0s);font-family:var(--t-fb)}
 .tile *{transition:background .7s var(--d,0s),color .7s var(--d,0s),border-color .7s var(--d,0s)}
 .tile .mono{color:var(--t-mu)}
-.tile h4{font:600 22px var(--t-fh);margin:6px 0 14px;letter-spacing:-.01em}
+.tile h3{font:600 22px var(--t-fh);margin:6px 0 14px;letter-spacing:-.01em}
 .tile--win{grid-row:span 3}
 .twin{position:absolute;left:22px;right:22px;bottom:22px;top:96px;border-radius:14px;background:radial-gradient(90% 80% at 90% 0%,color-mix(in srgb,var(--t-ac) 30%,transparent),transparent 65%),var(--t-sf);overflow:hidden}
 .twin i{position:absolute;border-radius:10px;background:color-mix(in srgb,var(--t-tx) 9%,transparent)}
@@ -290,36 +385,62 @@ section.sec{padding:130px 0;position:relative}
 .promise{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:40px}
 .promise div{border:1px solid var(--ln);border-radius:16px;padding:18px}
 .promise b{display:block;font-weight:800;font-size:15px;margin-top:12px}
-.promise span{font-size:13px;color:var(--mu)}
+.promise span{font-size:14px;color:var(--mu)}
+.promise a,.pane__foot a,#download .lead a{text-decoration:underline;text-underline-offset:.2em;color:var(--tx)}
 .promise svg{width:22px;height:22px}
-@media (max-width:900px){.promise{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .promise{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promise div{padding:12px;overflow-wrap:anywhere}
+  .promise div:last-child{grid-column:1/-1}
+}
+@media (max-width:360px){.promise{grid-template-columns:1fr}}
 
 /* ---------- скачать ---------- */
 .dl{border-top:1px solid var(--ln)}
-.dl__row{display:grid;grid-template-columns:56px 1.1fr 1.6fr auto auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--ln);transition:background .3s}
+.dl__row{display:grid;grid-template-columns:56px minmax(230px,1.1fr) 1.6fr 135px 110px;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--ln);transition:background .3s}
 .dl__row:hover{background:linear-gradient(90deg,transparent,var(--sf),transparent)}
 .dl__ic{width:56px;height:56px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);display:grid;place-items:center}
 .dl__ic img{width:30px}
 .dl__row b{font:600 18px 'Unbounded';letter-spacing:-.01em}
 .dl__row p{color:var(--mu);font-size:14px}
 .dl__v{font:500 12px 'IBM Plex Mono';color:var(--mu);white-space:nowrap}
-.dl__row .btn{height:42px}
-.dl__row--soon{opacity:.55}
-@media (max-width:820px){.dl__row{grid-template-columns:48px 1fr auto}.dl__row p,.dl__v{display:none}}
+.dl__row .btn{height:44px;justify-content:center}
+.dl__row--soon b{color:var(--mu)}
+.dl__row--soon .dl__ic{opacity:.7}
+.dl__v{font-variant-numeric:tabular-nums}
+.dl__row--soon .dl__v{color:var(--tx)}
+@media (max-width:960px){
+  .dl__row{grid-template-columns:48px minmax(0,1fr) auto;gap:6px 16px;padding:20px 0}
+  .dl__ic{width:48px;height:48px;grid-row:1/4}
+  .dl__row b,.dl__row p,.dl__v{grid-column:2}
+  .dl__row .btn{grid-column:3;grid-row:1/4}
+}
+@media (max-width:560px){
+  .dl__row{grid-template-columns:44px minmax(0,1fr);gap:8px 12px}
+  .dl__ic{width:44px;height:44px;grid-row:1/3;align-self:start;border-radius:12px}
+  .dl__row b{font-size:16px}
+  .dl__row p{grid-row:3;grid-column:1/-1}
+  .dl__row .btn{grid-column:1/-1;grid-row:4;margin-top:6px}
+  .dl__row--soon span:empty{display:none}
+  .foot nav{flex-direction:column;gap:0;align-items:start}
+  .foot nav a{padding:10px 0}
+}
 .note{margin-top:28px;border:1px solid var(--ln);border-radius:16px;padding:18px 20px;background:var(--sf)}
 .note summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
-.note summary::after{content:"+";font:600 18px 'IBM Plex Mono';color:var(--mu)}
+.note summary::after{content:"+";font:500 18px 'IBM Plex Mono';color:var(--mu)}
 .note[open] summary::after{content:"−"}
 .note p{color:var(--mu);font-size:14px;margin-top:10px}
-.note kbd{font:600 12px 'IBM Plex Mono';border:1px solid var(--ln);border-radius:6px;padding:2px 6px;color:var(--tx)}
+.note a{text-decoration:underline;text-underline-offset:.2em;color:var(--tx)}
 
 footer{padding:60px 0 50px;border-top:1px solid var(--ln);margin-top:40px}
 .foot{display:flex;gap:30px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px;color:var(--mu)}
-.foot nav{display:flex;gap:20px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 .foot a:hover{color:var(--tx)}
 /* скорость */
 .paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
 section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+#download{content-visibility:visible}
+#top:focus{outline:none;box-shadow:none}
 .lite .nav.is-solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(13,11,12,.96)}
 
 /* облегчённый режим: слабый ПК, тач, экономия трафика или просадки FPS */
@@ -334,55 +455,122 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 .lite .isl .s{filter:none;transition:opacity .2s}
 .lite .reveal{transition-duration:.4s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.palettePane{container-type:inline-size}
+.palettePane .mono{margin-bottom:11px}
+.themeSpecimen{background:var(--t-sf);color:var(--t-tx);display:flex;align-items:center;justify-content:space-between;
+  flex:1;min-height:44px;gap:14px;padding:12px 19px;position:relative;overflow:hidden;border-radius:12px}
+.themeSpecimen strong{font:600 clamp(17px,5.2cqw,30px)/1.26 var(--t-fh),Manrope,sans-serif;letter-spacing:-.03em;display:block;padding:2px 0}
+.themeSpecimen small{display:block;color:var(--t-mu);font:500 14px/1.3 var(--t-fb),Manrope,sans-serif;margin-top:8px}
+.themeSpecimen i{width:19%;height:100%;max-width:90px;flex-shrink:0;background:var(--t-ac);
+  mask:url('./vendor/morphix/brand/logo/morphix-mark.svg') center/contain no-repeat}
+#tgrid .tcard{height:clamp(72px,16.3cqw,95px);aspect-ratio:auto}
+.tcard span{right:7px;line-height:1.28}
+@container (max-width:446px){#tgrid .tcard span{font-size:11px;letter-spacing:-.02em}}
+.tcard i{right:8px;overflow:hidden}
+.palettePane .pane__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#tryDesk {color:var(--tx);font:inherit;text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:930px){#tgrid .tcard{height:74px}}
+@media (max-width:560px){
+  .palettePane .pane__foot{margin-top:10px;font-size:12px}
+  .palettePane .mono{margin-bottom:7px}
+  .themeSpecimen {padding:8px 12px;min-height:44px}
+  .themeSpecimen small{display:none}
+  .themeSpecimen strong{font-size:clamp(14px,5.9cqw,24px)}
+  .themeSpecimen i{width:19%;max-width:52px}
+  #tgrid{margin-top:10px}
+  #tgrid .tcard{height:53px}
+}
 </style>
   <script src="./assets/consent.js" defer></script>
+  <link rel="stylesheet" href="./assets/premiere.css?v=063-1">
+  <noscript><style>.nav__toggle,.hero__preview,.feat,.screen,.pick-note,#pick2,.tiles{display:none}.nav__links{display:flex;position:static;flex-wrap:wrap}.nav__in{height:auto;flex-wrap:wrap}.nav{position:static}.hero{padding-block:32px;min-height:auto}</style></noscript>
   <link rel="canonical" href="https://morphix-app.ru/">
 </head>
 <body>
+<a class="skip" href="#top">К содержанию</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="logo" href="#top"><img src="./vendor/morphix/brand/logo/morphix-mark.svg" alt="">Morphix</a>
-    <nav class="nav__links">
-      <a href="#windows">Windows</a><a href="#island">Остров</a><a href="#together">Вместе</a><a href="#download">Скачать</a>
+    <button class="nav__toggle" type="button" aria-controls="sections" aria-expanded="false" aria-label="Меню"></button>
+    <nav class="nav__links" id="sections" aria-label="Разделы">
+      <a href="#windows">Windows</a><a href="#island">Остров</a><a href="#together">Вместе</a><a href="./studio.html">Студия</a>
     </nav>
-    <a class="btn btn--w" href="#download">Скачать бесплатно</a>
+    <a class="btn btn--w" href="#download">Скачать<span>&nbsp;бесплатно</span></a>
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <!-- ================= ГЕРОЙ ================= -->
 <section class="hero">
-  <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap hero__grid">
     <div class="hero__txt">
-      <div class="mono"><i></i>Бесплатно · без регистрации</div>
-      <h1 class="h1">Windows<br>в одном<br>стиле</h1>
-      <p class="lead">Темы, виджеты и звуки. Сверху экрана — живой остров с музыкой и таймерами. Выбери тему один раз, и она ляжет на всё.</p>
+      <h1 class="h1">Windows <em>по-своему</em></h1>
+      <p class="lead">Оформи панель задач, расставь виджеты и управляй музыкой с Острова прямо на рабочем столе.</p>
       <div class="hero__cta">
-        <a class="btn btn--w" href="#download">Скачать для Windows</a>
-        <a class="btn btn--g" href="#windows">Что умеет</a>
-      </div>
-      <div class="hero__facts">
-        <div><b>36</b><span>тем</span></div>
-        <div><b>12</b><span>виджетов</span></div>
-        <div><b>0 ₽</b><span>навсегда</span></div>
+        <a class="btn btn--w" href="#download"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Скачать бесплатно</a>
+        <a class="btn btn--g" href="#windows">Как это работает<svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v13m-5-5 5 5 5-5"/></svg></a>
       </div>
     </div>
-    <div>
-      <div class="stage" id="stage">
+    <div class="hero__preview">
+      <div class="stage" id="stage" aria-hidden="true">
         <div class="desk" id="desk">
-          <div class="desk__wall"></div>
+          <div class="desk__wall">
+            <img class="vista active" data-scene="morphix" src="./assets/scenes/mx001.webp" width="2000" height="1125" fetchpriority="high" alt="">
+            <svg class="desk__silk" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="deskSilk" x1=".15" y1=".1" x2=".82" y2=".9">
+                  <stop stop-color="var(--t-bg)"/>
+                  <stop offset=".39" style="stop-color:color-mix(in srgb,var(--t-bg) 77%,var(--t-ac2))"/>
+                  <stop offset=".515" style="stop-color:color-mix(in srgb,var(--t-bg) 34%,var(--t-ac))"/>
+                  <stop offset=".58" style="stop-color:color-mix(in srgb,var(--t-bg) 79%,var(--t-ac2))"/>
+                  <stop offset=".92" stop-color="var(--t-bg)"/>
+                </linearGradient>
+                <symbol id="nightAvenue" viewBox="0 0 64 64">
+                  <rect width="64" height="64" fill="#222b37"/>
+                  <circle cx="40" cy="21" r="13" fill="#ecd7bb"/>
+                  <path fill="#626f80" d="M0 32L8 27 16 32 33 23 48 30 55 26 64 30V64H0Z"/>
+                  <path fill="#101620" d="M0 40V18H6V14H9V22H16V34H22V29H27V36H41V33H49V27H55V20H59V14H64V64H0Z"/>
+                  <path fill="#9ea2a4" d="M4 64L32 36H39L55 64Z"/>
+                  <path fill="#202c39" d="M8 64L33 36H38L51 64Z"/>
+                  <path d="M34 38L32 41M30 44L26 50M23 55L18 64" stroke="#f8e6d3" stroke-width="1.25"/>
+                  <path stroke="#e9b18a" stroke-width="1.6" d="M3 23h2m4 3h2m-5 5h3m8 7h3m33-7h2m4-8h2m-2 4h2"/>
+                  <path fill="#d58265" d="M35 44h5v2h-5z"/>
+                </symbol>
+              </defs>
+              <g fill="url(#deskSilk)" stroke="var(--t-ac)" stroke-opacity=".14" stroke-width="1">
+                <path d="M-10 400C210 385 370 34 820 80V530H-10Z"/>
+                <path d="M-10 300C235 520 520 66 820 128V530H-10Z"/>
+                <path d="M-10 430C430 165 422 500 820 145V530H-10Z"/>
+              </g>
+              <g fill="none" stroke="var(--t-ac)" stroke-opacity=".35" stroke-width="1.8">
+                <path d="M92 530C298 283 469 484 820 158M112 530C311 297 494 494 820 171"/>
+                <path d="M395 530C513 390 692 474 820 319M442 530C569 399 680 493 820 341"/>
+              </g>
+            </svg>
+          </div>
           <div class="mini-isl" id="miniIsl"><span class="dot"></span><span id="miniTxt">Morphix</span><span>99%</span></div>
           <div class="w w--clock"><div class="w__k">Часы</div><div class="t" id="clk">18:49</div><div class="d" id="clkd">суббота, 5 декабря</div></div>
-          <div class="w w--music"><div class="cover"></div><div><b>Ночной проспект</b><span>Сейчас играет</span><div class="bars" id="bars"></div></div></div>
+          <div class="w w--music"><div class="cover" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#nightAvenue"/></svg></div><div><b>Ночной проспект</b><span>Сейчас играет</span><div class="bars" id="bars"></div></div></div>
           <div class="w w--cal"><div class="w__k">Декабрь</div><div class="cal" id="cal"></div></div>
           <div class="w w--note"><div class="w__k">Заметки</div><p><s>Собрать тему</s></p><p>Скинуть код другу</p><p>Купить кофе</p></div>
-          <div class="task"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="task">
+            <svg viewBox="0 0 24 24"><path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M2 4h8l2 2h10v3H2zM1 10h22l-2 10H3z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q-9 9 0 18q9-9 0-18"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M10 6l10-2v12a3.5 2.8 0 1 1-2-2.6V8l-6 1v9a3.5 2.8 0 1 1-2-2.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M3 4h18v16H6v2H3zm4 4v8h10V8z" fill-rule="evenodd"/></svg>
+            <span id="trayTime"></span>
+          </div>
         </div>
       </div>
-      <div class="themes-pick" id="pick" role="group" aria-label="Тема на примере"></div>
-      <p class="pick-note">Нажми на тему: рабочий стол сменится, как в приложении</p>
+      <div class="hero__controls">
+        <p class="scene-name"><span>Тема</span><strong id="sceneName">Morphix</strong></p>
+        <div class="themes-pick" id="pick" role="group" aria-label="Примерить тему"></div>
+        <button id="showWidgets" class="show-widgets" aria-pressed="false" type="button"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="1" width="5.5" height="5.5" rx="1"/><rect x="9.5" y="1" width="5.5" height="5.5" rx="1"/><rect x="1" y="9.5" width="5.5" height="5.5" rx="1"/><path d="M9 12h6m-3-3v6"/></svg><span>Другие виджеты</span></button>
+      </div>
+      <template id="scenes"><i data-w="012" data-url="./assets/scenes/mx012.webp"></i><i data-w="009" data-url="./assets/scenes/mx009.webp"></i><i data-w="004" data-url="./assets/scenes/mx004.webp"></i><i data-w="008" data-url="./assets/scenes/mx008.webp"></i><i data-w="017" data-url="./assets/scenes/mx017.webp"></i><i data-w="006" data-url="./assets/scenes/mx006.webp"></i><i data-w="003" data-url="./assets/scenes/mx003.webp"></i></template>
+      <p class="pick-note" tabindex="-1" role="status">Выбери тему, чтобы примерить её на рабочем столе</p>
     </div>
   </div>
 </section>
@@ -393,40 +581,45 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 <section class="sec" id="windows">
   <div class="wrap">
     <div class="sec__head reveal">
-      <div class="sec__num"><img src="./vendor/morphix/brand/logo/products/windows.svg" alt="">01</div>
+      <div class="sec__num"><img src="./vendor/morphix/brand/logo/products/windows.svg" alt=""></div>
       <h2 class="h2">Morphix для Windows</h2>
-      <p class="lead">Центр управления видом компьютера. Всё меняется на твоих глазах, а одна кнопка возвращает Windows как было.</p>
+      <p class="lead">Начни с одной из 36 тем. Подбери виджеты, курсор и звуки. Исходное оформление можно вернуть одной кнопкой.</p>
     </div>
 
     <div class="feat">
-      <ul class="flist reveal" role="tablist" id="flist">
-        <li><button role="tab" aria-selected="true" data-p="0"><span class="n">01</span><b>Темы</b><span class="ar"></span><em>36 готовых тем: тёмные, светлые, бумага, металл, ретро. Своя — в редакторе: цвета, материал, шрифты, скругления.</em></button></li>
+      <ul class="flist reveal" role="tablist" id="flist" aria-label="Возможности Morphix для Windows">
+        <li><button role="tab" aria-selected="true" data-p="0"><span class="n">01</span><b>Темы</b><span class="ar"></span><em>Выбери одну из 36 тем или создай свою в Студии. Попробуй цвета и шрифты на примере рабочего стола.</em></button></li>
         <li><button role="tab" aria-selected="false" data-p="1"><span class="n">02</span><b>Виджеты</b><span class="ar"></span><em>Часы, календарь, погода, дела, заметки, «Сейчас играет», помидор. Три размера, прилипают к сетке.</em></button></li>
         <li><button role="tab" aria-selected="false" data-p="2"><span class="n">03</span><b>Обои</b><span class="ar"></span><em>Рисуются из цветов темы под твой экран, вплоть до 4K и широких мониторов.</em></button></li>
-        <li><button role="tab" aria-selected="false" data-p="3"><span class="n">04</span><b>Курсоры</b><span class="ar"></span><em>17 указателей в трёх стилях. Наведи на окно справа — курсор поменяется по-настоящему.</em></button></li>
-        <li><button role="tab" aria-selected="false" data-p="4"><span class="n">05</span><b>Звуки</b><span class="ar"></span><em>Пять наборов: глубокие клавиши, пузырьки, дерево. Низкие и мягкие, без писка. Нажми на клавиши справа.</em></button></li>
-        <li><button role="tab" aria-selected="false" data-p="5"><span class="n">06</span><b>Профили</b><span class="ar"></span><em>«Работа», «Игры», «Вечер»: своя тема и свои виджеты. Переключение в одно нажатие.</em></button></li>
+        <li><button role="tab" aria-selected="false" data-p="3"><span class="n">04</span><b>Курсоры</b><span class="ar"></span><em>В приложении 17 указателей и 11 стилей. Здесь можно примерить три. Выбери стиль и наведи курсор на пример.</em></button></li>
+        <li><button role="tab" aria-selected="false" data-p="4"><span class="n">05</span><b>Звуки</b><span class="ar"></span><em>В приложении шесть наборов. Здесь можно послушать четыре. Выбери звук и нажми клавишу.</em></button></li>
+        <li><button role="tab" aria-selected="false" data-p="5"><span class="n">06</span><b>Профили</b><span class="ar"></span><em>У профилей «Работа», «Игры» и «Вечер» свои темы и виджеты. Переключение в одно нажатие.</em></button></li>
         <li><button role="tab" aria-selected="false" data-p="6"><span class="n">07</span><b>Вернуть как было</b><span class="ar"></span><em>Morphix запоминает настройки Windows до себя и возвращает их одной кнопкой.</em></button></li>
       </ul>
 
+      <p class="feat__description" id="featureDescription"></p>
       <div class="panel reveal" id="panel">
-        <div class="pane on">
-          <div class="mono">Темы · нажми любую</div>
+        <div class="pane on palettePane">
+          <div class="mono">Предпросмотр темы</div>
+          <div class="themeSpecimen" aria-hidden="true">
+            <div><strong id="sampleName">Morphix</strong><small id="sampleFace">Unbounded · Manrope</small></div>
+            <i></i>
+          </div>
           <div class="tgrid" id="tgrid"></div>
-          <div class="pane__foot">Тема — маленький файл. Можно отправить другу кодом.</div>
+          <div class="pane__foot"><button type="button" id="tryDesk">К рабочему столу ↑</button><a href="./studio.html">Редактор тем</a></div>
         </div>
         <div class="pane">
           <div class="mono">Виджет «Часы» · размер</div>
-          <div class="wdemo"><div class="wcard" id="wcard"><div class="mono" style="font-size:10px">Часы</div><div id="wtime" style="font:600 46px/1.1 Unbounded;letter-spacing:-.03em">18:49</div><div id="wextra" style="font-size:13px;color:var(--mu)">Москва · суббота</div></div></div>
-          <div class="sizes" id="sizes"><button aria-pressed="false" data-s="s">S</button><button aria-pressed="true" data-s="m">M</button><button aria-pressed="false" data-s="l">L</button></div>
+          <div class="wdemo"><div class="wcard" id="wcard"><div class="mono" style="font-size:10px">Часы</div><div id="wtime" style="font:600 46px/1.1 Unbounded;letter-spacing:-.03em">18:49</div><div id="wextra" style="font-size:13px;color:var(--mu)"></div></div></div>
+          <div class="sizes" id="sizes" role="group" aria-label="Размер часов"><button aria-pressed="false" data-s="s">S</button><button aria-pressed="true" data-s="m">M</button><button aria-pressed="false" data-s="l">L</button></div>
         </div>
         <div class="pane">
           <div class="mono">Обои из темы</div>
-          <canvas id="wall"></canvas>
+          <canvas id="wall" aria-label="Пример обоев из цветов темы"></canvas>
           <div class="row" id="wallKind"><button aria-pressed="true" data-k="grad">Градиент</button><button aria-pressed="false" data-k="light">Свет</button><button aria-pressed="false" data-k="pix">Пиксели</button><button data-k="again">Ещё вариант</button></div>
         </div>
         <div class="pane">
-          <div class="mono">Курсоры · наведи мышь</div>
+          <div class="mono">Курсоры · выбери стиль</div>
           <div class="cur-area" id="curArea"><div><div id="curShow"></div><p style="margin-top:14px">Здесь курсор уже другой</p></div></div>
           <div class="row" id="curKind"><button aria-pressed="true" data-c="round">Округлые</button><button aria-pressed="false" data-c="thin">Тонкие</button><button aria-pressed="false" data-c="sharp">Острые</button></div>
         </div>
@@ -442,17 +635,17 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
         </div>
         <div class="pane">
           <div class="mono">Безопасно</div>
-          <div class="undo"><div><div class="big">Не понравилось?<br>Одна кнопка — и всё как было.</div><button class="h-btn" id="undoBtn">Вернуть как было</button></div></div>
+          <div class="undo"><div><div class="big">Не понравилось?<br>Верни исходную тему в примере.</div><button class="h-btn" id="undoBtn">Вернуть как было</button></div></div>
           <div class="pane__foot">Цвета и звуки Windows возвращаются к тем, что стояли до Morphix.</div>
         </div>
       </div>
     </div>
 
     <div class="stats reveal">
-      <div><b data-count="36">0</b><span>тем в комплекте</span></div>
-      <div><b data-count="12">0</b><span>живых виджетов</span></div>
-      <div><b data-count="17">0</b><span>курсоров × 3 стиля</span></div>
-      <div><b data-count="5">0</b><span>звуковых наборов</span></div>
+      <div><b data-count="36">36</b><span>тем в комплекте</span></div>
+      <div><b data-count="13">13</b><span>виджетов</span></div>
+      <div><b data-count="17">17</b><span>курсоров × 11 стилей</span></div>
+      <div><b data-count="6">6</b><span>звуковых наборов</span></div>
     </div>
   </div>
 </section>
@@ -463,34 +656,53 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 <section class="sec" id="island">
   <div class="wrap">
     <div class="sec__head reveal">
-      <div class="sec__num"><img src="./vendor/morphix/brand/logo/products/island.svg" alt="">02</div>
+      <div class="sec__num"><img src="./vendor/morphix/brand/logo/products/island.svg" alt=""></div>
       <h2 class="h2">Morphix Остров</h2>
-      <p class="lead">Живая капсула сверху экрана. В покое — часы и заряд. Играет музыка — показывает трек. Идёт таймер — считает. Её можно трогать прямо здесь.</p>
+      <p class="lead">В покое видны время и заряд. Запусти трек или таймер и посмотри, как меняется Остров.</p>
     </div>
 
     <div class="screen reveal" id="screen">
-      <div class="isl" id="isl" tabindex="0" aria-label="Пример острова">
+      <img class="island-landscape" src="./assets/scenes/mx017.webp" alt="" loading="lazy" width="2000" height="1125">
+      <svg class="screen__weave" preserveAspectRatio="none" viewBox="0 0 1200 356" aria-hidden="true">
+        <defs>
+          <linearGradient id="fold" x1="0" y1="0" x2="0.76" y2="0.42">
+            <stop stop-color="currentColor" stop-opacity=".05"/>
+            <stop offset=".74" stop-color="currentColor" stop-opacity=".32"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient>
+          <g id="folds" fill="url(#fold)" stroke="currentColor" stroke-opacity=".14">
+            <path d="M-5 -5H155Q204 253 474 366H-5Z"/>
+            <path d="M-5 24C80 55 162 310 387 366H-5Z"/>
+            <path d="M-5 105Q165 226 274 366H-5Z"/>
+          </g>
+        </defs>
+        <use href="#folds"/><use href="#folds" transform="translate(1200 0) scale(-1 1)"/>
+      </svg>
+      <div class="isl" id="isl" role="button" tabindex="0" aria-label="Пример острова" aria-describedby="demoHint">
         <div class="s s--idle on" data-s="idle"><span id="islClock">18:49</span><span class="batt">99%<i></i></span></div>
-        <div class="s s--music" data-s="music"><div class="cover"></div><div class="meta"><b>Ночной проспект</b><small>Из любого плеера Windows</small><div class="prog"><i></i></div></div><div class="eq" id="eq"></div></div>
+        <div class="s s--music" data-s="music"><div class="cover" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#nightAvenue"/></svg></div><div class="meta"><b>Ночной проспект</b><small>Управление воспроизведением</small><div class="prog"><i></i></div></div><div class="eq" id="eq"></div></div>
         <div class="s s--timer" data-s="timer"><svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" stroke="#2a2627"/><circle id="ringC" cx="15" cy="15" r="12" stroke="#fff" stroke-dasharray="75.4" stroke-dashoffset="0" stroke-linecap="round"/></svg><b id="tmr">24:59</b><span class="tag">Помидор</span></div>
         <div class="s s--shelf" data-s="shelf"><span class="file"></span><div><b>Отчёт.pdf</b><small>Лежит на полке. Перетащи, куда нужно</small></div></div>
         <div class="s s--note" data-s="note"><span class="av"><img src="./vendor/morphix/brand/logo/products/island.svg" alt=""></span><div><b>Созвон через 10 минут</b><small>Напоминание · повтор по будням</small></div></div>
         <div class="s s--vol" data-s="vol"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 7h3l4-3v10l-4-3H2z" fill="#fff"/><path d="M12 5.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="track"><i id="volI" style="width:62%"></i></div><b id="volT" style="font-size:13px;width:36px;text-align:right">62%</b></div>
       </div>
-      <p class="hint">Покрути колёсико над островом — громкость. Как на настоящем.</p>
+      <p class="demo-note" id="demoHint">
+        <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5v17M1.5 10h17M7 5l3-3 3 3M5 7l-3 3 3 3M7 15l3 3 3-3M15 7l3 3-3 3"/></svg>Потяни Остров</span>
+        <span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="1.5" width="12" height="17" rx="6"/><path d="M10 5v3"/></svg>Прокрути колёсико над ним</span>
+      </p>
       <div class="isl-ctl" id="islCtl" role="group" aria-label="Состояние острова">
         <button aria-pressed="true" data-s="idle">Покой</button><button aria-pressed="false" data-s="music">Музыка</button><button aria-pressed="false" data-s="timer">Таймер</button><button aria-pressed="false" data-s="shelf">Полка</button><button aria-pressed="false" data-s="note">Напоминание</button>
       </div>
     </div>
 
     <div class="icols reveal">
-      <div><b>Музыка</b><p>Любой плеер Windows: обложка, перемотка, визуализатор от настоящей громкости.</p></div>
+      <div><b>Музыка</b><p>Обложка трека, перемотка и визуализатор громкости для плееров Windows.</p></div>
       <div><b>Таймеры</b><p>Несколько сразу, помидор, секундомер с кругами. Переживают перезапуск.</p></div>
       <div><b>Полка и буфер</b><p>Брось файл на остров — подождёт. История копирований по желанию.</p></div>
       <div><b>Свой вид</b><p>Капсула, пилюля или точка. Что слева, что справа — решаешь сам.</p></div>
       <div><b>Заметки</b><p>Пишутся прямо на острове. Напоминания с повтором.</p></div>
       <div><b>Сводка</b><p>Погода, второй часовой пояс, процессор и память.</p></div>
-      <div><b>Не беспокоить</b><p>Вручную или по расписанию. Важное всё равно пробьётся.</p></div>
+      <div><b>Не беспокоить</b><p>По кнопке или по расписанию. Можно оставить таймеры и напоминания.</p></div>
       <div><b>Быстрые кнопки</b><p>Свои программы, папки и сайты в один щелчок.</p></div>
     </div>
   </div>
@@ -502,27 +714,27 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 <section class="sec" id="together">
   <div class="wrap">
     <div class="sec__head reveal">
-      <div class="sec__num"><img src="./vendor/morphix/brand/logo/morphix-mark.svg" alt="">03</div>
+      <div class="sec__num"><img src="./vendor/morphix/brand/logo/morphix-mark.svg" alt=""></div>
       <h2 class="h2">Одна тема на всё</h2>
-      <p class="lead">Поставь несколько приложений Morphix, и они договорятся сами: сменил тему в одном — сменилась везде. Прямо на компьютере, без интернета и без аккаунта.</p>
+      <p class="lead">Смени тему в одном приложении Morphix, и остальные подхватят её на том же компьютере. Интернет и аккаунт для этого не нужны.</p>
     </div>
 
-    <div class="themes-pick reveal" id="pick2" style="justify-content:flex-start;margin-bottom:20px"></div>
+    <div class="themes-pick reveal" id="pick2" role="group" aria-label="Тема приложений" style="justify-content:flex-start;margin-bottom:20px"></div>
 
     <div class="tiles reveal">
-      <div class="tile tile--win" style="--d:0s"><div class="mono">Morphix для Windows</div><h4>Рабочий стол</h4>
+      <div class="tile tile--win" style="--d:0s"><div class="mono">Morphix для Windows</div><h3>Рабочий стол</h3>
         <div class="twin"><i class="a" style="left:6%;top:10%;width:34%;height:30%"></i><i style="left:6%;top:46%;width:34%;height:22%"></i><i style="left:46%;top:10%;width:26%;height:58%"></i><i style="left:78%;top:10%;width:16%;height:26%"></i><i style="left:30%;bottom:6%;width:40%;height:9%;border-radius:8px"></i></div></div>
-      <div class="tile" style="--d:.12s"><div class="mono">Morphix Остров</div><h4>Капсула</h4><div class="tisl"><i></i>Ночной проспект <u>2:18</u></div></div>
-      <div class="tile" style="--d:.24s"><div class="mono">Morphix Студия</div><h4>Собери свою тему</h4><div class="slid"><div><i style="width:70%"></i></div><div><i style="width:42%"></i></div><div><i style="width:84%"></i></div></div></div>
-      <div class="tile" style="--d:.36s"><div class="mono">Harmonic · скоро</div><h4>Плеер</h4><div class="tplay"><div class="cover"></div><div><b>Ночной проспект</b><br><small>в цветах твоей темы</small></div><span class="btnp"></span></div></div>
+      <div class="tile" style="--d:.12s"><div class="mono">Morphix Остров</div><h3>Капсула</h3><div class="tisl"><i></i>Ночной проспект <u>2:18</u></div></div>
+      <div class="tile" style="--d:.24s"><div class="mono">Morphix Студия</div><h3>Собери свою тему</h3><div class="slid"><div><i style="width:70%"></i></div><div><i style="width:42%"></i></div><div><i style="width:84%"></i></div></div></div>
+      <div class="tile" style="--d:.36s"><div class="mono">Harmonic · скоро</div><h3>Плеер</h3><div class="tplay"><div class="cover" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#nightAvenue"/></svg></div><div><b>Ночной проспект</b><br><small>в цветах твоей темы</small></div><span class="btnp"></span></div></div>
     </div>
 
     <div class="promise reveal">
       <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 11h16v3H4z"/><path d="M10 5h4v15h-4z" opacity=".35"/></svg><b>Бесплатно</b><span>Целиком, без пробных периодов</span></div>
       <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 4h8v3H8zM5 7h3v10H5zM16 7h3v10h-3zM8 17h8v3H8z"/></svg><b>Без аккаунта</b><span>Ни почты, ни пароля</span></div>
-      <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9h18v3H3zM6 13h12v3H6zM9 17h6v3H9z"/><path d="M3 4l18 17" stroke="#fff" stroke-width="2.4"/></svg><b>Без интернета</b><span>Сеть нужна только погоде</span></div>
-      <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 10h12v10H6zM9 4h6v3H9zM8 7h2v3H8zM14 7h2v3h-2z"/></svg><b>Приложения ничего не собирают</b><span>Ни имени, ни почты, ни статистики</span></div>
-      <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 6h14v3H5zM7 9h10v11H7zM10 3h4v3h-4z"/></svg><b>Удаляется начисто</b><span>Через «Установленные приложения»</span></div>
+      <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9h18v3H3zM6 13h12v3H6zM9 17h6v3H9z"/><path d="M3 4l18 17" stroke="#fff" stroke-width="2.4"/></svg><b>Темы без интернета</b><span>Для прогноза погоды нужна сеть</span></div>
+      <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 10h12v10H6zM9 4h6v3H9zM8 7h2v3H8zM14 7h2v3h-2z"/></svg><b>Данные на компьютере</b><span><a href="./legal.html#privacy">Что хранится локально и когда нужна сеть</a></span></div>
+      <div><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 6h14v3H5zM7 9h10v11H7zM10 3h4v3h-4z"/></svg><b>Возврат настроек</b><span><a href="./uninstall.html">Как вернуть настройки Windows перед удалением</a></span></div>
     </div>
   </div>
 </section>
@@ -533,20 +745,26 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 <section class="sec" id="download">
   <div class="wrap">
     <div class="sec__head reveal">
-      <div class="sec__num"><img src="./vendor/morphix/brand/logo/morphix-mark.svg" alt="">04</div>
+      <div class="sec__num"><img src="./vendor/morphix/brand/logo/morphix-mark.svg" alt=""></div>
       <h2 class="h2">Скачать</h2>
-      <p class="lead">Каждое приложение ставится отдельно. Windows 10 и 11, 64 бита.</p>
+      <p class="lead">Windows 10 и 11, 64 бита. Оформление панели задач и «Пуска» рассчитано на Windows 11. <a class="release-link" href="https://github.com/morphix-app/morphix/releases/tag/v0.9.63-island-0.7.22" rel="noreferrer">Что изменилось в этом выпуске<span aria-hidden="true"> ↗</span></a></p>
     </div>
     <div class="dl reveal">
-      <div class="dl__row"><span class="dl__ic"><img src="./vendor/morphix/brand/logo/products/windows.svg" alt=""></span><b>Morphix для Windows</b><p>Темы, виджеты, звуки, панель задач, Пуск</p><span class="dl__v">0.9.39 · 123 МБ</span><a class="btn btn--w" href="https://github.com/morphix-app/morphix/releases/latest/download/Morphix-Windows-Setup.exe" download>Скачать</a></div>
-      <div class="dl__row"><span class="dl__ic"><img src="./vendor/morphix/brand/logo/products/island.svg" alt=""></span><b>Morphix Остров</b><p>Капсула сверху экрана: музыка, таймеры, заметки, полка</p><span class="dl__v">0.7.14 · 118 МБ</span><a class="btn btn--w" href="https://github.com/morphix-app/morphix/releases/latest/download/Morphix-Island-Setup.exe" download>Скачать</a></div>
-      <div class="dl__row"><span class="dl__ic"><img src="./vendor/morphix/brand/logo/products/studio.svg" alt=""></span><b>Morphix Студия</b><p>Редактор тем: цвета, материалы, шрифты, анимации</p><span class="dl__v">0.3.4 · 118 МБ</span><a class="btn btn--g" href="https://github.com/morphix-app/morphix/releases/latest/download/Morphix-Studio-Setup.exe" download>Скачать</a></div>
+      <div class="dl__row"><span class="dl__ic"><img src="./vendor/morphix/brand/logo/products/windows.svg" alt=""></span><b>Morphix для Windows</b><p>Панель задач, «Пуск», виджеты и 400 обоев. Оригинал скачивается при первом применении.</p><span class="dl__v">0.9.63 · 144 МБ</span><a class="btn btn--w" href="https://github.com/morphix-app/morphix/releases/download/v0.9.63-island-0.7.22/Morphix-Windows-Setup-0.9.63.exe" download rel="noreferrer" aria-label="Скачать Morphix для Windows с GitHub"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg>Скачать</a></div>
+      <div class="dl__row"><span class="dl__ic"><img src="./vendor/morphix/brand/logo/products/island.svg" alt=""></span><b>Morphix Остров</b><p>Музыка, таймеры, заметки и полка вверху экрана</p><span class="dl__v">0.7.22 · 134 МБ</span><a class="btn btn--w" href="https://github.com/morphix-app/morphix/releases/download/v0.9.63-island-0.7.22/Morphix-Island-Setup-0.7.22.exe" download rel="noreferrer" aria-label="Скачать Morphix Остров с GitHub"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg>Скачать</a></div>
+      <div class="dl__row"><span class="dl__ic"><img src="./vendor/morphix/brand/logo/products/studio.svg" alt=""></span><b>Morphix Студия</b><p>Редактор цветов, материалов, шрифтов и анимаций</p><span class="dl__v">0.3.4 · 118 МБ</span><a class="btn btn--g" href="https://github.com/morphix-app/morphix/releases/download/v0.9.63-island-0.7.22/Morphix-Studio-Setup-0.3.4.exe" download rel="noreferrer" aria-label="Скачать приложение «Morphix Студия» с GitHub"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg>Скачать</a></div>
       <div class="dl__row dl__row--soon"><span class="dl__ic"><img src="./vendor/morphix/brand/logo/products/player.svg" alt=""></span><b>Harmonic</b><p>Музыкальный плеер в цветах твоей темы</p><span class="dl__v">скоро</span><span></span></div>
       <div class="dl__row dl__row--soon"><span class="dl__ic"><img src="./vendor/morphix/brand/logo/products/launcher.svg" alt=""></span><b>Лаунчер для Android</b><p>Сетка, иконки и док в цветах темы</p><span class="dl__v">скоро</span><span></span></div>
     </div>
     <details class="note reveal">
-      <summary>Windows пишет «Windows защитил ваш компьютер»?</summary>
-      <p>Установщики пока не имеют цифровой подписи издателя Windows. Сверьте SHA-256 скачанного файла с контрольной суммой на <a href="https://github.com/morphix-app/morphix/releases/latest" rel="noopener noreferrer">странице выпуска</a>. Если суммы различаются или вы сомневаетесь в источнике, не запускайте файл.</p>
+      <summary>Как проверить установщик без цифровой подписи?</summary>
+      <p>Установщики пока не имеют цифровой подписи издателя Windows. Сравните SHA-256 скачанного файла со значением ниже или на <a href="https://github.com/morphix-app/morphix/releases/tag/v0.9.63-island-0.7.22" rel="noopener noreferrer">странице выпуска</a>. Если суммы различаются или вы сомневаетесь в источнике, не запускайте файл.</p>
+      <dl class="checksums">
+        <div><dt>Windows</dt><dd><code>83a048c7f0a437c7e3f6cbfdca022eea08ad6891e5e3b121a8f203593778a875</code></dd></div>
+        <div><dt>Остров</dt><dd><code>52412918377f79fa1ac72731329556b15751cbf3db3b6505453398c82cf5d859</code></dd></div>
+        <div><dt>Студия</dt><dd><code>9e71f70b0eed32964e5552bf2a9e0e345233e2a8d65ada5c4887c49525a751e2</code></dd></div>
+      </dl>
+      <span class="copy-feedback" role="status"></span>
     </details>
   </div>
 </section>
@@ -555,11 +773,11 @@ section.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 <footer>
   <div class="wrap foot">
     <a class="logo" href="#top"><img src="./vendor/morphix/brand/logo/morphix-mark.svg" alt="">Morphix</a>
-    <nav><a href="./uninstall.html">Как удалить</a><a href="./legal.html">Лицензия и данные</a><a href="./studio.html">Студия в браузере</a></nav>
+    <nav aria-label="Другие страницы"><a href="./studio.html">Студия в браузере</a><a href="./ai.html">Генератор тем</a><a href="./uninstall.html">Как удалить</a><a href="./legal.html">Лицензия и данные</a></nav>
     <span>© 2026 Morphix</span>
   </div>
 </footer>
 
-<script src="./assets/home.js?v=20261207" defer></script>
+<script src="./assets/home.js?v=063-1" defer></script>
 </body>
 </html>

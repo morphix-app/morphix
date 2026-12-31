@@ -31,25 +31,29 @@
     window.ym(METRIKA_ID, 'reachGoal', 'download', { app });
   }, true);
 
-  function banner() {
-    if (document.getElementById('mx-consent')) return;
+  function banner(trigger) {
+    const current = document.getElementById('mx-consent');
+    if (current) {
+      if (trigger) current.querySelector('.n').focus();
+      return;
+    }
     const st = document.createElement('style');
     st.textContent = `
-#mx-consent{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);opacity:0;z-index:2147483000;
-  width:min(640px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:16px;
+#mx-consent{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:2147483000;
+  max-height:calc(100dvh - 40px);overflow:auto;width:min(640px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:16px;
   padding:14px 14px 14px 20px;border-radius:18px;background:rgba(18,16,17,.97);color:#F4F1EE;
   border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.45);
   font-family:inherit;font-size:14px;line-height:1.45;
   transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
 #mx-consent.on{transform:translate(-50%,0);opacity:1}
 #mx-consent p{margin:0;flex:1;color:rgba(244,241,238,.82)}
-#mx-consent a{color:#fff;text-underline-offset:3px}
+#mx-consent a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 #mx-consent .b{display:flex;gap:8px;flex-shrink:0}
-#mx-consent button{font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:10px 16px;border:1px solid rgba(255,255,255,.18);
+#mx-consent button{font:inherit;min-height:44px;font-weight:600;cursor:pointer;border-radius:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.4);
   background:transparent;color:#fff;transition:background .2s,color .2s}
 #mx-consent button:hover{background:rgba(255,255,255,.08)}
-#mx-consent button.y{background:#fff;color:#0D0B0C;border-color:#fff}
-#mx-consent button.y:hover{background:#E6E2DE}
+
+
 #mx-consent button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:560px){#mx-consent{flex-direction:column;align-items:stretch;gap:12px;padding:16px}#mx-consent .b>*{flex:1}}
 @media (prefers-reduced-motion:reduce){#mx-consent{transition:none}}`;
@@ -58,12 +62,21 @@
     el.id = 'mx-consent';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Куки и статистика');
-    el.innerHTML = '<p>Сайт может считать посещения через Яндекс Метрику — без имени и почты. Для этого нужны куки. <a href="./legal.html#site">Подробнее</a></p>'
-      + '<div class="b"><button type="button" class="n">Не надо</button><button type="button" class="y">Разрешить</button></div>';
-    const close = (v) => { set(v); el.classList.remove('on'); setTimeout(() => el.remove(), 400); if (v === 'yes') loadMetrika(); };
+    el.innerHTML = '<p>Разрешить Яндекс Метрике использовать куки для статистики посещений и нажатий? <a href="./legal.html#site">Подробнее</a></p>'
+      + '<div class="b"><button type="button" class="n">Отклонить</button><button type="button" class="y">Разрешить</button></div>';
+    const close = (v) => {
+      if (el.inert) return;
+      el.inert = true;
+      set(v);
+      el.remove();
+      st.remove();
+      if (v === 'yes') loadMetrika();
+      if (trigger) trigger.focus({ preventScroll: true });
+    };
     el.querySelector('.y').addEventListener('click', () => close('yes'));
     el.querySelector('.n').addEventListener('click', () => close('no'));
-    document.body.appendChild(el);
+    document.body.prepend(el);
+    if (trigger) el.querySelector('.n').focus();
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
   }
 
@@ -73,15 +86,15 @@
     e.preventDefault();
     const was = get();
     try { localStorage.removeItem(KEY); } catch {}
-    if (was === 'yes') { location.reload(); return; } // выключить уже загруженный счётчик можно только перезагрузкой
-    banner();
+    if (was === 'yes' || loaded) { location.reload(); return; } // выключить уже загруженный счётчик можно только перезагрузкой
+    banner(e.target.closest('[data-consent-reset]'));
   });
 
   const start = () => {
     if (!METRIKA_ID) return;
     const v = get();
     if (v === 'yes') loadMetrika();
-    else if (v !== 'no') setTimeout(banner, 1200);
+    else if (v !== 'no') banner();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
