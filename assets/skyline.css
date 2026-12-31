@@ -1,0 +1,95 @@
+/* Общая навигация. Цвета выбранной темы и образцы в редакторе независимы. */
+:root{--head-h:76px}
+.orbit .header-in{gap:clamp(14px,2.1vw,36px)}
+.orbit .site-header{border-color:var(--line)}
+.orbit .site-nav a{font-weight:550}
+.orbit .site-nav a[aria-current="page"]{box-shadow:none;text-decoration:underline;text-underline-offset:.58em;text-decoration-color:currentColor}
+.orbit :is(.switcher__btn,.menu-toggle,.header-cta,.lang,.lang button){border-radius:24px;clip-path:none}
+.orbit .header-tools{gap:8px}
+.orbit .header-cta{padding-inline:19px}
+.orbit :is(.switcher__btn,.header-cta,.menu-toggle,.lang){min-height:40px}
+.orbit .lang button{font:650 12px/1 Onest,system-ui,sans-serif}
+.orbit .switcher__pop{border-radius:18px}
+.orbit :is(.sw-item,.switcher__tools .btn){border-radius:12px}
+.orbit .page-head{gap:12px;padding-block:clamp(30px,4vw,60px) 30px}
+.orbit .page-head__title{gap:14px}
+.orbit .page-head__title .mark{width:clamp(30px,4vw,50px);height:auto;aspect-ratio:1}
+.orbit .page-head .lead{max-width:62ch}
+.orbit .page-head code{font-size:.9em}
+.orbit-brand .eyebrow b{font-size:11px;line-height:1.25;padding:6px 8px;border-radius:6px}
+.orbit .studio__tabs{flex-wrap:wrap;padding:6px;gap:2px}
+.orbit .studio__tabs button{flex:1 0 auto;padding-inline:6px}
+.orbit .studio__actions{gap:7px}
+.orbit .legal-nav{padding-block:14px 28px;border-bottom:1px solid var(--line);gap:10px 24px}
+.orbit :is(.legal,.howto){overflow-wrap:anywhere}
+.orbit .legal-doc h2,.orbit .howto h2{text-wrap:balance;letter-spacing:-.03em}
+.orbit .legal-doc h3{margin-top:32px}
+.orbit .howto{padding-top:0;gap:30px}
+.orbit .howto .page-head{border-bottom:1px solid var(--line)}
+
+/* При выборе другой темы сохраняются её шрифты, фон и палитра. */
+[data-mx-theme="morphix"] .orbit{
+  --muted:#bcbfcb;
+  --line:#ffffff20;
+  --orbit-ink:#0b0c11;
+  --orbit-accent:#cdceff;
+  color:#f8f8ff;background-color:var(--orbit-ink);font-family:Onest,Manrope,sans-serif;
+}
+[data-mx-theme="morphix"] .orbit :is(.page-head h1,.brand-hero h1,.legal-doc h2,.legal-doc h3,.howto h2){
+  font-family:Onest,Manrope,sans-serif;font-weight:600;letter-spacing:-.048em;line-height:1.09;
+}
+[data-mx-theme="morphix"] .orbit :is(.page-head h1,.brand-hero h1){font-size:clamp(34px,4.2vw,58px)}
+[data-mx-theme="morphix"] .orbit .legal-doc h2{font-size:clamp(30px,3vw,42px)}
+[data-mx-theme="morphix"] .orbit .legal-doc h3{font-size:20px;letter-spacing:-.022em}
+[data-mx-theme="morphix"] .orbit :is(.legal-doc p,.legal-doc li,.howto p,.howto li){color:#c8cad7;line-height:1.69}
+[data-mx-theme="morphix"] .orbit :is(.legal,.howto) a{color:var(--orbit-accent);text-underline-offset:.17em}
+[data-mx-theme="morphix"] .orbit .site-header{background:var(--orbit-ink)}
+[data-mx-theme="morphix"] .orbit .site-nav a[aria-current="page"],[data-mx-theme="morphix"] .orbit .page-head .mark{color:var(--orbit-accent)}
+[data-mx-theme="morphix"] .orbit .page-head .note{color:#dfe0fa}
+[data-mx-theme="morphix"] .orbit .header-cta{border:1px solid #ffffff59;background:#ffffff06;color:#fff}
+[data-mx-theme="morphix"] .orbit .header-cta:hover{background:#ffffff1a}
+[data-mx-theme="morphix"] :is(.orbit-studio,.orbit-ai) .page-head{position:relative;isolation:isolate}
+[data-mx-theme="morphix"] :is(.orbit-studio,.orbit-ai) .page-head::before{
+  content:"";position:absolute;inset:0 calc(-1 * var(--gutter));pointer-events:none;z-index:-1;
+  background:linear-gradient(90deg,#0b0c11 1%,#0b0c11f7 42%,#0b0c1144 75%,#0b0c11 100%),
+    linear-gradient(#0b0c11,transparent 36%,#0b0c11),var(--orbit-art) right 60% / 78% auto no-repeat;
+}
+.orbit-studio{--orbit-art:url(./skyline/md002-small.webp)}
+.orbit-ai{--orbit-art:url(./skyline/md047-small.webp)}
+[data-mx-theme="morphix"] .orbit :is(.panel,.studio-stage,.ai-view){clip-path:none;border-radius:20px}
+[data-mx-theme="morphix"] .orbit :is(.studio__side,.ai-side>.panel,.studio-code){background:#151720;color:#f6f7fb;box-shadow:none}
+[data-mx-theme="morphix"] .orbit :is(.studio__side,.ai-side>.panel,.studio-code)::before{background:none}
+[data-mx-theme="morphix"] .orbit .studio__tabs{background:#151720;border-radius:18px 18px 0 0}
+[data-mx-theme="morphix"] .orbit .studio__tabs button[aria-selected="true"]{background:#cdceff21;color:#e0e0ff}
+[data-mx-theme="morphix"] .orbit :is(.btn,.studio__tabs button,.chip,.opt,.file,.input,.textarea,.select,.hist,.icon-btn){
+  clip-path:none;border-radius:11px;transition:background-color .18s ease, color .18s ease, transform .18s ease;
+}
+[data-mx-theme="morphix"] .orbit :is(.chip,.header-cta,.ai-form .btn){border-radius:24px}
+[data-mx-theme="morphix"] .orbit :is(.btn,.chip,.icon-btn,.opt,.file,.menu-toggle,.switcher__btn,.studio__tabs button):focus-visible{outline:2px solid #cfccff;outline-offset:2px}
+[data-mx-theme="morphix"] .orbit :is(.btn,.chip):active{transform:translateY(1px)}
+[data-mx-theme="morphix"] .orbit .textarea{font:inherit;line-height:1.5}
+[data-mx-theme="morphix"] .orbit .ai-form .btn--accent{background:var(--orbit-accent);color:#111221}
+[data-mx-theme="morphix"] .orbit .ai-form .btn--accent:hover{background:#eeeefe}
+@media(min-width:1101px){.orbit .studio{gap:26px}}
+@media(max-width:1110px){
+  .orbit .header-in{gap:10px}
+  .orbit .header-tools{gap:6px}
+  .orbit .sw-label{max-width:76px}
+  .orbit .site-nav a{padding-inline:7px}
+}
+@media(max-width:960px){
+  :root{--head-h:64px}
+  .orbit .site-nav a[aria-current="page"]{text-decoration:none}
+  .orbit .studio__tabs button{min-height:42px}
+  [data-mx-theme="morphix"] :is(.orbit-studio,.orbit-ai) .page-head::before{opacity:.52}
+}
+@media(max-width:700px){
+  .orbit .header-in{gap:6px}
+  .orbit .page-head{padding-block:28px 22px}
+  .orbit .page-head__title{gap:10px}
+  .orbit .studio__tabs button{min-height:44px}
+  [data-mx-theme="morphix"] :is(.orbit-studio,.orbit-ai) .page-head::before{opacity:.34;background-size:cover}
+  [data-mx-theme="morphix"] .orbit .page-head .lead{color:#d1d2de}
+}
+@media(max-width:360px){.orbit .header-tools{gap:4px}.orbit .site-header .lang button{min-width:28px}}
+@media(prefers-reduced-motion:reduce){.orbit *{transition:none!important}}

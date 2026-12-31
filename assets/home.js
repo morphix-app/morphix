@@ -15,7 +15,7 @@ const watch = (el, cb) => new IntersectionObserver(([e]) => { vis.set(el, e.isIn
 const shown = el => vis.get(el) !== false && !document.hidden;
 
 /* ---------- темы ---------- */
-const scenes={morphix:'001',neon:'012',vinyl:'009',forest:'004',paper:'008',sleep:'017',wine:'006',aurora:'003'};
+const scenes=Object.fromEntries(['morphix','neon','vinyl','forest','paper','sleep','wine','aurora'].map((key,i)=>[key,["md002","md004","ma033","mw070","cloudbay","nimbus","md052","halo"][i]]));
 const THEMES = [
   {id:'morphix',n:'Morphix',bg:'#0D0B0C',sf:'#171314',tx:'#F5EFEE',mu:'#A89B9C',ac:'#FFFFFF',ac2:'#BDB6B4',fh:'Unbounded',fb:'Manrope'},
   {id:'neon',n:'Неоновая ночь',bg:'#0E0F1A',sf:'#171933',tx:'#F3F1EC',mu:'#B8BCD6',ac:'#C8F560',ac2:'#7C5CFF',fh:'Unbounded',fb:'Manrope'},
@@ -36,10 +36,16 @@ function applyTheme(t){
   $$('.chip,.tcard').forEach(c => c.setAttribute('aria-pressed', c.dataset.t === t.id));
   $('.pick-note').textContent = 'В примере выбрана тема «' + t.n + '»';
   $('#sceneName').textContent=t.n;
+  $('#inkName').textContent=t.n;
+  $('#inkFont').textContent=t.fh+' · '+t.fb;
   $('#sampleName').textContent=t.n;
   $('#sampleFace').textContent=t.fh+' · '+t.fb;
-  const mi = $('#miniIsl'); mi.classList.add('wide'); $('#miniTxt').textContent = t.n;
-  clearTimeout(applyTheme.tm); applyTheme.tm = setTimeout(() => { mi.classList.remove('wide'); $('#miniTxt').textContent = 'Morphix'; }, 1800);
+  hero.dataset.t=t.id;
+  const active=$('#pick [aria-pressed=true]');
+  const gallery=$('#pick');
+  if(gallery.scrollWidth>gallery.clientWidth){
+    gallery.scrollTo({left:active.offsetLeft-(gallery.clientWidth-active.offsetWidth)/2,behavior:reduce?'instant':'smooth'});
+  }
   if ($('#wall').closest('.pane').classList.contains('on')) drawWall();
 }
 for (const box of ['#pick','#pick2']) {
@@ -57,7 +63,7 @@ for (const box of ['#pick','#pick2']) {
       b.replaceChildren(tile);
       if(!conn.saveData){
         thumb.onload=()=>tile.append(thumb);
-        thumb.src='./assets/scenes/mx'+scenes[t.id]+'.webp';
+        thumb.src='./assets/skyline/'+scenes[t.id]+'-thumb.webp';
       }
     }
     b.onclick = () => { applyTheme(t); click(); }; host.append(b);
@@ -76,7 +82,7 @@ for(const group of $$('.themes-pick'))group.addEventListener('keydown',e=>{
 });
 let swipe;
 $('#stage').addEventListener('touchstart',e=>{
-  swipe=e.touches.length===1?e.touches[0]:null;
+  swipe=!e.target.closest('button,input')&&e.touches.length===1?e.touches[0]:null;
 },{passive:true});
 $('#stage').addEventListener('touchend',e=>{
   const end=e.changedTouches[0],start=swipe;swipe=null;
@@ -97,7 +103,7 @@ THEMES.forEach(t => {
 $('#tryDesk').onclick=()=>{
   const target=$('#pick [aria-pressed=true]')||$('.pick-note');
   target.focus({preventScroll:true});
-  $('#stage').scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'});
+  $('.hero__controls').scrollIntoView({block:'end',behavior:reduce?'instant':'smooth'});
 };
 // шрифты карточек тем подгружаем, только когда сетка подъехала к экрану (иначе ~100 КБ шрифтов уходят зря)
 if (!conn.saveData) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); $$('[data-ff]', tg).forEach(e => e.style.fontFamily = `'${e.dataset.ff}'`); }, {rootMargin:'400px'}).observe(tg);
@@ -110,6 +116,8 @@ function tick(){
   $('#clk').textContent = hm; $('#trayTime').textContent = hm; $('#islClock').textContent = hm; $('#wtime').textContent = hm;
   $('#clkd').textContent = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
   $('#wextra').textContent = $('#clkd').textContent;
+  $('#sharedTime').textContent=hm;
+  $('#sharedDate').textContent=$('#clkd').textContent;
   if ($('#cal').dataset.day !== d.toDateString()) calendar(d);
 }
 let clockTimer;
@@ -131,11 +139,10 @@ function calendar(d){
   for (let i = 1; i <= n; i++) h += `<span class="${i === d.getDate() ? 'on' : ''}">${i}</span>`;
   cal.innerHTML = h;
 }
-const bars = $('#bars'); for (let i = 0; i < 14; i++) { const e = document.createElement('i'); e.style.animationDelay = (-Math.random()).toFixed(2)+'s'; e.style.animationDuration = (.5+Math.random()*.6).toFixed(2)+'s'; bars.append(e); }
 const eq = $('#eq'); for (let i = 0; i < 6; i++) { const e = document.createElement('i'); e.style.animationDelay = (-Math.random()).toFixed(2)+'s'; e.style.animationDuration = (.4+Math.random()*.5).toFixed(2)+'s'; eq.append(e); }
 
 /* Each example is an illustration, never a request to change the desktop. */
-const desk=$('#desk'), hero=$('.hero'), wallArt=desk.querySelector('.desk__wall');
+const desk=$('#desk'), hero=$('.hero'), wallArt=hero.querySelector('.desk__wall');
 let paintNumber=0;
 function paintDesk(id){
   const revision=++paintNumber;
@@ -143,34 +150,115 @@ function paintDesk(id){
   if(old?.dataset.scene===id)return;
   function show(next){
     if(revision!==paintNumber)return;
-    document.querySelector('.themeSpecimen').style.setProperty('--preview-img','url("'+next.src+'")');
+    document.documentElement.style.setProperty('--preview-img','url("'+(next.currentSrc||next.src)+'")');
     for(const node of wallArt.querySelectorAll('.vista'))if(node!==old && node!==next && node.dataset.scene!=='morphix')node.remove();
     if(!next.isConnected)wallArt.append(next);
     next.getBoundingClientRect();
     next.classList.add('active');
     if(old)old.classList.remove('active');
-    if(old&&old.dataset.scene!=='morphix')setTimeout(()=>{if(!old.classList.contains('active'))old.remove()},485);
+    if(old&&old.dataset.scene!=='morphix')setTimeout(()=>{if(!old.classList.contains('active'))old.remove()},660);
   }
   if(id==='morphix'){show(wallArt.querySelector('[data-scene=morphix]'));return}
-  const link=document.querySelector('template#scenes').content.querySelector('[data-w="'+scenes[id]+'"]');
-  if(!link)return;
+  const file='./assets/skyline/'+scenes[id];
   const img=new Image();
   img.className='vista';img.alt='';img.dataset.scene=id;
-  img.src=link.dataset.url;
+  img.sizes='100vw';img.srcset=file+'-small.webp 860w, '+file+'.webp 1672w';img.src=file+'.webp';
   img.decode().then(()=>show(img)).catch(()=>{
     if(revision!==paintNumber)return;
     show(wallArt.querySelector('[data-scene=morphix]'));
     $('.pick-note').textContent='Не удалось загрузить обои. Нажми на тему ещё раз.';
   });
 }
-document.querySelector('.themeSpecimen').style.setProperty('--preview-img','url("'+wallArt.querySelector('.vista').src+'")');
-const extras=$('#showWidgets');
-extras.onclick=()=>{
-  const more=desk.classList.toggle('extras');
+document.documentElement.style.setProperty('--preview-img','url("'+(wallArt.querySelector('.vista').currentSrc||wallArt.querySelector('.vista').src)+'")');
+const deck = $('#miniIsl'), shownTrack=$('#trackName'), activeCover=$('#songArt');
+const seek=$('#scrub'), demo=$('#playDemo'), tickLabel=$('#elapsed');
+const playlist=[
+  ['Ночной проспект','night-drive',198],
+  ['Тёплый винил','md005',172],
+  ['Под кольцами','md002',215],
+  ['Край лета','cloudbay',189]
+];
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+let playing=!reduce, track=0, mark=74, start=0, ticker;
+const waveform=$('#bars');
+for(let i=0;i<60;i++){
+  const bar=document.createElement('i');
+  const mod=Math.abs(Math.sin(.361*i+1)*Math.cos(.42*i+.6));
+  bar.style.height=(16+54*mod+25*Math.sin(i*7.26)**2)+'%';
+  bar.style.animationDelay=(-((i*97)%43)*.048)+'s';
+  bar.style.animationDuration=(.52+((i*41)%8)*.1)+'s';
+  waveform.append(bar);
+}
+function displayTime(){
+  const v=Math.floor(mark);
+  tickLabel.textContent=fmt(v);
+  seek.value=v;
+  const fraction=mark/Number(seek.max);
+  waveform.style.setProperty('--pos',(fraction*100)+'%');
+  seek.setAttribute('aria-valuetext',fmt(v)+' из '+fmt(Number(seek.max)));
+}
+function reschedule(){
+  clearInterval(ticker);
+  const run=playing && shown(hero) && !deck.hidden;
+  deck.classList.toggle('still',!run);
+  demo.setAttribute('aria-label',playing?'Приостановить анимацию плеера':'Запустить анимацию плеера');
+  demo.setAttribute('data-playing',String(playing));
+  if(!run)return;
+  start=performance.now();
+  ticker=setInterval(()=>{
+    const now=performance.now();
+    mark+=(now-start)/1000;start=now;
+    if(mark>=Number(seek.max))changeTrack(1);
+    else displayTime();
+  },500);
+}
+function changeTrack(by){
+  track=(track+by+playlist.length)%playlist.length;
+  const [name,art,seconds]=playlist[track];
+  shownTrack.textContent=name;
+  activeCover.src='./assets/skyline/'+art+'-thumb.webp';
+  mark=0;seek.max=seconds;
+  $('#length').textContent=fmt(seconds); displayTime();reschedule();
+  if(!reduce)activeCover.animate([{opacity:.55,transform:'scale(.89)'},{opacity:1,transform:'scale(1)'}],{duration:280,easing:'ease-out'});
+}
+demo.onclick=()=>{playing=!playing;reschedule()};
+for(const b of $$('[data-skip]'))b.onclick=()=>changeTrack(Number(b.dataset.skip));
+seek.addEventListener('input',()=>{mark=Number(seek.value);start=performance.now();displayTime()});
+displayTime();
+watch(hero,reschedule);
+document.addEventListener('visibilitychange',reschedule);
+
+const extras=$('#showWidgets'), pair=$('.pair');
+function swapWidgets(more){
+  desk.classList.toggle('extras',more);
   extras.setAttribute('aria-pressed',String(more));
   extras.querySelector('span').textContent=more?'Часы и музыка':'Другие виджеты';
+  $('.w--clock').hidden=deck.hidden=more;pair.hidden=!more;
+  $('[data-open-music]').setAttribute('aria-pressed',String(!more));
+  reschedule();
+  if(!reduce) for(const node of more?[pair]:[deck,$('.w--clock')]){
+    node.animate([{opacity:0,transform:'translateY(7px) scale(.97)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.15,.83,.3,1)'});
+  }
+}
+extras.onclick=()=>swapWidgets(pair.hidden);
+const musicShortcut=$('[data-open-music]');
+musicShortcut.setAttribute('aria-pressed','true');
+musicShortcut.onclick=()=>swapWidgets(pair.hidden);
+for(const button of $$('[data-open-tool]'))button.onclick=()=>{
+  const i=Number(button.dataset.openTool);
+  selectFeature(i);
+  tabs[i].focus({preventScroll:true});
+  if(orientation.matches)tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+  $('#windows').scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
 };
-watch(hero);
+let spriteIndex=0;
+const pet=$('#pet'), pets=['02','03','04','06'];
+pet.onclick=()=>{
+  spriteIndex=(spriteIndex+1)%pets.length;
+  $('img',pet).src='./assets/skyline/sprite-'+pets[spriteIndex]+'.svg';
+  if(!reduce)pet.animate([{transform:'translateY(0)'},{transform:'translateY(-13px)',offset:.42},{transform:'translateY(1px)',offset:.8},{transform:'translateY(0)'}],{duration:430,easing:'ease-out'});
+};
+
 /* ---------- шапка ---------- */
 const nav = $('#nav'), toggle = $('.nav__toggle');
 const landmarks=$$('a[href^="#"]',nav).map(a=>[a,$(a.hash)]).filter(([,section])=>section&&section.id!=='top');

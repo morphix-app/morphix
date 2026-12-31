@@ -25,9 +25,14 @@
 
   // скачивания — отдельной целью «download» с названием приложения
   document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('a[href*="/releases/latest/download/"]');
-    if (!a || !loaded) return;
-    const app = (a.href.match(/Morphix-(\w+)-Setup/) || [])[1] || 'other';
+    if (!loaded || get() !== 'yes') return;
+    const a = e.target.closest?.('a[download][href]');
+    if (!a) return;
+    const url = new URL(a.href);
+    if (url.origin !== 'https://github.com') return;
+    const match = url.pathname.match(/^\/morphix-app\/morphix\/releases\/(?:latest\/download|download\/[^/]+)\/Morphix-(Windows|Island|Studio)-Setup(?:-[0-9.]+)?\.exe$/);
+    if (!match) return;
+    const app = match[1];
     window.ym(METRIKA_ID, 'reachGoal', 'download', { app });
   }, true);
 
@@ -62,7 +67,7 @@
     el.id = 'mx-consent';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Куки и статистика');
-    el.innerHTML = '<p>Разрешить Яндекс Метрике использовать куки для статистики посещений и нажатий? <a href="./legal.html#site">Подробнее</a></p>'
+    el.innerHTML = '<p>Разрешить куки Яндекс Метрики для подсчёта визитов и нажатий? <a href="./legal.html#site">Подробнее</a></p>'
       + '<div class="b"><button type="button" class="n">Отклонить</button><button type="button" class="y">Разрешить</button></div>';
     const close = (v) => {
       if (el.inert) return;
@@ -75,7 +80,9 @@
     };
     el.querySelector('.y').addEventListener('click', () => close('yes'));
     el.querySelector('.n').addEventListener('click', () => close('no'));
-    document.body.prepend(el);
+    const hero=document.querySelector('main > .hero[aria-labelledby="headline"]');
+    if(hero && !trigger)hero.append(el);
+    else document.body.prepend(el);
     if (trigger) el.querySelector('.n').focus();
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
   }
